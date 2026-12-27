@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-27",
+  "world": {
+    "id": "wilsons-estate",
+    "width": 960,
+    "height": 640,
+    "spawn": { "x": 472, "y": 356 },
+    "name": { "zh": "Wilson's Garden · 电子花园", "en": "Wilson's Garden" },
+    "subtitle": {
+      "zh": "走一走我的像素电子花园，推门走进日常在用的小空间",
+      "en": "Stroll through my pixel garden and step inside open spaces"
+    },
+    "controlsHint": {
+      "desktop": {
+        "zh": "WASD / 方向键自由走动 · 点击地面前往 · 走进语言咖啡馆体验",
+        "en": "WASD / Arrows to walk · Click ground to move · Step into Language Café"
+      },
+      "mobile": {
+        "zh": "点按地面走动 · 走进语言咖啡馆体验",
+        "en": "Tap ground to walk · Step into Language Café"
+      }
+    }
+  },
+  "buildings": [
+    {
+      "id": "language",
+      "sceneId": "language-cafe",
+      "access": { "status": "open" },
+      "name": { "zh": "语言咖啡馆", "en": "Language Café" },
+      "x": 546,
+      "y": 248,
+      "w": 156,
+      "h": 114,
+      "door": { "x": 624, "y": 366 },
+      "exitSpawn": { "x": 624, "y": 392 },
+      "theme": {
+        "accent": "#C7871A",
+        "roof": "#B87324",
+        "roofLight": "#DF9B40",
+        "wall": "#FAF2E1"
+      }
+    },
+    {
+      "id": "ai-engineering",
+      "sceneId": "blind-test",
+      "access": { "status": "locked" },
+      "name": { "zh": "盲测工坊", "en": "Blind-Test Studio" },
+      "x": 698,
+      "y": 82,
+      "w": 162,
+      "h": 108,
+      "door": { "x": 779, "y": 194 },
+      "exitSpawn": { "x": 779, "y": 224 },
+      "theme": {
+        "accent": "#3B4CCA",
+        "roof": "#303E9E",
+        "roofLight": "#586AE0",
+        "wall": "#ECEFF8"
+      }
+    },
+    {
+      "id": "research",
+      "sceneId": "woodland-cottage",
+      "access": { "status": "locked" },
+      "name": { "zh": "林间小屋", "en": "Woodland Cottage" },
+      "x": 96,
+      "y": 88,
+      "w": 148,
+      "h": 104,
+      "door": { "x": 170, "y": 196 },
+      "exitSpawn": { "x": 170, "y": 220 },
+      "theme": {
+        "accent": "#9A603E",
+        "roof": "#865034",
+        "roofLight": "#B37451",
+        "wall": "#EFE2CF"
+      }
+    },
+    {
+      "id": "curiosity",
+      "sceneId": "hilltop-dome",
+      "access": { "status": "locked" },
+      "name": { "zh": "山顶圆顶屋", "en": "Hilltop Dome" },
+      "x": 388,
+      "y": 62,
+      "w": 146,
+      "h": 98,
+      "door": { "x": 461, "y": 162 },
+      "exitSpawn": { "x": 461, "y": 184 },
+      "theme": {
+        "accent": "#1E6F78",
+        "roof": "#185C64",
+        "roofLight": "#3F949E",
+        "wall": "#EBF4F4"
+      }
+    },
+    {
+      "id": "legal",
+      "sceneId": "legal-archive",
+      "access": { "status": "locked" },
+      "name": { "zh": "法律档案阁", "en": "Legal Archive" },
+      "x": 92,
+      "y": 424,
+      "w": 152,
+      "h": 106,
+      "door": { "x": 168, "y": 422 },
+      "exitSpawn": { "x": 168, "y": 398 },
+      "theme": {
+        "accent": "#B85541",
+        "roof": "#A24736",
+        "roofLight": "#CE6D59",
+        "wall": "#F5ECE6"
+      }
+    },
+    {
+      "id": "creative",
+      "sceneId": "wisteria-conservatory",
+      "access": { "status": "locked" },
+      "name": { "zh": "紫藤花房", "en": "Wisteria Conservatory" },
+      "x": 386,
+      "y": 448,
+      "w": 152,
+      "h": 102,
+      "door": { "x": 462, "y": 446 },
+      "exitSpawn": { "x": 462, "y": 422 },
+      "theme": {
+        "accent": "#735EB8",
+        "roof": "#624EA0",
+        "roofLight": "#9581D6",
+        "wall": "#F4F1FA"
+      }
+    },
+    {
+      "id": "life-os",
+      "sceneId": "daily-post",
+      "access": { "status": "locked" },
+      "name": { "zh": "每日邮局", "en": "Daily Post" },
+      "x": 726,
+      "y": 430,
+      "w": 148,
+      "h": 108,
+      "door": { "x": 800, "y": 428 },
+      "exitSpawn": { "x": 800, "y": 404 },
+      "theme": {
+        "accent": "#466875",
+        "roof": "#3A5762",
+        "roofLight": "#668C9A",
+        "wall": "#EEF3F5"
+      }
+    }
+  ],
+  "signposts": [
+    {
+      "id": "plaza-sign",
+      "x": 472,
+      "y": 298,
+      "title": { "zh": "花园路牌 · 欢迎来到 Wilson's Garden", "en": "Garden Signpost · Welcome to Wilson's Garden" },
+      "text": {
+        "zh": "目前电子花园已开放「语言咖啡馆」：向东走上门垫即可进门，体验日常英语口语怎么变成三套咖啡配方与复习卡。其余小屋将陆续布展开放。",
+        "en": "Language Café is now open: walk east onto the welcome mat to explore how everyday English chats become structured recipes and review cards. Other cottages will open over time."
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "id": "language-cafe",
+  "labId": "language",
+  "name": { "zh": "语言咖啡馆 · Language Café", "en": "Language Café" },
+  "subtitle": {
+    "zh": "每一杯「咖啡配方」都是一次真实聊过的英语话题——坐下看对话怎么酿成配方、点心与豆罐词卡",
+    "en": "Every coffee recipe represents a real English speaking topic—watch a chat brew into a script, topic pastries & bean cards"
+  },
+  "room": {
+    "width": 640,
+    "height": 420,
+    "spawn": { "x": 320, "y": 318, "facing": "up" },
+    "exitZone": { "x": 286, "y": 386, "w": 68, "h": 30 }
+  },
+  "staff": [
+    {
+      "id": "cove",
+      "name": "Cove",
+      "voiceTag": "Calm · Curious",
+      "role": { "zh": "临窗陪聊搭子（口语对话）", "en": "Window Chat Partner (Speaking)" },
+      "x": 116,
+      "y": 248,
+      "facing": "right",
+      "palette": { "H": "#2C353B", "S": "#F0C5A0", "E": "#1E242B", "C": "#3E5C50", "B": "#F4E9D6", "P": "#2D3748", "D": "#1A202C" },
+      "stationId": "chat-table"
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper",
+      "voiceTag": "Warm · Structured",
+      "role": { "zh": "吧台主理咖啡师（配方整理）", "en": "Head Barista (Recipe Curator)" },
+      "x": 314,
+      "y": 112,
+      "facing": "down",
+      "palette": { "H": "#6E3B2B", "S": "#F4CAA6", "E": "#1E242B", "C": "#C7871A", "B": "#FAF2E1", "P": "#4A3A31", "D": "#2D221B" },
+      "stationId": "recipe-wall"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "voiceTag": "Crisp · Adaptive",
+      "role": { "zh": "烘焙点心师（按题型改编）", "en": "Pastry Chef (Topic & IELTS Cuts)" },
+      "x": 476,
+      "y": 112,
+      "facing": "down",
+      "palette": { "H": "#3B2820", "S": "#ECC09A", "E": "#1E242B", "C": "#B85541", "B": "#F7E5C8", "P": "#374151", "D": "#1F2937" },
+      "stationId": "pastry-case"
+    },
+    {
+      "id": "sky",
+      "name": "Sky",
+      "voiceTag": "Bright · Focused",
+      "role": { "zh": "豆架主理（5 颗同源表达豆）", "en": "Bean Curator (5 Story Phrases)" },
+      "x": 534,
+      "y": 252,
+      "facing": "left",
+      "palette": { "H": "#4B3A2C", "S": "#F5CEAC", "E": "#1E242B", "C": "#6D5696", "B": "#FFF8EC", "P": "#3B4252", "D": "#242933" },
+      "stationId": "bean-shelf"
+    },
+    {
+      "id": "breeze",
+      "name": "Breeze",
+      "voiceTag": "Friendly · Quick",
+      "role": { "zh": "传菜与晨间冷萃派送员", "en": "Order Runner & Morning Cards" },
+      "x": 224,
+      "y": 212,
+      "facing": "right",
+      "palette": { "H": "#704F2F", "S": "#F4CCA8", "E": "#1E242B", "C": "#2E7480", "B": "#FFFFFF", "P": "#334155", "D": "#1E242B" },
+      "stationId": "runner-info"
+    }
+  ],
+  "voicePersonas": ["Cove", "Juniper", "Sky", "Ember", "Breeze"],
+  "defaultRecipeId": "RECIPE-WATCH",
+  "recipes": [
+    {
+      "recipeId": "RECIPE-WATCH",
+      "shortTab": { "zh": "⌚ 机械腕表特调", "en": "⌚ Mechanical Watch" },
+      "drinkName": { "zh": "发条齿轮手冲 · Mechanical Watch", "en": "Clockwork Pour-Over · Mechanical Watch" },
+      "topicBadge": { "zh": "口语话题：机械腕表怎么走时", "en": "Speaking Topic: How a Mechanical Watch Tells Time" },
+      "topicContext": {
+        "zh": "为什么咖啡馆菜单上有一杯「机械腕表」？在 Wilson 的英语练习里，每一杯配方都对应一次真实聊过的跨学科话题——这一杯源自 12-25 围绕超薄机械腕表结构（发条盒、齿轮传动、擒纵与摆轮）的口语问答，再改编整理成适合展示的三段结构稿（非逐字录音）。",
+        "en": "Why is a mechanical watch on a coffee menu? Each drink represents one real English speaking topic Wilson practiced—this one comes from a Dec 25 technical Q&A unpacking how a watch's mainspring barrel, gear train, escapement, and balance wheel work together (adapted for display, not verbatim audio)."
+      },
+      "illustration": "watch",
+      "illustrationCaption": {
+        "zh": "原创机械原理示意：发条盒（蓄能）→ 齿轮组（换速比）→ 擒纵机构（分步释放）→ 摆轮（定节拍）",
+        "en": "Original principle schematic: Barrel (energy) → Gear Train (ratio) → Escapement (metered release) → Balance Wheel (rhythm)"
+      },
+      "topicTags": ["technology", "curiosity", "mechanics"],
+      "provenance": { "zh": "依据 12-25 真实机械腕表口语讨论改编整理（非逐字实录）", "en": "Adapted from Dec 25 speaking practice (not verbatim transcript)" },
+      "animationBubbles": [
+        { "speaker": "learner", "text": "Why don't we just put the barrel and the escape wheel together?" },
+        { "speaker": "barista", "text": "The barrel turns slowly and strongly. The gear train trades torque for speed." },
+        { "speaker": "learner", "text": "So the ratio depends on the number of teeth?" },
+        { "speaker": "barista", "text": "Exactly! The escapement meters energy in steps, and the balance sets the rhythm." }
+      ],
+      "turns": [
+        {
+          "turn": 1,
+          "sourceExcerpt": "So firstly, the barrel, it stores some energy, some mechanical energy...",
+          "polished": "First, the mainspring inside the barrel stores mechanical energy.",
+          "explanation": { "zh": "用 mainspring（主发条）和 mechanical energy 精准起头，去掉口语重复。", "en": "Opens cleanly with 'mainspring' and 'mechanical energy'." }
+        },
+        {
+          "turn": 2,
+          "sourceExcerpt": "Why don't we just put the barrel and the escape wheel together?",
+          "polished": "Why do we need a gear train between the barrel and the escape wheel?",
+          "explanation": { "zh": "用机制型问法把“为什么要多加一组齿轮”问得更利落。", "en": "Frames the mechanism question directly around the gear train." }
+        },
+        {
+          "turn": 3,
+          "sourceExcerpt": "the number of teeth of the gears",
+          "polished": "The gear ratio depends on the relative numbers of teeth on the driving and driven gears.",
+          "explanation": { "zh": "补齐 gear ratio / driving gear / driven gear，准确描述齿数比关系。", "en": "Uses precise terms: gear ratio, driving gear, and driven gear." }
+        },
+        {
+          "turn": 4,
+          "sourceExcerpt": "There must be friction between the gears... energy is not completely transferred",
+          "polished": "Some mechanical energy is dissipated through friction, so the transmission isn't perfectly efficient.",
+          "explanation": { "zh": "dissipated through friction（因摩擦耗散）和 transmission 让工程表达更地道。", "en": "'Dissipated through friction' and 'transmission' sound crisp and technical." }
+        },
+        {
+          "turn": 5,
+          "sourceExcerpt": "it is what connect the energy and time",
+          "polished": "The escapement links the flow of energy to the regular measurement of time.",
+          "explanation": { "zh": "用 links ... to the regular measurement of time 点明擒纵机构的核心作用。", "en": "Captures how the escapement bridges energy flow and regular timekeeping." }
+        }
+      ],
+      "part2": "One thing I recently learned about was how a mechanical watch keeps time. At first, I knew very little about the movement inside it. What surprised me was that the watch does not simply use a spring to push its hands around. The mainspring stores mechanical energy in the barrel, and a gear train transmits the motion. The ratios between the gears depend on their numbers of teeth, just like the gears on a bicycle. The escapement then controls the release of energy. It interacts with the balance wheel, which oscillates back and forth at a regular rhythm. Each oscillation allows the gear train to advance in small steps, and the hands display the accumulated motion. I was fascinated by how the mechanism connects stored energy with measured time. It also reminded me that a familiar object can contain an incredibly subtle engineering solution.",
+      "expressions": [
+        {
+          "id": "W1",
+          "roast": "Light Roast · Energy",
+          "term": "mainspring barrel",
+          "gloss": "发条盒",
+          "example": "The mainspring stores mechanical energy in the barrel.",
+          "tip": { "zh": "机械腕表动力的起点，发条卷在发条盒内蓄能。", "en": "Where the coiled mainspring stores mechanical energy." }
+        },
+        {
+          "id": "W2",
+          "roast": "Medium Roast · Ratio",
+          "term": "gear ratio",
+          "gloss": "齿轮传动比",
+          "example": "The ratios between the gears depend on their numbers of teeth, just like on a bicycle.",
+          "tip": { "zh": "解释“用大扭矩换高转速”的核心词汇。", "en": "Core term for trading torque for speed across gears." }
+        },
+        {
+          "id": "W3",
+          "roast": "Medium Roast · Mechanism",
+          "term": "the number of teeth",
+          "gloss": "齿轮的齿数",
+          "example": "The gear ratio depends on the relative numbers of teeth on the driving and driven gears.",
+          "tip": { "zh": "口语里比说 gear size 更准确。", "en": "More accurate than saying 'gear size'." }
+        },
+        {
+          "id": "W4",
+          "roast": "House Blend · Rhythm",
+          "term": "oscillate back and forth",
+          "gloss": "往复摆动 / 振荡",
+          "example": "The escapement interacts with the balance wheel, which oscillates back and forth at a regular rhythm.",
+          "tip": { "zh": "形容摆轮有规律地来回摆动。", "en": "Describes the steady rhythmic swing of a balance wheel." }
+        },
+        {
+          "id": "W5",
+          "roast": "Dark Roast · Control",
+          "term": "meter the release of energy",
+          "gloss": "按节拍调节能量释放",
+          "example": "The escapement meters the release of energy so the gear train advances in small steps.",
+          "tip": { "zh": "meter 作动词表示“按定量/节拍精准释放”。", "en": "'Meter' as a verb means to release in measured steps." }
+        }
+      ],
+      "pastries": [
+        {
+          "id": "watch-shield",
+          "icon": "shield",
+          "pastryName": { "zh": "罗马盾牌饼干 · 学到的新原理", "en": "Roman Shield Biscuit · Something Learned" },
+          "promptTitle": "Describe something interesting you learned",
+          "angle": {
+            "zh": "突出“原以为只是发条推着指针走，学完才知道要靠齿轮比 + 擒纵 + 摆轮把能量变成时间”的顿悟感。",
+            "en": "Highlights the aha-moment: moving from 'a spring pushes the hands' to understanding how gears, escapement, and balance turn energy into measured time."
+          },
+          "openingHook": "One thing I recently learned about was how a mechanical watch actually keeps time without a battery...",
+          "beats": [
+            { "zh": "起手破题：先说原本的直觉误解（以为只是发条直接推针）", "en": "Hook: Contrast initial naive guess vs. real mechanism" },
+            { "zh": "核心拆解：发条盒蓄能 → 自行车式齿轮比 → 擒纵与摆轮定节拍", "en": "Core: Barrel → bicycle-like gear ratio → escapement & balance rhythm" },
+            { "zh": "收束感悟：日常熟悉的小物件里藏着极精巧的工程解法", "en": "Close: Familiar everyday objects hide subtle engineering" }
+          ]
+        },
+        {
+          "id": "watch-bagel",
+          "icon": "bagel",
+          "pastryName": { "zh": "机械纹贝果 · 欣赏的精巧设计", "en": "Gear Bagel · An Object Whose Design You Admire" },
+          "promptTitle": "Describe an object whose design you admire",
+          "angle": {
+            "zh": "只聚焦机械结构的巧妙设计（不冒称拥有任何奢侈品牌），强调“把持续的力切成均匀的时间步进”。",
+            "en": "Focuses purely on mechanical engineering elegance (without claiming ownership of any luxury brand), spotlighting how continuous torque becomes uniform ticks."
+          },
+          "openingHook": "An object whose engineering design I really admire is the movement inside a traditional mechanical watch...",
+          "beats": [
+            { "zh": "介绍对象：传统机械腕表的内部机芯设计", "en": "Object: The internal movement of a mechanical watch" },
+            { "zh": "设计亮点：用齿数比换速度，用摆轮往复振荡稳住每一秒节奏", "en": "Design highlight: Tooth ratios and rhythmic balance oscillation" },
+            { "zh": "赞赏理由：把看不见的能量流精准转化成可读的时间", "en": "Why admire it: Turns stored mechanical energy into steady time" }
+          ]
+        }
+      ]
+    },
+    {
+      "recipeId": "RECIPE-GPS",
+      "shortTab": { "zh": "🛰️ GPS 测距冷萃", "en": "🛰️ GPS Timing" },
+      "drinkName": { "zh": "四星测距冷萃 · GPS & Relativity", "en": "Four-Satellite Cold Brew · GPS" },
+      "topicBadge": { "zh": "口语话题：为什么 GPS 需要四颗卫星与原子钟", "en": "Speaking Topic: Why GPS Needs 4 Satellites & Relativity" },
+      "topicContext": {
+        "zh": "源自 12-24 关于 GPS 精准测时机制的英语讨论（聊到光速、手机时钟偏差，还连回了高中物理的相对论）。同样经过脱敏整理，拆成完整故事、逐轮改写与 5 颗表达豆。",
+        "en": "Adapted from a Dec 24 English discussion on GPS timing precision—connecting speed of light, phone clock offsets, and high-school relativity into a structured display recipe."
+      },
+      "illustration": "gps",
+      "illustrationCaption": {
+        "zh": "原创测距原理示意：4 颗载原子钟卫星同时求解接收机三维坐标 (x, y, z) 与时钟偏差 δt",
+        "en": "Original schematic: 4 atomic-clock satellites jointly solve 3D position (x, y, z) plus receiver clock offset δt"
+      },
+      "topicTags": ["science", "physics", "technology"],
+      "provenance": { "zh": "依据 12-24 真实 GPS 讨论独立整理（非逐字实录）", "en": "Adapted from Dec 24 GPS discussion (not verbatim)" },
+      "animationBubbles": [
+        { "speaker": "learner", "text": "How can GPS measure distance so precisely?" },
+        { "speaker": "barista", "text": "A billionth of a second equals about 30 centimetres of light travel." },
+        { "speaker": "learner", "text": "How can my phone do that with an imperfect clock?" },
+        { "speaker": "barista", "text": "Four satellites help solve three coordinates and your shared clock offset together." }
+      ],
+      "turns": [
+        {
+          "turn": 1,
+          "sourceExcerpt": "How can they do this work so precisely?",
+          "polished": "How does GPS determine distance so precisely from signal travel time?",
+          "explanation": { "zh": "用 determine distance from signal travel time 替代笼统的 do this work。", "en": "Replaces vague 'do this work' with 'determine distance from signal travel time'." }
+        },
+        {
+          "turn": 2,
+          "sourceExcerpt": "it simultaneously works",
+          "polished": "It calculates the receiver’s position and clock offset simultaneously.",
+          "explanation": { "zh": "点出同时求解“空间位置 + 接收机时钟偏差”两个关键对象。", "en": "Specifies both unknowns solved together: position and clock offset." }
+        },
+        {
+          "turn": 3,
+          "sourceExcerpt": "satellites have accurate clocks, phone doesn't",
+          "polished": "Satellites carry atomic clocks, while a phone estimates its own clock offset using at least four satellites.",
+          "explanation": { "zh": "用 carry atomic clocks 和 estimate its own clock offset 讲清四颗卫星的必要性。", "en": "Explains clearly why four satellites are required in 3D." }
+        },
+        {
+          "turn": 4,
+          "sourceExcerpt": "relativity changes the clock",
+          "polished": "The timing of the satellite clocks also has to account for special and general relativity.",
+          "explanation": { "zh": "准确归因于卫星时钟受狭义与广义相对论共同影响，需做修正。", "en": "Accurately attributes relativistic timing corrections to satellite clocks." }
+        }
+      ],
+      "part2": "I recently read about why GPS needs such accurate timing, and I was surprised by the connection with physics I had learned in high school. A GPS receiver measures when radio signals arrive from satellites. Because those signals travel at the speed of light, even a tiny timing error can cause a large error in the estimated distance. Satellites carry atomic clocks, but a phone has a much less precise clock. With signals from at least four satellites in a simplified three-dimensional model, the receiver can solve for its position and its own clock offset together. The timing of the satellite clocks also has to account for relativity. I found the idea fascinating because something I use every day relies on extremely precise measurements and several equations working together. It made an abstract physics concept feel useful and real.",
+      "expressions": [
+        {
+          "id": "G1",
+          "roast": "Light Roast · Signal",
+          "term": "signal travel time",
+          "gloss": "信号传播时间",
+          "example": "GPS determines distance from radio signal travel time.",
+          "tip": { "zh": "光速乘以传播时间就是测距基础。", "en": "Speed of light times travel time gives measured range." }
+        },
+        {
+          "id": "G2",
+          "roast": "Medium Roast · Precision",
+          "term": "atomic clock",
+          "gloss": "原子钟",
+          "example": "Satellites carry atomic clocks, while a phone has a much less precise clock.",
+          "tip": { "zh": "卫星端高精度计时的关键硬件。", "en": "Ultra-precise timekeeper aboard GPS satellites." }
+        },
+        {
+          "id": "G3",
+          "roast": "Medium Roast · Error",
+          "term": "clock offset",
+          "gloss": "时钟偏差",
+          "example": "The receiver can solve for its position and its own clock offset together.",
+          "tip": { "zh": "第四个未知量，解释为什么需要至少 4 颗卫星。", "en": "The 4th unknown solved alongside x, y, z." }
+        },
+        {
+          "id": "G4",
+          "roast": "House Blend · Math",
+          "term": "simultaneously",
+          "gloss": "同时地",
+          "example": "It calculates the receiver’s position and clock offset simultaneously.",
+          "tip": { "zh": "表达联立方程同时求解时非常地道。", "en": "Ideal for describing joint equations solved together." }
+        },
+        {
+          "id": "G5",
+          "roast": "Dark Roast · Physics",
+          "term": "account for relativity",
+          "gloss": "把相对论效应考虑在内",
+          "example": "The timing of the satellite clocks also has to account for relativity.",
+          "tip": { "zh": "account for = 将某关键因素纳入计算。", "en": "'Account for' means factor into a calculation." }
+        }
+      ],
+      "pastries": [
+        {
+          "id": "gps-croissant",
+          "icon": "croissant",
+          "pastryName": { "zh": "星轨可颂 · 有用的日常科技", "en": "Orbit Croissant · Useful Technology" },
+          "promptTitle": "Describe a useful piece of technology",
+          "angle": {
+            "zh": "从每天导航都用的手机定位切入，反差带出背后竟藏着原子钟与四星联立方程。",
+            "en": "Starts from everyday phone navigation and reveals the hidden atomic clocks and 4-satellite equations underneath."
+          },
+          "openingHook": "A piece of technology I rely on almost every day—yet rarely stop to think about—is GPS navigation...",
+          "beats": [
+            { "zh": "日常场景：每天导航打开手机几秒就能定位", "en": "Daily hook: Instant map positioning on any phone" },
+            { "zh": "背后原理：1 纳秒误差 ≈ 30 厘米，用 4 颗卫星同时解位置与时钟偏差", "en": "Mechanism: 1 ns ≈ 30 cm; 4 satellites solve position + clock offset" },
+            { "zh": "总结印象：把高深物理无缝藏进日常工具里", "en": "Close: Deep physics running invisibly in your pocket" }
+          ]
+        },
+        {
+          "id": "gps-shield",
+          "icon": "shield",
+          "pastryName": { "zh": "相对论盾牌饼 · 令人惊讶的科学概念", "en": "Relativity Shield Biscuit · Surprising Science" },
+          "promptTitle": "Describe a scientific idea that surprised you",
+          "angle": {
+            "zh": "强调“高中物理课上觉得很遥远的相对论，居然每天都在悄悄修正我手机的导航精度”。",
+            "en": "Spotlights how high-school relativity—once abstract—actively keeps everyday phone navigation accurate."
+          },
+          "openingHook": "A scientific idea that genuinely surprised me is that everyday GPS maps have to account for Einstein's relativity...",
+          "beats": [
+            { "zh": "反差感：以为相对论只在课本或宇宙学里出现", "en": "Contrast: Expected relativity to stay inside textbooks" },
+            { "zh": "核心解释：卫星高速运动与引力差异会改变原子钟走速，必须校准", "en": "Core: Special & general relativity shift satellite clock rates" },
+            { "zh": "收获感受：抽象物理公式突然变得真实又有用", "en": "Takeaway: Made textbook physics feel tangible and real" }
+          ]
+        }
+      ]
+    },
+    {
+      "recipeId": "RECIPE-SOLSTICE",
+      "shortTab": { "zh": "❄️ 冬至一阳生拿铁", "en": "❄️ Winter Solstice" },
+      "drinkName": { "zh": "冬至一阳生拿铁 · Return of Light", "en": "Solstice Latte · Return of Light" },
+      "topicBadge": { "zh": "口语话题：冬至传统与“冬至一阳生”", "en": "Speaking Topic: Winter Solstice & Return of Light" },
+      "topicContext": {
+        "zh": "源自 12-24 围绕“冬至一阳生”与岁末祝福的文化主题英语练习。展示咖啡馆不止能装硬核科技话题，也能把中式传统节气讲得温暖自然。",
+        "en": "Adapted from a Dec 24 cultural speaking practice on the Winter Solstice saying 'dongzhi yi yang sheng'—showing how cultural storytelling brews into the exact same structured format."
+      },
+      "illustration": "solstice",
+      "illustrationCaption": {
+        "zh": "原创节气意象：最长的夜晚过后，白昼弧线重新向上——“After the longest night, the light begins to return.”",
+        "en": "Original solstice arc: after the longest night, daylight shifts upward again."
+      },
+      "topicTags": ["culture", "traditions", "storytelling"],
+      "provenance": { "zh": "依据 12-24 真实冬至口语练习改编整理（不含私人照片或身份）", "en": "Adapted from Dec 24 solstice practice (no private photos/identities)" },
+      "animationBubbles": [
+        { "speaker": "learner", "text": "In Chinese, there is a phrase, 冬至一阳生." },
+        { "speaker": "barista", "text": "After the longest night, the light begins to return." },
+        { "speaker": "learner", "text": "We say something hopeful on that day." },
+        { "speaker": "barista", "text": "Even in the depths of winter, the light begins its return." }
+      ],
+      "turns": [
+        {
+          "turn": 1,
+          "sourceExcerpt": "the shortest day and longest night of the year",
+          "polished": "The winter solstice marks the shortest day and the longest night of the year in the Northern Hemisphere.",
+          "explanation": { "zh": "用 marks ... in the Northern Hemisphere 让表达完整严谨。", "en": "Adds 'marks' and 'in the Northern Hemisphere' for clarity." }
+        },
+        {
+          "turn": 2,
+          "sourceExcerpt": "a beginning of everything growing",
+          "polished": "It symbolises the gradual return of light and the beginnings of renewal.",
+          "explanation": { "zh": "symbolises + gradual return of light + renewal 比直译更优雅自然。", "en": "'Symbolises the gradual return of light and renewal' flows gracefully." }
+        },
+        {
+          "turn": 3,
+          "sourceExcerpt": "Everything can happen as I wish",
+          "polished": "I hope the coming year goes smoothly and things turn out the way I hope.",
+          "explanation": { "zh": "把中式直译换成地道自然的英语祝福句式。", "en": "Replaces literal translation with natural English phrasing." }
+        },
+        {
+          "turn": 4,
+          "sourceExcerpt": "make more wishes... something hopeful",
+          "polished": "It is a time to express hopeful and auspicious wishes.",
+          "explanation": { "zh": "express hopeful and auspicious wishes 精准传达吉祥美好的祝愿。", "en": "Captures both warmth and traditional auspicious tone." }
+        }
+      ],
+      "part2": "One Chinese tradition I find meaningful is the winter solstice. In the Northern Hemisphere, it is the day with the shortest period of daylight and the longest night. There is a Chinese saying, dongzhi yi yang sheng, which expresses the idea that the first stirrings of yang energy begin at the winter solstice. I like the way it turns a physical change in daylight into a symbol of renewal. After the longest night, the light begins to return. It is an occasion to express hopeful wishes, even though the weather may still be very cold. For me, its appeal lies in that contrast: when everything seems to be at its darkest, the direction of change has already shifted. I think that is a lovely and meaningful way of looking forward to a new year.",
+      "expressions": [
+        {
+          "id": "S1",
+          "roast": "Light Roast · Season",
+          "term": "winter solstice",
+          "gloss": "冬至",
+          "example": "The winter solstice marks the shortest day and the longest night of the year.",
+          "tip": { "zh": "节气名称，搭配 marks ... 很地道。", "en": "Pairs cleanly with 'marks'." }
+        },
+        {
+          "id": "S2",
+          "roast": "Medium Roast · Contrast",
+          "term": "the longest night",
+          "gloss": "最长的夜晚",
+          "example": "After the longest night, the light begins to return.",
+          "tip": { "zh": "用来引出明暗转折的意象。", "en": "Sets up the darkness-to-light contrast." }
+        },
+        {
+          "id": "S3",
+          "roast": "House Blend · Core Line",
+          "term": "the light begins to return",
+          "gloss": "光开始回来",
+          "example": "After the longest night, the light begins to return.",
+          "tip": { "zh": "对“冬至一阳生”非常诗意又浅显的英文转述。", "en": "Poetic yet clear English rendering of '一阳生'." }
+        },
+        {
+          "id": "S4",
+          "roast": "Medium Roast · Meaning",
+          "term": "a symbol of renewal",
+          "gloss": "新生的象征",
+          "example": "It turns a physical change in daylight into a symbol of renewal.",
+          "tip": { "zh": "讲节日或文化传统寓意时的万金油短语。", "en": "Great phrase when explaining cultural symbolism." }
+        },
+        {
+          "id": "S5",
+          "roast": "Dark Roast · Wishes",
+          "term": "hopeful and auspicious wishes",
+          "gloss": "充满希望与吉意的祝福",
+          "example": "It is a time to express hopeful and auspicious wishes.",
+          "tip": { "zh": "auspicious 特别适合描述中国传统节气的吉兆意味。", "en": "'Auspicious' fits traditional seasonal blessings nicely." }
+        }
+      ],
+      "pastries": [
+        {
+          "id": "solstice-bagel",
+          "icon": "bagel",
+          "pastryName": { "zh": "暖冬贝果 · 传统节日", "en": "Winter Bagel · Traditional Festival" },
+          "promptTitle": "Describe a traditional festival",
+          "angle": {
+            "zh": "重点讲冬至作为昼夜转折点的独特魅力：天气虽仍寒冷，但光明已经开始回升。",
+            "en": "Highlights the quiet charm of Winter Solstice: though winter stays cold, daylight has already turned upward."
+          },
+          "openingHook": "One traditional Chinese festival I find quietly meaningful is the winter solstice...",
+          "beats": [
+            { "zh": "背景交代：北半球白昼最短、黑夜最长的日子", "en": "Context: Shortest day and longest night of the year" },
+            { "zh": "文化内核：引用“冬至一阳生”，把天文变化变成新生的象征", "en": "Core: 'Dongzhi yi yang sheng' turns daylight shift into renewal" },
+            { "zh": "个人共鸣：在看似最暗的时刻，方向其实已经悄悄转向", "en": "Resonance: At the darkest point, the direction has already shifted" }
+          ]
+        },
+        {
+          "id": "solstice-croissant",
+          "icon": "croissant",
+          "pastryName": { "zh": "晨光可颂 · 一句有意义的俗语", "en": "Dawn Croissant · Meaningful Saying" },
+          "promptTitle": "Describe a meaningful saying",
+          "angle": {
+            "zh": "直接以“冬至一阳生”四字箴言为核心，先用一句英文自然解释，再讲它为什么让人感到安慰。",
+            "en": "Centers directly on the four-character phrase 'dongzhi yi yang sheng', translating its spirit naturally into English."
+          },
+          "openingHook": "A traditional saying I often think of at the end of the year is 'dongzhi yi yang sheng'—after the longest night, the light begins to return...",
+          "beats": [
+            { "zh": "引出俗语：先读音再给一句优雅英文解释", "en": "Introduce saying with a clear, poetic English gloss" },
+            { "zh": "拆解寓意：不是等春暖花开才算转机，最暗处本身就是起点", "en": "Meaning: Renewal begins at the very bottom of winter" },
+            { "zh": "落点收尾：送给新年的温暖心理锚点", "en": "Close: A calm, hopeful mindset heading into a new year" }
+          ]
+        }
+      ]
+    }
+  ],
+  "morningColdBrew": {
+    "title": { "zh": "早 8 点外带冷萃罐（Pocket Cards · 已配置待首测）", "en": "08:00 Cold Brew Jar (Pocket Cards · Pending 1st Run)" },
+    "desc": {
+      "zh": "每天早 8 点把同一天同一故事里的 5 颗表达豆装进晨间推送，再加 2–3 条标明语域的美式俚语。该板块于 12-27 新接入既有晨间简报，首次运行效果尚待核验。",
+      "en": "Packs 5 phrases from one dated story plus 2–3 US idioms into the 08:00 morning push. Configured on Dec 27; awaiting first-run check."
+    }
+  },
+  "welcomeGuide": {
+    "badge": { "zh": "进店导览 · 这座咖啡馆是什么", "en": "Welcome Guide · How This Works" },
+    "title": { "zh": "☕ 欢迎光临语言咖啡馆", "en": "☕ Welcome to Language Café" },
+    "subtitle": {
+      "zh": "这里装着我的日常英语口语 AI 工作流：把每天随口聊的真实话题，自动整理成可背诵的口语整稿、按题型改写的开口模板和 5 张口袋复习卡。",
+      "en": "Inside this café is my daily AI English-speaking workflow: turning casual chats into polished speaking scripts, prompt-adapted angles, and 5-card pocket reviews."
+    },
+    "stations": [
+      {
+        "stationId": "chat-table",
+        "icon": "🪑",
+        "step": "01",
+        "sceneTitle": { "zh": "临窗聊天桌 · 和店员聊话题", "en": "Window Table · Voice Chat" },
+        "productRole": { "zh": "口语对话输入", "en": "Speaking Input" },
+        "desc": {
+          "zh": "坐下跟 Cove 等店员聊一个感兴趣的话题（机械表 / GPS / 冬至），聊完店员把对话纸条送去吧台。",
+          "en": "Chat with barista NPCs like Cove about real topics (watches, GPS, solstice); the transcript slip heads straight to the bar."
+        }
+      },
+      {
+        "stationId": "recipe-wall",
+        "icon": "📋",
+        "step": "02",
+        "sceneTitle": { "zh": "吧台配方墙 · 冲泡咖啡配方", "en": "Menu Wall · Recipe Script" },
+        "productRole": { "zh": "结构化整稿生成", "en": "Structured Script" },
+        "desc": {
+          "zh": "咖啡师 Juniper 自动产出「完整口述稿 + 逐轮修改对照 + 表达清单」，像配方表一样挂在墙上随时复盘。",
+          "en": "Barista Juniper distills each session into a full Part 2 script, turn-by-turn edits, and key expressions."
+        }
+      },
+      {
+        "stationId": "pastry-case",
+        "icon": "🥯",
+        "step": "03",
+        "sceneTitle": { "zh": "玻璃点心柜 · 按题型烘点心", "en": "Pastry Case · Topic Cuts" },
+        "productRole": { "zh": "一鱼多吃适配题型", "en": "Prompt Reuse" },
+        "desc": {
+          "zh": "Ember 把同一篇真实故事切出不同开口角度（聊物品 / 聊原理 / 聊经历），一段素材能答多道题。",
+          "en": "Ember reframes one real story into tailored openings so a single topic covers multiple speaking prompts."
+        }
+      },
+      {
+        "stationId": "bean-shelf",
+        "icon": "🫘",
+        "step": "04",
+        "sceneTitle": { "zh": "烘焙豆罐架 · 抽 5 颗表达豆", "en": "Bean Shelf · 5 Flip Cards" },
+        "productRole": { "zh": "轻量口袋复习", "en": "5-Card Review" },
+        "desc": {
+          "zh": "Sky 把当次对话最地道的 5 个表达做成翻翻卡，并配合早 8 点冷萃推送随手巩固。",
+          "en": "Sky packs 5 authentic phrases from one story into flip cards, paired with the 08:00 morning review push."
+        }
+      }
+    ]
+  },
+  "aboutPlaque": {
+    "title": { "zh": "▶ 工作实录 · 语言咖啡馆说明", "en": "▶ Proof of Work · Language Café" },
+    "summary": {
+      "zh": "语言咖啡馆把 Wilson 日常练英语的完整流程装进了 4 件真实店面物件：临窗圆桌（聊一个跨学科或生活话题）→ 吧台配方墙（整理成完整整稿、逐轮改写与 5 颗表达豆）→ 玻璃点心柜（把同一段真实故事按不同题型切出开口和重点）→ 烘焙豆罐架（随时翻卡复习）。",
+      "en": "Language Café maps Wilson's real English workflow onto 4 café fixtures: Window Table (voice chat) → Menu Wall (full script, turn edits & 5 phrases) → Pastry Case (topic-adapted prompt cuts) → Bean Shelf (same-story flip cards)."
+    },
+    "realRecord": {
+      "zh": "真实归档核验：12-26 单场复盘产出 6 页 Word（14 轮对话、8 段整稿、20 条表达、12 项纠错），12-25 机械腕表与 12-24 冬至/GPS 讨论及私人手机故事站均已存在。店内展示的三套配方为依据真实话题重新整理的展陈改编稿（非逐字实录），不宣称雅思提分。",
+      "en": "Verified records: Dec 26 compiled a 6-page DOCX (14 turns, 8 paragraphs, 20 phrases, 12 fixes), alongside Dec 25 mechanical watch & Dec 24 solstice/GPS sessions on a private mobile site. The 3 café recipes are adapted display editions (not verbatim transcripts) with no exam score claims."
+    },
+    "showcaseSlotNote": {
+      "zh": "实机截图 / 录屏采集队列（当前尚未上传真实录屏，绝不用假界面冒充实机）：待脱敏裁剪完成并经本人确认后，将在此直接播放 15–25 秒 GPT App / 手机故事站真实操作录屏。",
+      "en": "Real App Screenshots & Recordings (currently awaiting redacted uploads—never faked with mock UI): approved 15–25s walkthrough clips will appear directly here."
+    }
+  }
+}

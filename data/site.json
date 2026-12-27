@@ -1,0 +1,28 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-27",
+  "showMediaPlaceholders": false,
+  "contact": {
+    "byline": "@Willllson, Law Student at SYSU",
+    "email": "willllson0905@gmail.com",
+    "links": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "handle": "@WillllsonWen",
+        "url": "https://github.com/WillllsonWen"
+      }
+    ]
+  },
+  "brand": {
+    "name": "Wilson's Garden",
+    "subtitle": {
+      "zh": "个人电子花园与日常 AI 小工具",
+      "en": "Personal Pixel Garden & Everyday AI Tools"
+    },
+    "tagline": {
+      "zh": "一座正在慢慢生长的电子花园：收录日常在用的英语学习、法务整理、定时邮局与小工具。",
+      "en": "A growing pixel garden of everyday AI tools for speaking practice, legal checklists, daily dispatches, and side-by-side reviews."
+    }
+  }
+}

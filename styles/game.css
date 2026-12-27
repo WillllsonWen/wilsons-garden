@@ -1,0 +1,1900 @@
+/* Wilson's Garden — Full-Viewport Pixel RPG World & Warm Cozy Overlays */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #2b2018;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.hud-mobile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 196px;
+  padding: 6px;
+  background: rgba(255, 252, 245, 0.98);
+  border: 2px solid #3c2f24;
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 rgba(24, 18, 12, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: auto;
+  z-index: 35;
+}
+
+.hud-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1.5px solid #dfd3bf;
+  border-radius: 5px;
+  background: #faf6ee;
+  color: #241c16;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hud-menu-item.is-active {
+  background: #241c16;
+  border-color: #241c16;
+  color: #fffdf7;
+}
+
+.hud-menu-item.is-quiet {
+  background: transparent;
+  border-color: #e6dcc8;
+  color: #5d5144;
+  font-size: 12.5px;
+}
+
+/* ---------- Understated Contact Card & Quiet Quick-Browse Footer ---------- */
+.contact-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-byline {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #3d3328;
+  padding: 2px 2px 0;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: #faf6ee;
+  border: 1.5px solid #dfd3bf;
+  border-radius: 6px;
+  color: #241c16;
+  text-decoration: none;
+}
+
+.contact-row.is-link:hover {
+  border-color: #23704d;
+  background: #ffffff;
+}
+
+.contact-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7c6b58;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  display: block;
+  font-size: 14px;
+  color: #211a14;
+  word-break: break-all;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-link-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.contact-ext {
+  font-size: 15px;
+  font-weight: 800;
+  color: #23704d;
+}
+
+.browse-quiet-foot {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed #dfd3bf;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.quiet-byline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6a5e50;
+}
+
+.browse-quiet-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.quiet-link-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6a5e50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quiet-link-btn:hover {
+  color: #1f3a32;
+  text-decoration: underline;
+}
+
+/* ---------- First-Entry Café Welcome Guide ---------- */
+.guide-station-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guide-station-card {
+  text-align: left;
+  padding: 13px 14px;
+  background: #faf6ee;
+  border: 1.5px solid #dfd3bf;
+  border-radius: 7px;
+  color: #241c15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
+}
+
+.guide-station-card:hover {
+  border-color: #c7871a;
+  background: #fffdf7;
+  transform: translateY(-1px);
+}
+
+.guide-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.guide-step-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #2b221a;
+  color: #fffdf5;
+}
+
+.guide-role-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4f3eb;
+  color: #1f6846;
+}
+
+.guide-station-card strong {
+  font-size: 14px;
+  color: #211a14;
+}
+
+.guide-station-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #554a3e;
+}
+
+.guide-footnote {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b5e50;
+  background: #f5efe3;
+  border-radius: 5px;
+  padding: 9px 12px;
+}
+
+button:focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 2px;
+}
+
+.game-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.world-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* ---------- Floating Game HUD ---------- */
+.hud-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 35;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-left-cluster,
+.hud-right-cluster {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.hud-location-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px;
+  background: rgba(255, 252, 245, 0.95);
+  border: 2px solid #3c2f24;
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 rgba(28, 22, 16, 0.28);
+  line-height: 1.25;
+}
+
+.hud-location-plaque.is-cafe {
+  border-color: #9e681e;
+  background: rgba(255, 250, 238, 0.96);
+}
+
+.hud-loc-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.hud-location-plaque strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #241c16;
+}
+
+.hud-location-plaque small {
+  display: block;
+  font-size: 11px;
+  color: #6b5b4c;
+}
+
+.hud-btn {
+  padding: 7px 11px;
+  background: rgba(255, 252, 245, 0.94);
+  color: #261e17;
+  border: 2px solid #3c2f24;
+  border-radius: 5px;
+  box-shadow: 2px 2px 0 rgba(28, 22, 16, 0.25);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 110ms ease, background 110ms ease;
+}
+
+.hud-btn:hover {
+  transform: translate(-1px, -1px);
+  background: #ffffff;
+}
+
+.hud-btn.is-accent {
+  background: #c7871a;
+  border-color: #5e3d0a;
+  color: #ffffff;
+}
+
+.hud-btn.is-accent:hover {
+  background: #b17412;
+}
+
+.hud-btn.is-active {
+  background: #241c16;
+  color: #fffdf7;
+}
+
+.hud-btn.is-mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Live Event Toast ---------- */
+.hud-toast {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: min(92vw, 620px);
+  padding: 9px 16px;
+  background: rgba(31, 38, 43, 0.95);
+  color: #fffdf7;
+  border: 2px solid #f2c14e;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.hud-toast[hidden] {
+  display: none;
+}
+
+/* ---------- Bottom Game Bar ---------- */
+.hud-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hud-bottom-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  padding: 7px 14px;
+  background: rgba(31, 26, 22, 0.88);
+  color: #f7f2e6;
+  border: 2px solid #8f6b47;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(4px);
+}
+
+.hud-hint-text {
+  font-size: 12.5px;
+  color: #ebe2d0;
+}
+
+.hud-interact-btn {
+  padding: 5px 12px;
+  background: #f2c14e;
+  color: #241b12;
+  border: 1.5px solid #6b4c14;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.cafe-dock-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dock-chip {
+  padding: 6px 10px;
+  background: rgba(255, 250, 240, 0.96);
+  color: #2b2119;
+  border: 1.5px solid #5c432c;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dock-chip:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dock-chip.is-highlight {
+  background: #c7871a;
+  border-color: #f2c14e;
+  color: #ffffff;
+}
+
+.dock-chip.is-new {
+  background: #23704d;
+  border-color: #9ae6b4;
+  color: #ffffff;
+}
+
+.dock-chip.is-skip {
+  background: #3b444a;
+  border-color: #cbd5e1;
+  color: #ffffff;
+}
+
+/* ---------- Spacious Editorial Recipe Wall & Schematics ---------- */
+.rpg-modal-body.is-spacious {
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.topic-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-pill {
+  padding: 7px 14px;
+  border: 1.5px solid #d5c8b2;
+  border-radius: 999px;
+  background: #f8f3e8;
+  color: #3a2e23;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.topic-pill:hover {
+  border-color: #23704d;
+}
+
+.topic-pill.is-active {
+  background: #1f3a32;
+  border-color: #1f3a32;
+  color: #fffdf6;
+}
+
+.recipe-context-hero {
+  background: #f9f5ec;
+  border: 1px solid #e2d7c3;
+  border-radius: 8px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recipe-context-copy {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: #3f352c;
+}
+
+.topic-figure {
+  margin: 0;
+}
+
+.topic-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1.5px solid #2b3c3a;
+}
+
+.topic-figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6c5f52;
+  text-align: center;
+}
+
+.recipe-segment-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: #f2eadc;
+  padding: 5px;
+  border-radius: 7px;
+}
+
+.seg-tab {
+  padding: 9px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #54473a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.seg-tab.is-active {
+  background: #ffffff;
+  color: #1c2422;
+  box-shadow: 0 2px 6px rgba(32, 26, 20, 0.1);
+}
+
+.recipe-editorial-pane {
+  background: #ffffff;
+  border: 1.5px solid #e4dac8;
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+
+.recipe-pane-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #23704d;
+  margin-bottom: 12px;
+}
+
+.recipe-prose {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: #221d18;
+}
+
+.recipe-inline-beans {
+  padding-top: 14px;
+  border-top: 1px dashed #ddd2bf;
+}
+
+.rib-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b5d4f;
+  margin-bottom: 8px;
+}
+
+.rib-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.rib-chips span {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #f7f2e7;
+  border: 1px solid #e2d6c0;
+  color: #463a2f;
+}
+
+.rib-chips strong {
+  color: #1f3a32;
+}
+
+.clean-turns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clean-turn-card {
+  padding: 13px 15px;
+  background: #faf6ee;
+  border: 1px solid #e5dac7;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ct-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.ct-row p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ct-row span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.ct-row.is-raw span {
+  background: #fbe7e4;
+  color: #a8372b;
+}
+
+.ct-row.is-pol span {
+  background: #e4f3eb;
+  color: #1f6846;
+}
+
+.ct-tip {
+  font-size: 12.5px;
+  color: #5c5146;
+  padding-left: 64px;
+}
+
+.clean-beans-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clean-bean-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #faf6ee;
+  border: 1px solid #e5dac7;
+  border-radius: 6px;
+}
+
+.cb-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #23704d;
+  padding: 2px 7px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cb-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.cb-head strong {
+  font-size: 14.5px;
+  color: #1e2422;
+}
+
+.cb-head span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b85541;
+}
+
+.cb-ex {
+  font-size: 13.5px;
+  color: #2d251e;
+  margin-bottom: 2px;
+}
+
+.cb-tip {
+  font-size: 12px;
+  color: #6b5f52;
+}
+
+.recipe-provenance-foot {
+  font-size: 12px;
+  color: #776a5c;
+  text-align: right;
+}
+
+.chat-bubbles-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #f9f5ec;
+  border: 1px solid #e2d7c3;
+  border-radius: 6px;
+}
+
+.pastry-shelf-grid.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---------- RPG Modal Overlays ---------- */
+.rpg-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(24, 19, 15, 0.62);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  user-select: text;
+}
+
+.rpg-overlay-backdrop[hidden] {
+  display: none;
+}
+
+.rpg-modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  background: #fffdf8;
+  border: 2.5px solid #35291f;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 rgba(20, 15, 10, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rpg-modal.is-compact {
+  max-width: 540px;
+}
+
+.rpg-modal.is-wide {
+  max-width: 860px;
+}
+
+.rpg-modal.is-tall {
+  max-width: 960px;
+}
+
+.rpg-modal-head {
+  padding: 16px 20px;
+  background: #f6efe2;
+  border-bottom: 2px solid #dfd3bf;
+  border-top: 5px solid var(--accent, #c7871a);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rpg-modal-head h2 {
+  margin: 5px 0 3px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: #231c16;
+}
+
+.rpg-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #5e5144;
+}
+
+.rpg-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--accent, #c7871a);
+  color: #ffffff;
+}
+
+.rpg-badge.is-locked {
+  background: #6d6960;
+}
+
+.rpg-badge.is-open {
+  background: #23704d;
+}
+
+.rpg-close-btn {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #bfb29b;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #3d3126;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.rpg-close-btn:hover {
+  border-color: #2c2219;
+  color: #111111;
+}
+
+.rpg-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rpg-modal-body > * {
+  flex-shrink: 0;
+}
+
+.rpg-modal-foot {
+  padding: 12px 20px;
+  background: #f6efe2;
+  border-top: 1.5px solid #dfd3bf;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rpg-lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #2b231c;
+}
+
+.rpg-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #7c5c38;
+  margin-bottom: 6px;
+}
+
+.rpg-btn {
+  padding: 8px 14px;
+  border: 1.5px solid #35291f;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #241c15;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(35, 28, 22, 0.16);
+}
+
+.rpg-btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.rpg-btn.is-primary {
+  background: #c7871a;
+  border-color: #6b470c;
+  color: #ffffff;
+}
+
+.rpg-btn.is-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.id-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #26201a;
+  color: #ffffff;
+}
+
+.status-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.status-ok { background: var(--status-ok-bg); color: var(--status-ok); }
+.status-info { background: var(--status-info-bg); color: var(--status-info); }
+.status-warn { background: var(--status-warn-bg); color: var(--status-warn); }
+.status-neutral { background: var(--status-neutral-bg); color: var(--status-neutral); }
+
+/* ---------- Locked Building & Signpost ---------- */
+.rpg-mini-list-box {
+  background: #f8f3e9;
+  border: 1px solid #e1d6c1;
+  border-radius: 5px;
+  padding: 12px 14px;
+}
+
+.rpg-preview-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.rpg-preview-ul li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rpg-privacy-note {
+  font-size: 12px;
+  color: #6c6155;
+  background: #f3f0e9;
+  border-left: 3px solid #968b7b;
+  padding: 8px 11px;
+  border-radius: 2px;
+}
+
+/* ---------- Chat Table Modal ---------- */
+.voice-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.voice-pills,
+.browse-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.voice-pill {
+  padding: 5px 11px;
+  border: 1.5px solid #d5c8b2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3d3126;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.voice-pill.is-active {
+  background: #2b221a;
+  border-color: #2b221a;
+  color: #ffffff;
+}
+
+.chat-rounds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-round-box {
+  background: #f9f5ec;
+  border: 1px solid #e0d5c1;
+  border-radius: 5px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-line {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13.5px;
+}
+
+.chat-line p {
+  margin: 0;
+}
+
+.chat-who {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.chat-line.is-user .chat-who {
+  background: #e4eafb;
+  color: #2c43a8;
+}
+
+.chat-line.is-npc .chat-who {
+  background: #fbf0d5;
+  color: #9e6814;
+}
+
+.chat-tip {
+  font-size: 12px;
+  color: #256f4d;
+  background: #e6f4ec;
+  padding: 5px 9px;
+  border-radius: 3px;
+}
+
+/* ---------- Recipe Menu Wall Chalkboard ---------- */
+.recipe-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.recipe-tab {
+  text-align: left;
+  padding: 9px 11px;
+  background: #f7f1e5;
+  border: 1.5px solid #d9ccb6;
+  border-radius: 5px;
+  color: #2b221a;
+}
+
+.recipe-tab strong {
+  display: block;
+  font-size: 13px;
+}
+
+.recipe-tab small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #776959;
+}
+
+.recipe-tab.is-active {
+  background: #1f3a32;
+  border-color: #1f3a32;
+  color: #fffdf6;
+}
+
+.recipe-tab.is-active small {
+  color: #a9d9c2;
+}
+
+.chalkboard-card {
+  background: #20332d;
+  color: #f4efe3;
+  border: 3px solid #6b4b2f;
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.chalk-top {
+  border-bottom: 1px dashed rgba(244, 239, 227, 0.28);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.chalk-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f2c14e;
+}
+
+.chalk-top h3 {
+  margin: 4px 0 4px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.chalk-formula {
+  margin: 0;
+  font-size: 13px;
+  color: #c8ded2;
+}
+
+.recipe-three-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 16px;
+}
+
+.recipe-part-head {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f2c14e;
+  margin-bottom: 8px;
+}
+
+.recipe-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recipe-turn-row {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.rt-raw,
+.rt-pol {
+  margin-bottom: 3px;
+}
+
+.rt-raw span,
+.rt-pol span {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.rt-raw span {
+  background: rgba(239, 138, 120, 0.25);
+  color: #ffbeb3;
+}
+
+.rt-pol span {
+  background: rgba(110, 231, 183, 0.25);
+  color: #a7f3d0;
+}
+
+.rt-note {
+  font-size: 11.5px;
+  color: #c7d6cf;
+}
+
+.recipe-manuscript {
+  margin: 0;
+  padding: 11px 13px;
+  background: rgba(255, 253, 245, 0.08);
+  border-left: 3px solid #f2c14e;
+  border-radius: 3px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #ffffff;
+}
+
+.recipe-expr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.recipe-expr-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+.recipe-expr-list strong {
+  color: #fde68a;
+}
+
+.private-recipe-box p {
+  margin: 0;
+  font-size: 14px;
+  color: #e2ebe6;
+}
+
+/* ---------- Pastry Case ---------- */
+.pastry-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pastry-card-btn {
+  padding: 12px;
+  background: #faf5eb;
+  border: 2px solid #dfd3bf;
+  border-radius: 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #2b221a;
+}
+
+.pastry-card-btn.is-active {
+  background: #f5effa;
+  border-color: #7a5b9a;
+  box-shadow: 3px 3px 0 rgba(122, 91, 154, 0.2);
+}
+
+.pastry-icon {
+  font-size: 28px;
+}
+
+.pastry-card-btn strong {
+  font-size: 13px;
+}
+
+.pastry-card-btn small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #6b5e51;
+}
+
+.pastry-detail-card {
+  background: #faf6ee;
+  border: 1.5px solid #dfd3bf;
+  border-radius: 6px;
+  padding: 15px 16px;
+}
+
+.pastry-detail-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pastry-big-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.pastry-detail-top h3 {
+  margin: 2px 0 4px;
+  font-size: 17px;
+}
+
+.pastry-angle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #54493e;
+}
+
+.pastry-hook-box {
+  background: #ffffff;
+  border: 1px solid #dfd3bf;
+  border-left: 4px solid #7a5b9a;
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.pastry-hook-box span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7a5b9a;
+  margin-bottom: 4px;
+}
+
+.pastry-hook-box blockquote {
+  margin: 0;
+  font-size: 14px;
+  color: #231c16;
+}
+
+.pastry-beats {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+/* ---------- Bean Jar Flashcards ---------- */
+.bean-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bean-bar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.bean-flip-card {
+  width: 100%;
+  min-height: 184px;
+  padding: 20px 18px;
+  background: #fffdf7;
+  border: 2px solid #35291f;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 rgba(35, 28, 22, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  color: #241c15;
+}
+
+.bean-flip-card.is-flipped {
+  background: #fff9ec;
+  border-color: #b85541;
+}
+
+.bean-roast-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8c6a4a;
+}
+
+.bean-phrase {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.bean-zh-big {
+  font-size: 17px;
+  font-weight: 800;
+  color: #b85541;
+}
+
+.bean-sent-big {
+  font-size: 13.5px;
+  background: #f5eee1;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.bean-tip {
+  font-size: 12px;
+  color: #5f5347;
+}
+
+.bean-tap-hint {
+  font-size: 12.5px;
+  color: #b85541;
+  font-weight: 700;
+}
+
+.bean-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bean-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.bean-dot {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #d5c8b2;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bean-dot.is-seen {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok);
+  color: var(--status-ok);
+}
+
+.bean-dot.is-cur {
+  background: #b85541;
+  border-color: #743225;
+  color: #ffffff;
+}
+
+.bean-list-all {
+  display: grid;
+  gap: 8px;
+}
+
+.bean-list-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #faf5eb;
+  border: 1px solid #e1d5c0;
+  border-radius: 4px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+}
+
+.bean-zh {
+  color: #b85541;
+  font-weight: 700;
+}
+
+.bean-sent {
+  font-size: 12.5px;
+  color: #5c5045;
+  margin-top: 2px;
+}
+
+.coldbrew-box {
+  background: #edf6f8;
+  border: 1px solid #b8d8df;
+  border-radius: 5px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  color: #214a52;
+}
+
+.coldbrew-box p {
+  margin: 4px 0 0;
+}
+
+/* ---------- Entrance Plaque & Quick Browse ---------- */
+.plaque-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.plaque-station-btn {
+  text-align: left;
+  padding: 10px 12px;
+  background: #faf5eb;
+  border: 1.5px solid #d9ccb6;
+  border-radius: 5px;
+  color: #261e17;
+}
+
+.plaque-station-btn:hover {
+  border-color: #c7871a;
+  background: #fffdf7;
+}
+
+.plaque-station-btn strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.plaque-station-btn span {
+  display: block;
+  font-size: 12px;
+  color: #66584b;
+}
+
+.plaque-record-text {
+  margin: 0;
+  font-size: 13px;
+  color: #3e352d;
+}
+
+.showcase-slot-box {
+  background: #f5f2fa;
+  border: 1.5px dashed #b9a8d8;
+  border-radius: 5px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #463a5c;
+}
+
+.showcase-slot-box p {
+  margin: 0;
+}
+
+.plaque-media-list img,
+.plaque-media-list video {
+  width: 100%;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.browse-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.browse-lab-card {
+  background: #faf6ee;
+  border: 1.5px solid #dfd3bf;
+  border-left: 5px solid var(--accent, #3550c4);
+  border-radius: 5px;
+  padding: 12px 14px;
+}
+
+.browse-lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.browse-lab-head h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.browse-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.browse-prod-item {
+  background: #ffffff;
+  border: 1px solid #e3d8c4;
+  border-radius: 6px;
+  padding: 12px 13px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.browse-prod-title {
+  font-size: 14px;
+  color: #211a14;
+}
+
+.browse-prod-tagline {
+  margin: 0;
+  color: #4f4438;
+  line-height: 1.5;
+}
+
+.browse-feat-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #5d5144;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.boot-error {
+  margin: 24px;
+  padding: 20px;
+  background: #fffdf8;
+  border: 2px solid #35291f;
+  border-radius: 6px;
+}
+
+/* ---------- Mobile Responsive & Safe Area ---------- */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .hud-top {
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 6px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .hud-left-cluster,
+  .hud-right-cluster {
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .hud-left-cluster {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .hud-right-cluster {
+    flex: 0 0 auto;
+  }
+
+  .hud-location-plaque {
+    padding: 5px 9px;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hud-location-plaque strong {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-loc-icon {
+    font-size: 15px;
+  }
+
+  .hud-location-plaque small {
+    display: none;
+  }
+
+  .hud-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .hud-back-compact,
+  .hud-menu-toggle {
+    min-width: 36px;
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+
+  .hud-toast {
+    top: calc(56px + env(safe-area-inset-top));
+    font-size: 12px;
+    padding: 7px 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .hud-bottom {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .hud-bottom-bar {
+    width: 100%;
+    padding: 6px 8px;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .cafe-dock-chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 1px;
+  }
+
+  .cafe-dock-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 7px 11px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  /* Native-style mobile bottom-sheet modal */
+  .rpg-overlay-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .rpg-modal,
+  .rpg-modal.is-compact,
+  .rpg-modal.is-wide,
+  .rpg-modal.is-tall {
+    max-width: 100%;
+    max-height: 89dvh;
+    border-radius: 16px 16px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: 0 -6px 24px rgba(16, 12, 8, 0.35);
+  }
+
+  .rpg-modal-head {
+    position: relative;
+    padding: 18px 14px 12px;
+  }
+
+  .rpg-modal-head::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(60, 47, 36, 0.24);
+  }
+
+  .rpg-modal-head h2 {
+    font-size: 17px;
+  }
+
+  .rpg-close-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .rpg-modal-body,
+  .rpg-modal-body.is-spacious {
+    padding: 14px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rpg-modal-foot {
+    padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+
+  .rpg-btn {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+
+  .topic-switcher-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .topic-switcher-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topic-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 7px 12px;
+  }
+
+  .recipe-segment-tabs {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .seg-tab {
+    padding: 8px 4px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .recipe-editorial-pane {
+    padding: 14px 14px;
+  }
+
+  .recipe-prose {
+    font-size: 14.5px;
+    line-height: 1.78;
+  }
+
+  .ct-tip {
+    padding-left: 0;
+  }
+
+  .recipe-three-parts,
+  .pastry-shelf-grid,
+  .pastry-shelf-grid.is-two,
+  .plaque-map-grid,
+  .guide-station-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bean-nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bean-nav-row .bean-dots {
+    grid-column: 1 / -1;
+    order: -1;
+    justify-content: center;
+  }
+}
+
+/* Short landscape phones (e.g. 844x390) */
+@media (max-height: 480px) and (pointer: coarse) {
+  .hud-top {
+    top: max(6px, env(safe-area-inset-top));
+  }
+
+  .hud-location-plaque {
+    padding: 4px 8px;
+  }
+
+  .hud-location-plaque small {
+    display: none;
+  }
+
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  .hud-bottom {
+    bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .rpg-modal {
+    max-height: 94dvh;
+  }
+}

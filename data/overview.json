@@ -1,0 +1,116 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-27",
+  "spaces": [
+    {
+      "id": "language",
+      "accent": "#C7871A",
+      "name": { "zh": "语言咖啡馆", "en": "Language Café" },
+      "subtitle": { "zh": "英语口语练习与结构化复盘", "en": "English Speaking Practice & Structured Recaps" },
+      "items": [
+        {
+          "title": { "zh": "口语故事库 · Story Corpus", "en": "Story Corpus" },
+          "tagline": {
+            "zh": "把日常英语聊天自动整理成完整口述稿、逐句改写、题型切入和 5 张口袋复习卡",
+            "en": "Turns everyday voice English chats into cohesive scripts, turn edits, prompt cuts & 5 flip cards"
+          },
+          "features": [
+            { "zh": "临窗聊天桌：先自然聊完感兴趣的话题（机械表 / GPS / 冬至），不被中途打断", "en": "Uninterrupted topic chats (watches, GPS, solstice) before post-session review" },
+            { "zh": "吧台配方墙：自动生成完整口述稿、逐轮地道改写与 5 颗同源表达豆", "en": "Compiles full spoken scripts, turn-by-turn edits, and 5 anchored phrases" },
+            { "zh": "点心柜与豆罐架：一段真实素材按不同题型切出开口，并支持随时翻卡复习", "en": "Reframes one real story across speaking prompts with quick pocket flip cards" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "accent": "#B85541",
+      "name": { "zh": "法律档案阁", "en": "Legal Archive" },
+      "subtitle": { "zh": "凭证核验底稿与法学分析演练", "en": "Evidence Verification & Legal Analysis Drills" },
+      "items": [
+        {
+          "title": { "zh": "新旧凭证交叉核对", "en": "Evidence Reconciliation" },
+          "tagline": {
+            "zh": "对照既有费用附表与新增凭证，辅助识别重复项、新增候选项与金额差异",
+            "en": "Cross-checks new receipts against prior fee schedules to flag duplicates, additions & amount gaps"
+          },
+          "features": [
+            { "zh": "逐笔核对日期、票号、项目与金额，先做结构化比对与差异标红", "en": "Matches receipt IDs, dates, items, and amounts with explicit discrepancy flags" },
+            { "zh": "严格区分“事实比对 / 计入规则 / 法律归责”三层，原件核验与定性由人工把握", "en": "Separates factual matching, inclusion rules, and human legal attribution" }
+          ]
+        },
+        {
+          "title": { "zh": "法学研究与答辩演练", "en": "Legal Analysis & Defense Prep" },
+          "tagline": {
+            "zh": "按交易角色拆解合同义务与救济主线，辅助模拟答辩追问与中英试讲",
+            "en": "Breaks down platform roles, duties & remedies with mock panel Q&A and bilingual drills"
+          },
+          "features": [
+            { "zh": "区分自营、代理与导流等不同交易角色，保持论证主线清晰", "en": "Clarifies direct, agency, and referral roles to keep legal analysis structured" },
+            { "zh": "生成连续追问演练清单，并联动口语流程进行双语陈述练习", "en": "Builds follow-up Q&A drills paired with bilingual spoken rehearsal" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life-os",
+      "accent": "#466875",
+      "name": { "zh": "每日邮局", "en": "Daily Post" },
+      "subtitle": { "zh": "早晚定时简报、原理小课堂与行程对照", "en": "Scheduled Briefings, Nightly Explainers & Trip Comparisons" },
+      "items": [
+        {
+          "title": { "zh": "每日一问 · 原理小课堂", "en": "Nightly Mechanism Brief" },
+          "tagline": {
+            "zh": "每晚围绕一个具体工程或科学问题讲清背后原理，配图解与 3 道检验小题",
+            "en": "Nightly single-topic engineering or science explainer with diagrams and 3 check questions"
+          },
+          "features": [
+            { "zh": "聚焦具体运转机制（如机械表传动、GPS 测距、空气动力学），避免泛泛科普", "en": "Unpacks concrete mechanisms rather than surface summaries" },
+            { "zh": "文末附 3 道闭合小测题，并根据阅读反馈持续调整选题深度", "en": "Ends with 3 quick checks and adapts future topics from feedback" }
+          ]
+        },
+        {
+          "title": { "zh": "晨报与周回顾", "en": "Morning Briefing & Weekly Review" },
+          "tagline": {
+            "zh": "固定时段聚合天气、待办提醒与复习卡，遇到变动先确认再调整计划",
+            "en": "Bundles weather, reminders, and review cards into calm daily slots with confirm-first rescheduling"
+          },
+          "features": [
+            { "zh": "早 8 点一条消息看完天气、当日提醒与轻量复习题，减少多 App 切换", "en": "Combines weather, key reminders, and quick review prompts into one calm push" },
+            { "zh": "临时改期先确认细节再重排，周末按实际完成情况温和复盘", "en": "Confirms changes before rescheduling and runs lightweight weekly check-ins" }
+          ]
+        },
+        {
+          "title": { "zh": "路线对照手册", "en": "Trip Option Comparison" },
+          "tagline": {
+            "zh": "先锁定天数、预算与节奏偏好，并列对比不同出行方案的交通与取舍",
+            "en": "Compares contrasting trip routes side-by-side across budget, transit transfers, and pace"
+          },
+          "features": [
+            { "zh": "摊平“轻松慢游”与“高效打卡”等方案的取舍差异，辅助直观拍板", "en": "Lays out clear trade-offs between relaxed and packed itineraries" },
+            { "zh": "选定方案后整理成可直接对照使用的轻量出行清单", "en": "Compiles the chosen option into an actionable checklist" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-engineering",
+      "accent": "#3B4CCA",
+      "name": { "zh": "盲测工坊", "en": "Blind-Test Studio" },
+      "subtitle": { "zh": "隐去来源标签的双栏回答对比工具", "en": "Side-by-Side Anonymous Answer Comparison" },
+      "items": [
+        {
+          "title": { "zh": "AI 回答盲选", "en": "Blind Answer Comparison" },
+          "tagline": {
+            "zh": "把两份同题回答隐去标签并列展示，按可读性、信息完整度与实用性直观盲选",
+            "en": "Displays two unlabeled answers side-by-side to compare clarity, completeness, and usability"
+          },
+          "features": [
+            { "zh": "同题匿名并列展示，避免先入为主的标签偏见", "en": "Side-by-side unlabeled view prevents label bias" },
+            { "zh": "支持分维度选择优胜项或同时指出两份的不足，再揭晓各自问题", "en": "Supports dimension-level comparison and reveals specific flaws after choosing" }
+          ]
+        }
+      ]
+    }
+  ]
+}

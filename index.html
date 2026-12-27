@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b2018" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Wilson's Garden · 电子花园</title>
+  <meta name="description" content="Wilson's Garden — 一座可以走进去互动的像素 AI 工作流作品集，首期开放语言咖啡馆。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wilson's Garden · 电子花园" />
+  <meta property="og:description" content="像素交互式 AI 工作流作品集：走进语言咖啡馆，看日常口语对话如何酿成结构化表达配方。" />
+  <meta property="og:image" content="./assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wilson's Garden · 电子花园" />
+  <meta name="twitter:description" content="Playable pixel garden portfolio featuring Language Café." />
+  <meta name="twitter:image" content="./assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232c353b'/%3E%3Cpolygon points='2,2 14,2 2,14' fill='%23c7871a'/%3E%3Cpolygon points='14,2 14,14 2,14' fill='%234f8a57'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23fffdf7' stroke='%232c353b' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/game.css" />
+</head>
+<body>
+  <div id="game-app" class="game-viewport">
+    <canvas id="world-canvas" class="world-canvas" aria-label="Wilson's Garden playable pixel world"></canvas>
+
+    <!-- Floating Top HUD -->
+    <header id="hud-top" class="hud-top"></header>
+
+    <!-- Live Event Toast -->
+    <div id="hud-toast" class="hud-toast" hidden role="status" aria-live="polite"></div>
+
+    <!-- Floating Bottom Controls / Action Strip -->
+    <footer id="hud-bottom" class="hud-bottom"></footer>
+
+    <!-- Interactive RPG Overlays (Recipe Wall, Pastry Case, Bean Shelf, Quick Browse, Locked Notice) -->
+    <div id="overlay-root" class="rpg-overlay-backdrop" hidden></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

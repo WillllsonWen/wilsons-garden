@@ -1,0 +1,88 @@
+/* Wilson's World Design Tokens
+ * Campus canvas: sunlit Smallville-inspired top-down pixel palette
+ * Product & demo pages: crisp neutral editorial / engineering wireframe clarity
+ */
+
+:root {
+  /* Neutrals */
+  --bg-page: #f7f4ec;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1ede3;
+  --bg-code: #f5f3ed;
+  --ink-primary: #1d2428;
+  --ink-secondary: #4a555c;
+  --ink-muted: #6c777e;
+  --border-hairline: #ddd6c7;
+  --border-strong: #2c353b;
+
+  /* Campus environment */
+  --campus-grass: #dce6ce;
+  --campus-path: #e7dfc8;
+  --campus-water: #2f7e8a;
+
+  /* Seven Labs palette (per Doc 05) */
+  --lab-research: #9a603e;
+  --lab-research-soft: #f5eae1;
+  --lab-ai: #3b4cca;
+  --lab-ai-soft: #e8ecfa;
+  --lab-legal: #b85541;
+  --lab-legal-soft: #f9eae6;
+  --lab-language: #c7871a;
+  --lab-language-soft: #fbf2dc;
+  --lab-curiosity: #1e6f78;
+  --lab-curiosity-soft: #e3f2f3;
+  --lab-creative: #735eb8;
+  --lab-creative-soft: #eeeaf9;
+  --lab-life: #466875;
+  --lab-life-soft: #e6eff2;
+
+  /* Semantic accents */
+  --flagship-gold: #c98a18;
+  --flagship-gold-soft: #fdf4dc;
+  --status-ok: #256f4d;
+  --status-ok-bg: #e4f3eb;
+  --status-warn: #9c5b14;
+  --status-warn-bg: #fcf0dd;
+  --status-danger: #a8372b;
+  --status-danger-bg: #fbe7e4;
+  --status-info: #2e4ea8;
+  --status-info-bg: #e7edfc;
+  --status-neutral: #546068;
+  --status-neutral-bg: #eceff1;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Pixel-accented geometry */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-pixel: 3px 3px 0 rgba(29, 36, 40, 0.14);
+  --shadow-pixel-strong: 4px 4px 0 rgba(29, 36, 40, 0.22);
+  --shadow-soft: 0 8px 28px rgba(29, 36, 40, 0.08);
+  --focus-ring: 0 0 0 3px rgba(59, 76, 202, 0.35);
+
+  /* Transitions */
+  --ease-fast: 140ms ease;
+  --ease-std: 220ms ease;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion="false"]) *,
+  :root:not([data-reduced-motion="false"]) *::before,
+  :root:not([data-reduced-motion="false"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
