@@ -203,12 +203,8 @@ export function createGameEngine({ canvas, getState, onSceneHudChange }) {
       const ty = hit.interactY ?? hit.y;
       const dist = Math.hypot(player.x - tx, player.y - ty);
 
-      // If already near, or clicked same target twice, or reduced motion: interact immediately!
-      if (dist <= (hit.radius ?? 60) + 12 || getState().reducedMotion || (moveTarget && moveTarget.id === hit.id)) {
-        if (getState().reducedMotion && !collidesAt(tx, ty)) {
-          player.x = tx;
-          player.y = ty;
-        }
+      // If already near, or clicked same target twice: interact immediately without teleporting
+      if (dist <= (hit.radius ?? 60) + 12 || (moveTarget && moveTarget.id === hit.id)) {
         triggerInteract(hit);
         return;
       }
@@ -223,24 +219,22 @@ export function createGameEngine({ canvas, getState, onSceneHudChange }) {
       return;
     }
 
-    // 2. Otherwise walk smoothly to the clicked ground coordinate
+    // 2. Otherwise walk smoothly to the clicked ground coordinate (even when decorative motion is reduced)
     clickRipple = { x: pt.x, y: pt.y, age: 0 };
-    if (getState().reducedMotion && !collidesAt(pt.x, pt.y)) {
-      updateFacing(pt.x - player.x, pt.y - player.y);
-      player.x = pt.x;
-      player.y = pt.y;
-      moveTarget = null;
-      computeZoomAndCamera(true);
-      return;
-    }
     moveTarget = { x: pt.x, y: pt.y, stopDist: 6 };
   }
 
   function onKeyDown(e) {
     if (pausedForModal || fadePhase) return;
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    const tag = document.activeElement?.tagName;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
 
     const k = e.key.toLowerCase();
+    if (['BUTTON', 'A'].includes(tag) && (k === ' ' || k === 'enter')) return;
+    if (typeof activeScene?.handleSecretKey === 'function' && activeScene.handleSecretKey(k)) {
+      e.preventDefault();
+      return;
+    }
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
       e.preventDefault();
       moveTarget = null;
@@ -427,13 +421,18 @@ export function createGameEngine({ canvas, getState, onSceneHudChange }) {
 
     // 2. Depth-sorted actors (Player + NPCs + foreground props)
     const drawables = [];
+    const playerExtras = typeof activeScene.getPlayerDrawExtras === 'function'
+      ? (activeScene.getPlayerDrawExtras(tick, state, player) || {})
+      : {};
     drawables.push({
       y: player.y,
       draw: () => {
         drawCharacter(ctx, player.x, player.y, {
-          facing: player.facing,
+          facing: playerExtras.facing || player.facing,
           frame: player.frame,
           moving: player.moving,
+          holding: playerExtras.holding || null,
+          flagWave: playerExtras.flagWave || 0,
           scale: activeScene.characterScale ?? 2,
           nameTag: state.lang === 'zh' ? '你' : 'You'
         });
@@ -541,11 +540,7 @@ export function createGameEngine({ canvas, getState, onSceneHudChange }) {
       const tx = item.interactX ?? item.x;
       const ty = item.interactY ?? item.y;
       const dist = Math.hypot(player.x - tx, player.y - ty);
-      if (getState().reducedMotion || dist <= 52 || (moveTarget && moveTarget.id === item.id)) {
-        if (!collidesAt(tx, ty)) {
-          player.x = tx;
-          player.y = ty;
-        }
+      if (dist <= 52 || (moveTarget && moveTarget.id === item.id)) {
         triggerInteract(item);
         return;
       }

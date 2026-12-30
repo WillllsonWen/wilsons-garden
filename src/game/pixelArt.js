@@ -182,6 +182,24 @@ export function drawCharacter(ctx, cx, cy, options = {}) {
     const sy = y + 10 + bob;
     px(ctx, sx, sy, 6, 6, '#FFFFFF');
     px(ctx, sx + 1, sy + 1, 4, 2, '#6F4E37');
+  } else if (holding === 'w-flag') {
+    // Petite Tifosi crimson flag with micro white pixel "W" proportional to mini F1 car
+    const wave = options.flagWave || 0;
+    const poleX = Math.round(x + w - 1);
+    const poleTop = y - 12;
+    px(ctx, poleX, poleTop, 1.5, 21, '#FFF8E2');
+    px(ctx, poleX, poleTop - 1, 1.5, 1.5, '#F3C440');
+    const fx = poleX + 2;
+    const fy = poleTop + 1;
+    px(ctx, fx, fy, 9, 8, '#D32426');
+    px(ctx, fx + 9, fy + wave, 4, 7, '#B91D1F');
+    px(ctx, fx, fy, 9, 1, '#F3C440');
+    // Micro white "W" emblem (#FFF8E2)
+    px(ctx, fx + 2, fy + 2, 1, 4, '#FFF8E2');
+    px(ctx, fx + 3, fy + 5, 1, 1, '#FFF8E2');
+    px(ctx, fx + 4, fy + 3, 1, 2, '#FFF8E2');
+    px(ctx, fx + 5, fy + 5, 1, 1, '#FFF8E2');
+    px(ctx, fx + 6, fy + 2, 1, 4, '#FFF8E2');
   }
 
   // Crisp floating NPC name tag

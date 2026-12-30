@@ -1898,3 +1898,61 @@ button:focus-visible {
     max-height: 94dvh;
   }
 }
+
+
+/* ---------- Accessibility Focus, Overview Status Pills & Room Retry ---------- */
+.world-canvas:focus-visible,
+button:focus-visible,
+a:focus-visible,
+.rpg-modal:focus-visible {
+  outline: 2.5px solid #e6a82e;
+  outline-offset: 2px;
+}
+
+.overview-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.status-pill-workflow,
+.status-pill-demo,
+.status-pill-planned {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.status-pill-workflow {
+  background: #e8f4ee;
+  border: 1px solid #b8dbc8;
+  color: #1c543a;
+}
+
+.status-pill-demo {
+  background: #fbf3e3;
+  border: 1px solid #e4cb96;
+  color: #7c4f0e;
+}
+
+.status-pill-planned {
+  background: #eef1fb;
+  border: 1px solid #c3cef2;
+  color: #35479c;
+}
+
+.retry-room-box {
+  padding: 16px;
+  background: #fff8f5;
+  border: 1.5px solid #e2b5aa;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

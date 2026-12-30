@@ -1,16 +1,16 @@
 /**
- * Wilson's Garden (电子花园) — Full-Viewport Playable Pixel Portfolio.
+ * Wilson's Garden (电子花园) — Public Playable Pixel Portfolio.
  * Public Routes:
- *   #/        -> Wilson's Garden exterior (Language Café open + upcoming cottages)
- *   #/cafe    -> Language Café (Watch / GPS / Solstice recipes + live 15s demo)
- *   #/browse  -> Garden Overview (Plan B 4 core spaces)
+ *   #/        -> Wilson's Garden exterior (Language Café open + upcoming cottages + Easter eggs)
+ *   #/cafe    -> Language Café (Watch / GPS / Solstice auto-rotating live demo + Breeze Easter egg)
+ *   #/browse  -> Garden Overview (4 core spaces; Moot Court, Daily Post & Blind-Test Studio closed)
  */
-import { loadPortfolioData } from './dataLoader.js';
+import { loadPortfolioData, reloadRoomData } from './dataLoader.js?v=20261231a';
 import { t, esc } from './i18n.js';
-import { createGameEngine } from './game/engine.js';
-import { createEstateScene } from './game/estateScene.js';
-import { createCafeScene } from './game/cafeScene.js';
-import { createOverlayController } from './game/cafeModals.js';
+import { createGameEngine } from './game/engine.js?v=20261231a';
+import { createEstateScene } from './game/estateScene.js?v=20261231a';
+import { createCafeScene } from './game/cafeScene.js?v=20261231a';
+import { createOverlayController } from './game/cafeModals.js?v=20261231a';
 import { resolveTimePeriod, nextTimeOverride, timeModeBadge } from './game/timeOfDay.js';
 
 const state = {
@@ -30,9 +30,20 @@ let estateScene = null;
 let cafeScene = null;
 let overlay = null;
 let toastTimer = null;
+let originHashBeforeBrowse = '#/';
 
 function getState() {
   return state;
+}
+
+function hashForScene(sceneId) {
+  return sceneId === 'language-cafe' ? '#/cafe' : '#/';
+}
+
+function setHash(targetHash, mode = 'replace') {
+  if (window.location.hash === targetHash) return;
+  if (mode === 'push') history.pushState(null, '', targetHash);
+  else history.replaceState(null, '', targetHash);
 }
 
 function showToast(text, duration = 4500) {
@@ -46,10 +57,66 @@ function showToast(text, duration = 4500) {
   }, duration);
 }
 
-function enterCafe(instant = false) {
+function buildCafeScene() {
+  if (!data.cafe) return null;
+  return createCafeScene({
+    cafeData: data.cafe,
+    onExitToEstate: () => exitToEstate(false),
+    onOpenStation: (stationId, ctx) => {
+      engine.setPaused(true);
+      overlay.open(stationId, ctx);
+    },
+    onShowToast: (eventType, rec) => {
+      const drinkTitle = rec ? t(rec.drinkName, state.lang) : '';
+      if (eventType === 'chat-started') {
+        showToast(
+          state.lang === 'zh'
+            ? `💬 对话演示开始（${drinkTitle}）：看头顶弹出 4 句问答，随后 Breeze 递单给 Juniper 挂上配方墙`
+            : `💬 Demo (${drinkTitle}): watch 4 bubbles, then Breeze brings the slip to Juniper!`,
+          4800
+        );
+        renderHud();
+      } else if (eventType === 'recipe-hung') {
+        showToast(
+          state.lang === 'zh'
+            ? `✨ 「${drinkTitle}」已挂上配方墙！点击「咖啡配方墙」「题型点心柜」或「五颗表达豆」细看`
+            : `✨ "${drinkTitle}" is now on the Menu Wall! Inspect the Recipe Wall, Pastry Case, or Bean Cards!`,
+          5600
+        );
+        renderHud();
+      }
+    }
+  });
+}
+
+function openCafeLoadRetry(onLoadedEnter) {
+  const b = data.estate.buildings.find((item) => item.id === 'language');
+  const roomName = b ? t(b.name, state.lang) : (state.lang === 'zh' ? '语言咖啡馆' : 'Language Café');
+  engine.setPaused(true);
+  overlay.open('room-load-error', {
+    roomKey: 'cafe',
+    roomName,
+    error: data.loadErrors?.cafe,
+    onRetry: async () => {
+      const fresh = await reloadRoomData('cafe');
+      data.cafe = fresh;
+      delete data.loadErrors.cafe;
+      overlay.attachRoomData('cafe');
+      cafeScene = buildCafeScene();
+      onLoadedEnter();
+      return true;
+    }
+  });
+}
+
+function enterCafe(instant = false, hashMode = 'push') {
+  if (!data.cafe || !cafeScene) {
+    openCafeLoadRetry(() => enterCafe(false, hashMode));
+    return;
+  }
   state.sceneId = 'language-cafe';
   state.mobileMenuOpen = false;
-  if (window.location.hash !== '#/cafe') history.replaceState(null, '', '#/cafe');
+  setHash('#/cafe', instant ? 'replace' : hashMode);
   engine.setScene(cafeScene, cafeScene.spawn, instant);
   renderHud();
   if (!state.cafeWelcomeSeen) {
@@ -70,15 +137,43 @@ function enterCafe(instant = false) {
   }
 }
 
-function exitToEstate(instant = false) {
+// Explicit public room registry — only Language Café is open on the public site.
+const OPEN_ROOM_REGISTRY = {
+  language: (instant) => enterCafe(instant)
+};
+
+function enterRegisteredBuilding(b) {
+  const handler = b && OPEN_ROOM_REGISTRY[b.id];
+  if (!handler) {
+    showToast(
+      state.lang === 'zh'
+        ? `🔒 「${b ? t(b.name, state.lang) : '该空间'}」尚未开放`
+        : `🔒 "${b ? t(b.name, state.lang) : 'This space'}" is not yet open`,
+      3200
+    );
+    return;
+  }
+  handler(false);
+}
+
+function exitToEstate(instant = false, hashMode = 'push') {
   const building = data.estate.buildings.find((b) => b.id === 'language');
   const exitPos = building
     ? { x: building.exitSpawn.x, y: building.y + building.h + 36, facing: 'down' }
     : data.estate.world.spawn;
   state.sceneId = 'estate';
   state.mobileMenuOpen = false;
-  if (window.location.hash !== '#/' && window.location.hash !== '') history.replaceState(null, '', '#/');
+  setHash('#/', instant ? 'replace' : hashMode);
   engine.setScene(estateScene, exitPos, instant);
+  renderHud();
+}
+
+function openQuickBrowse(fromHash = false) {
+  originHashBeforeBrowse = hashForScene(state.sceneId);
+  if (!fromHash) setHash('#/browse', 'push');
+  state.mobileMenuOpen = false;
+  engine.setPaused(true);
+  overlay.open('quick-browse');
   renderHud();
 }
 
@@ -89,11 +184,13 @@ function renderHud() {
   const inCafe = sceneId === 'language-cafe';
   const overviewOn = engine ? engine.isOverview() : false;
 
-  const openCount = data.estate.buildings.filter((b) => b.access.status === 'open').length;
+  const openCount = data.estate.buildings.filter((b) => b.access.status === 'open' && Boolean(OPEN_ROOM_REGISTRY[b.id])).length;
   const totalCount = data.estate.buildings.length;
 
   const locIcon = inCafe ? '☕' : '🌿';
-  const locTitle = inCafe ? t(data.cafe.name, lang) : t(data.estate.world.name, lang);
+  const locTitle = inCafe
+    ? (data.cafe ? t(data.cafe.name, lang) : (lang === 'zh' ? '语言咖啡馆' : 'Language Café'))
+    : t(data.estate.world.name, lang);
   const locSub = inCafe
     ? (lang === 'zh' ? '点击桌椅、店员或柜台互动' : 'Click tables, baristas, or bar counters')
     : (lang === 'zh' ? `${totalCount} 栋建筑 · ${openCount} 处开放 · 自由散步` : `${totalCount} cottages · ${openCount} open · free roam`);
@@ -291,12 +388,7 @@ function renderHud() {
     });
   });
   topEl.querySelectorAll('[data-action="quick-browse"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.mobileMenuOpen = false;
-      engine.setPaused(true);
-      overlay.open('quick-browse');
-      renderHud();
-    });
+    btn.addEventListener('click', () => openQuickBrowse(false));
   });
   topEl.querySelectorAll('[data-action="cycle-time"]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -321,6 +413,7 @@ function renderHud() {
       document.documentElement.dataset.reducedMotion = String(state.reducedMotion);
       state.mobileMenuOpen = false;
       renderHud();
+      if (overlay.isOpen()) overlay.rerenderActive();
     });
   });
   topEl.querySelectorAll('[data-action="lang"]').forEach((btn) => {
@@ -329,6 +422,7 @@ function renderHud() {
       document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
       state.mobileMenuOpen = false;
       renderHud();
+      if (overlay.isOpen()) overlay.rerenderActive();
     });
   });
   const menuBtn = topEl.querySelector('[data-action="toggle-mobile-menu"]');
@@ -348,15 +442,15 @@ function renderHud() {
 function applyInitialHash() {
   const hash = (window.location.hash || '').toLowerCase();
   if (hash.startsWith('#/cafe')) {
-    enterCafe(true);
+    enterCafe(true, 'replace');
     return;
   }
   state.sceneId = 'estate';
   engine.setScene(estateScene, estateScene.spawn, true);
   renderHud();
   if (hash.startsWith('#/browse') || hash.startsWith('#/list')) {
-    engine.setPaused(true);
-    overlay.open('quick-browse');
+    originHashBeforeBrowse = '#/';
+    openQuickBrowse(true);
   }
 }
 
@@ -370,8 +464,14 @@ async function bootstrap() {
       rootEl: overlayRoot,
       data,
       getState,
-      onClose: () => {
+      onClose: ({ closedType, silent } = {}) => {
         if (engine) engine.setPaused(false);
+        if (closedType === 'quick-browse' && !silent) {
+          const currentHash = (window.location.hash || '').toLowerCase();
+          if (currentHash.startsWith('#/browse') || currentHash.startsWith('#/list')) {
+            setHash(originHashBeforeBrowse || hashForScene(state.sceneId), 'replace');
+          }
+        }
         renderHud();
       },
       onEnterCafe: () => enterCafe(false),
@@ -386,7 +486,7 @@ async function bootstrap() {
         if (!cafeScene) return;
         cafeScene.setPartner(partnerName);
         if (startNow) {
-          cafeScene.startLiveChatShowcase(partnerName);
+          cafeScene.startLiveChatShowcase(partnerName, { keepCurrent: true });
           renderHud();
         }
       }
@@ -394,7 +494,8 @@ async function bootstrap() {
 
     estateScene = createEstateScene({
       estateData: data.estate,
-      onEnterBuilding: () => enterCafe(false),
+      registeredIds: Object.keys(OPEN_ROOM_REGISTRY),
+      onEnterBuilding: (b) => enterRegisteredBuilding(b),
       onInspectSignpost: (sp) => {
         engine.setPaused(true);
         overlay.open('signpost', sp);
@@ -405,34 +506,7 @@ async function bootstrap() {
       }
     });
 
-    cafeScene = createCafeScene({
-      cafeData: data.cafe,
-      onExitToEstate: () => exitToEstate(false),
-      onOpenStation: (stationId, ctx) => {
-        engine.setPaused(true);
-        overlay.open(stationId, ctx);
-      },
-      onShowToast: (eventType, rec) => {
-        const drinkTitle = rec ? t(rec.drinkName, state.lang) : '';
-        if (eventType === 'chat-started') {
-          showToast(
-            state.lang === 'zh'
-              ? `💬 对话演示开始（${drinkTitle}）：看头顶弹出 4 句问答，随后 Breeze 递单给 Juniper 挂上配方墙`
-              : `💬 Demo (${drinkTitle}): watch 4 bubbles, then Breeze brings the slip to Juniper!`,
-            4800
-          );
-          renderHud();
-        } else if (eventType === 'recipe-hung') {
-          showToast(
-            state.lang === 'zh'
-              ? `✨ 「${drinkTitle}」已挂上配方墙！点击「咖啡配方墙」「题型点心柜」或「五颗表达豆」细看`
-              : `✨ "${drinkTitle}" is now on the Menu Wall! Inspect the Recipe Wall, Pastry Case, or Bean Cards!`,
-            5600
-          );
-          renderHud();
-        }
-      }
-    });
+    cafeScene = buildCafeScene();
 
     engine = createGameEngine({
       canvas,
@@ -444,6 +518,15 @@ async function bootstrap() {
     });
 
     applyInitialHash();
+
+    if (data.loadErrors?.cafe) {
+      showToast(
+        state.lang === 'zh'
+          ? '⚠️ 语言咖啡馆数据暂未加载成功，花园仍可正常散步（进门可重试）'
+          : '⚠️ Language Café data could not load; the Garden remains usable (retry at the door)',
+        5000
+      );
+    }
 
     setInterval(() => {
       if (state.timeOverride !== 'auto') return;
@@ -470,15 +553,21 @@ async function bootstrap() {
 
     window.addEventListener('hashchange', () => {
       const h = (window.location.hash || '').toLowerCase();
+      if (h.startsWith('#/browse') || h.startsWith('#/list')) {
+        if (overlay.getActiveType() !== 'quick-browse') {
+          openQuickBrowse(true);
+        }
+        return;
+      }
+      if (overlay.getActiveType() === 'quick-browse') {
+        overlay.close({ silent: true });
+      }
       if (h.startsWith('#/cafe') && state.sceneId !== 'language-cafe') {
-        if (overlay.isOpen()) overlay.close();
-        enterCafe(false);
+        if (overlay.isOpen()) overlay.close({ silent: true });
+        enterCafe(false, 'replace');
       } else if ((h === '#/' || h === '') && state.sceneId !== 'estate') {
-        if (overlay.isOpen()) overlay.close();
-        exitToEstate(false);
-      } else if (h.startsWith('#/browse') || h.startsWith('#/list')) {
-        engine.setPaused(true);
-        overlay.open('quick-browse');
+        if (overlay.isOpen()) overlay.close({ silent: true });
+        exitToEstate(false, 'replace');
       }
     });
   } catch (err) {

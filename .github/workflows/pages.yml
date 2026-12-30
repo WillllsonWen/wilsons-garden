@@ -23,12 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate public whitelist and assemble _dist
+        run: python3 scripts/publish_gate.py --source . --build _dist
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload static site artifact
+      - name: Upload whitelisted static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_dist"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

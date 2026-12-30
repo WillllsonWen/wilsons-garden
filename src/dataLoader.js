@@ -1,26 +1,58 @@
 /**
- * Strictly decoupled JSON data loader for Wilson's Garden (Public Release).
- * Loads only files needed for currently open spaces and the public Plan B overview.
+ * Strictly decoupled resilient JSON data loader for Wilson's Garden (Public Release).
+ * Loads only files needed for the Garden exterior, Language Café, and public 4-space overview.
+ * Daily Post and Moot Court interiors are intentionally excluded from the public bundle.
  */
 
-const DATA_FILES = {
+const CORE_FILES = {
   site: './data/site.json',
   estate: './data/estate.json',
-  cafe: './data/cafe.json',
   overview: './data/overview.json'
 };
 
+export const ROOM_DATA_FILES = {
+  cafe: './data/cafe.json'
+};
+
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) {
+    throw new Error(`Failed to load ${url} (HTTP ${res.status})`);
+  }
+  return res.json();
+}
+
 export async function loadPortfolioData() {
-  const entries = Object.entries(DATA_FILES);
-  const results = await Promise.all(
-    entries.map(async ([key, url]) => {
-      const res = await fetch(url, { cache: 'no-cache' });
-      if (!res.ok) {
-        throw new Error(`Failed to load ${url} (HTTP ${res.status})`);
-      }
-      return [key, await res.json()];
-    })
+  const coreEntries = Object.entries(CORE_FILES);
+  const coreResults = await Promise.all(
+    coreEntries.map(async ([key, url]) => [key, await fetchJson(url)])
+  );
+  const data = Object.fromEntries(coreResults);
+  const loadErrors = {};
+
+  const roomEntries = Object.entries(ROOM_DATA_FILES);
+  const settled = await Promise.allSettled(
+    roomEntries.map(async ([key, url]) => [key, await fetchJson(url)])
   );
 
-  return Object.fromEntries(results);
+  settled.forEach((outcome, idx) => {
+    const [key] = roomEntries[idx];
+    if (outcome.status === 'fulfilled') {
+      data[key] = outcome.value[1];
+    } else {
+      data[key] = null;
+      loadErrors[key] = outcome.reason?.message || `Failed to load ${key}`;
+    }
+  });
+
+  data.loadErrors = loadErrors;
+  return data;
+}
+
+export async function reloadRoomData(key) {
+  const url = ROOM_DATA_FILES[key];
+  if (!url) {
+    throw new Error(`Unknown room data key: ${key}`);
+  }
+  return fetchJson(url);
 }

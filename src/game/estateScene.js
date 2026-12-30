@@ -1,8 +1,14 @@
 /**
- * Wilson's Garden (电子花园) — Polished Organic Countryside Pixel Map (960 x 640).
- * Walk directly onto Language Café's wooden welcome mat to enter seamlessly (zero E required!).
- * Richer landscaping: central fountain courtyard, café umbrella patio, double duck pond,
- * stone path curbing, blooming hedges, and calm wooden "Coming Soon" easels.
+ * Wilson's Garden (电子花园) — Organic Countryside Pixel Map (960 x 640) · 14A Hardened.
+ *   - Batch B Fixes:
+ *       * South-row open building arrows placed ABOVE sign plates (never covering names!)
+ *       * Open building hitRects include sign plates + clear north entry porches on Moot Court & Daily Post
+ *       * Independent non-overlapping hitRects for plaza signpost & green contact postbox
+ *       * Only explicitly registered open buildings become enterable
+ *   - Batch C Approved Easter Eggs:
+ *       * 01 双鸭山: Subtle shimmering 3-peak mountain reflection inside the duck pond water (clean north bank, pure landscape, zero text/interaction)
+ *       * 05 Tifosi 花园大奖赛: 5 red flowers light sequentially -> lights out -> red open-wheel pixel F1 car ->
+ *         player raises crimson W flag -> FORZA FERRARI! cheer banner (~5s, 1 car at a time, static storyboard in reducedMotion)
  */
 import {
   px,
@@ -24,7 +30,6 @@ function drawWindow(ctx, x, y, w, h, frame, lit = false, flowerbox = false, peri
   px(ctx, x, y, w, h, frame);
   px(ctx, x + 2, y + 2, w - 4, h - 4, paneColor);
   px(ctx, x + 3, y + 3, 4, 3, glintColor);
-  // Mullion cross
   px(ctx, x + Math.floor(w / 2) - 1, y + 2, 2, h - 4, frame);
   px(ctx, x + 2, y + Math.floor(h / 2) - 1, w - 4, 2, frame);
   if (flowerbox) {
@@ -37,13 +42,12 @@ function drawWindow(ctx, x, y, w, h, frame, lit = false, flowerbox = false, peri
 }
 
 function drawContactPostbox(ctx, x, y, period = 'day') {
-  // Subtle vintage dark-green garden postbox tucked quietly beside the central signpost
   px(ctx, x + 1, y + 19, 12, 3, 'rgba(24, 34, 26, 0.24)');
   px(ctx, x + 5, y + 10, 4, 10, '#4E3928');
   px(ctx, x + 1, y + 2, 12, 10, '#275942');
   px(ctx, x + 2, y, 10, 3, '#337054');
-  px(ctx, x + 3, y + 5, 8, 2, period === 'night' ? '#FDE68A' : '#F4EAD7'); // mail slot glint
-  px(ctx, x + 11, y + 4, 2, 4, '#C8604B'); // tiny red flag
+  px(ctx, x + 3, y + 5, 8, 2, period === 'night' ? '#FDE68A' : '#F4EAD7');
+  px(ctx, x + 11, y + 4, 2, 4, '#C8604B');
 }
 
 function drawGardenBench(ctx, x, y) {
@@ -59,18 +63,14 @@ function drawHedgeBush(ctx, x, y, w = 24) {
   px(ctx, x, y + 2, w, 10, '#4E7D4A');
   px(ctx, x + 2, y, w - 4, 9, '#62945B');
   px(ctx, x + 4, y + 1, Math.max(6, w - 12), 4, '#7BB072');
-  // Tiny blossom dots
   px(ctx, x + 6, y + 4, 2, 2, '#F7D97C');
   if (w > 20) px(ctx, x + w - 9, y + 5, 2, 2, '#F4B6C4');
 }
 
 function drawPatioUmbrella(ctx, x, y, stripeColor = '#C7871A') {
-  // Shadow
   px(ctx, x + 2, y + 18, 22, 6, 'rgba(30, 44, 32, 0.18)');
-  // Wooden table underneath
   px(ctx, x + 5, y + 12, 16, 8, '#9A673A');
   px(ctx, x + 11, y + 19, 4, 4, '#5C3B1E');
-  // Umbrella canopy
   px(ctx, x + 1, y + 2, 24, 10, '#FFFDF5');
   px(ctx, x + 4, y, 18, 3, stripeColor);
   px(ctx, x + 3, y + 2, 6, 10, stripeColor);
@@ -79,7 +79,6 @@ function drawPatioUmbrella(ctx, x, y, stripeColor = '#C7871A') {
 }
 
 function drawComingSoonEasel(ctx, x, y) {
-  // Calm warm wooden easel instead of harsh construction stripe!
   px(ctx, x + 3, y + 14, 16, 3, 'rgba(30,42,32,0.18)');
   px(ctx, x + 4, y + 10, 2, 6, '#6E4B2E');
   px(ctx, x + 16, y + 10, 2, 6, '#6E4B2E');
@@ -89,9 +88,200 @@ function drawComingSoonEasel(ctx, x, y) {
   px(ctx, x + 6, y + 7, 7, 2, '#B3A48F');
 }
 
-function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
-  const { x, y, w, h, theme, id, access } = b;
-  const isOpen = access.status === 'open';
+/**
+ * Easter Egg 01 (双鸭山 — S1 Pier Contemplation Reflection):
+ * Completely invisible at idle so the pond stays pristine. Only when the visitor stands quietly
+ * on the south wooden viewing pier (~1.5s) does a serene, dark-wash 3-peak distant hill reflection
+ * slowly emerge beneath the two swimming ducks, linger, and dissolve back into calm ripples.
+ */
+function drawPondMountainReflection(ctx, effTick, period = 'day', alpha = 0, rippleP = 0, reducedMotion = false) {
+  if (alpha <= 0.01) return;
+  const wave1 = reducedMotion ? 0 : Math.round(Math.sin(effTick * 0.025) * 0.9);
+  const wave2 = reducedMotion ? 0 : Math.round(Math.cos(effTick * 0.02) * 0.9);
+
+  const aMist = (period === 'night' ? 0.16 : period === 'dusk' ? 0.14 : 0.11) * alpha;
+  const aRidge = (period === 'night' ? 0.26 : period === 'dusk' ? 0.20 : 0.16) * alpha;
+  const aFade = (period === 'night' ? 0.11 : period === 'dusk' ? 0.09 : 0.08) * alpha;
+
+  const rgb = period === 'night' ? '8, 18, 35' : period === 'dusk' ? '28, 46, 70' : '16, 68, 78';
+  const mistCol = `rgba(${rgb}, ${aMist.toFixed(3)})`;
+  const ridgeCol = `rgba(${rgb}, ${aRidge.toFixed(3)})`;
+  const fadeCol = `rgba(${rgb}, ${aFade.toFixed(3)})`;
+
+  // Subtle expanding calm water ripple as the reflection emerges or fades (omitted in reduced motion)
+  if (!reducedMotion && rippleP > 0 && rippleP < 1) {
+    const rw = Math.round(18 + rippleP * 68);
+    const rh = Math.round(6 + rippleP * 20);
+    const ra = Math.sin(rippleP * Math.PI) * 0.24;
+    ctx.strokeStyle = period === 'night'
+      ? `rgba(182, 224, 240, ${ra.toFixed(3)})`
+      : `rgba(218, 248, 252, ${ra.toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(Math.round(332 - rw / 2) + 0.5, Math.round(216 - rh / 2) + 0.5, rw, rh);
+  }
+
+  // Organic gently-sloped 3-peak distant hill silhouette (wide & low, natural asymmetry)
+  px(ctx, 330 + wave1, 203, 5, 2, mistCol);
+  px(ctx, 327 + wave2, 205, 11, 2, ridgeCol);
+  px(ctx, 324 + wave1, 207, 17, 2, ridgeCol);
+  px(ctx, 321 + wave2, 209, 23, 2, ridgeCol);
+  px(ctx, 319 + wave1, 211, 27, 2, ridgeCol);
+
+  px(ctx, 301 + wave2, 210, 7, 2, mistCol);
+  px(ctx, 297 + wave1, 212, 14, 2, ridgeCol);
+  px(ctx, 293 + wave2, 214, 21, 2, ridgeCol);
+
+  px(ctx, 354 + wave1, 211, 8, 2, mistCol);
+  px(ctx, 350 + wave2, 213, 15, 2, ridgeCol);
+  px(ctx, 347 + wave1, 215, 21, 2, ridgeCol);
+
+  px(ctx, 289 + wave1, 216, 83, 2, ridgeCol);
+  px(ctx, 287 + wave2, 218, 87, 2, mistCol);
+  px(ctx, 292 + wave1, 221, 34, 1, fadeCol);
+  px(ctx, 332 + wave2, 221, 38, 1, fadeCol);
+  px(ctx, 298 + wave2, 224, 26, 1, fadeCol);
+  px(ctx, 334 + wave1, 224, 28, 1, fadeCol);
+  px(ctx, 312 + wave1, 227, 36, 1, fadeCol);
+}
+
+/**
+ * Easter Egg 05 (Tifosi 花园大奖赛):
+ * West Flowerbed with 5 Racing Red (#D32426) flowers acting as starting gantry lights.
+ */
+function drawTifosiFlowerBed(ctx, tick, reducedMotion, isNear, gpState) {
+  const bx = 266;
+  const by = 396;
+  const bw = 86;
+  const bh = 28;
+  // Wooden planter frame + rich garden soil
+  px(ctx, bx, by, bw, bh, '#8D6644');
+  strokePxRect(ctx, bx, by, bw, bh, '#5E4229', 1);
+  px(ctx, bx + 2, by + 2, bw - 4, bh - 4, '#5E4734');
+
+  // Subtle leaf rustle when player approaches (suppressed in reduced motion)
+  const rustle = (isNear && !reducedMotion && !gpState.active) ? (Math.floor(tick / 10) % 2) : 0;
+
+  // 5 Red Flowers aligned cleanly left-to-right
+  const centers = [277, 293, 309, 325, 341];
+  const fy = 409;
+
+  centers.forEach((cx, idx) => {
+    const lit = gpState.litCount > idx && !gpState.lightsOut;
+    const leafShift = (idx % 2 === 0 ? rustle : -rustle);
+    // Foliage leaves
+    px(ctx, cx - 5 + leafShift, fy + 2, 10, 4, '#4C804A');
+    px(ctx, cx - 3 + leafShift, fy + 4, 6, 3, '#639C5D');
+
+    // Glowing starting-light halo when lit
+    if (lit) {
+      px(ctx, cx - 6, fy - 7, 12, 12, 'rgba(211, 36, 38, 0.36)');
+      px(ctx, cx - 5, fy - 6, 10, 10, 'rgba(243, 196, 64, 0.28)');
+    }
+
+    // Flower petals (Racing Red #D32426; dim crimson when lights-out beat triggers)
+    const petalColor = gpState.lightsOut
+      ? '#6D2426'
+      : (lit ? '#F02E30' : '#D32426');
+    const rimColor = lit ? '#FF6B5E' : '#9E1A1C';
+    px(ctx, cx - 4, fy - 4, 8, 6, rimColor);
+    px(ctx, cx - 3, fy - 5, 6, 8, petalColor);
+    px(ctx, cx - 4, fy - 3, 8, 4, petalColor);
+    // Center stamen (bright Ivory #FFF8E2 + Canary #F3C440 when lit!)
+    px(ctx, cx - 1, fy - 2, 2, 2, lit ? '#FFF8E2' : (gpState.lightsOut ? '#3A1A1A' : '#F3C440'));
+  });
+}
+
+/**
+ * Easter Egg 05: Petite Miniature Open-Wheel Pixel Formula 1 Car (~30x12 logical px)
+ * Palette strictly per D4: Racing Red #D32426, Yellow #F3C440, Carbon Black #202525, Ivory White #FFF8E2.
+ * Original micro white "W" sidepod mark; zero brand logos or sponsor decals; zero snail.
+ */
+function drawPixelF1Car(ctx, x, y, reducedMotion, tick) {
+  const cx = Math.round(x);
+  const cy = Math.round(y);
+  // Subtle ground shadow
+  px(ctx, cx - 14, cy + 5, 29, 2, 'rgba(20, 22, 24, 0.24)');
+
+  // 4 Distinct Petite Open-Wheel Tires (Carbon Black #202525)
+  const wf = reducedMotion ? 0 : (Math.floor(tick / 3) % 2);
+  px(ctx, cx - 10, cy - 6, 5, 3, '#202525');
+  px(ctx, cx - 9 + wf, cy - 5, 2, 1, '#4C5454');
+  px(ctx, cx - 10, cy + 3, 5, 3, '#202525');
+  px(ctx, cx - 9 + wf, cy + 5, 2, 1, '#4C5454');
+  px(ctx, cx + 6, cy - 5, 4, 3, '#202525');
+  px(ctx, cx + 7 + wf, cy - 4, 1, 1, '#4C5454');
+  px(ctx, cx + 6, cy + 3, 4, 3, '#202525');
+  px(ctx, cx + 7 + wf, cy + 4, 1, 1, '#4C5454');
+
+  // Slim carbon suspension struts
+  px(ctx, cx - 8, cy - 3, 1, 6, '#202525');
+  px(ctx, cx + 8, cy - 2, 1, 5, '#202525');
+
+  // Low wide Carbon Black Rear Wing (#202525) + Ivory endplates (#FFF8E2) + rain light
+  px(ctx, cx - 15, cy - 4, 3, 9, '#202525');
+  px(ctx, cx - 14, cy - 4, 2, 1, '#FFF8E2');
+  px(ctx, cx - 14, cy + 4, 2, 1, '#FFF8E2');
+  px(ctx, cx - 16, cy, 1, 1, '#F02E30');
+
+  // Slim Racing Red Monocoque, Sidepods & Nose (#D32426)
+  px(ctx, cx - 12, cy - 2, 18, 5, '#D32426');
+  px(ctx, cx - 8, cy - 3, 11, 7, '#D32426');
+  px(ctx, cx + 6, cy - 1, 8, 3, '#D32426');
+  // Thin Ivory White racing trim (#FFF8E2)
+  px(ctx, cx - 11, cy - 2, 10, 1, '#FFF8E2');
+  px(ctx, cx + 6, cy, 6, 1, '#FFF8E2');
+
+  // Micro white pixel "W" sidepod mark (#FFF8E2)
+  px(ctx, cx - 6, cy + 1, 1, 3, '#FFF8E2');
+  px(ctx, cx - 5, cy + 3, 1, 1, '#FFF8E2');
+  px(ctx, cx - 4, cy + 1, 1, 2, '#FFF8E2');
+  px(ctx, cx - 3, cy + 3, 1, 1, '#FFF8E2');
+  px(ctx, cx - 2, cy + 1, 1, 3, '#FFF8E2');
+
+  // Cockpit Halo (#202525) + Canary Yellow Helmet & Mirrors (#F3C440)
+  px(ctx, cx - 1, cy - 1, 5, 3, '#202525');
+  px(ctx, cx, cy - 1, 3, 2, '#F3C440');
+  px(ctx, cx + 3, cy - 3, 2, 1, '#F3C440');
+  px(ctx, cx + 3, cy + 3, 2, 1, '#F3C440');
+
+  // Low Carbon Black Front Wing (#202525) + ivory tips
+  px(ctx, cx + 13, cy - 4, 3, 9, '#202525');
+  px(ctx, cx + 15, cy - 3, 1, 7, '#D32426');
+  px(ctx, cx + 14, cy - 4, 1, 1, '#FFF8E2');
+  px(ctx, cx + 14, cy + 4, 1, 1, '#FFF8E2');
+}
+
+function drawTifosiBanner(ctx, progress) {
+  // Compact hand-drawn cheer placard (~84x15px, tucked neatly below the flowerbed)
+  const cx = 309;
+  const topY = 428;
+  const text = 'FORZA FERRARI!';
+  ctx.font = 'bold 7.5px ui-monospace, Menlo, monospace';
+  const w = Math.max(82, Math.ceil(ctx.measureText(text).width) + 14);
+  const fullH = 15;
+  const scaleY = Math.max(0.2, Math.min(1, progress));
+  const h = Math.max(4, Math.round(fullH * scaleY));
+  const bx = Math.round(cx - w / 2);
+  const by = Math.round(topY + (fullH - h) / 2);
+
+  px(ctx, bx + 1, by + 1, w, h, 'rgba(20, 22, 24, 0.24)');
+  px(ctx, bx, by, w, h, '#D32426');
+  strokePxRect(ctx, bx, by, w, h, '#FFF8E2', 1);
+  if (h >= 12) {
+    px(ctx, bx + 2, by + 2, 1, 1, '#F3C440');
+    px(ctx, bx + w - 3, by + 2, 1, 1, '#F3C440');
+    px(ctx, bx + 2, by + h - 3, 1, 1, '#F3C440');
+    px(ctx, bx + w - 3, by + h - 3, 1, 1, '#F3C440');
+    ctx.fillStyle = '#FFF8E2';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, by + Math.floor(h / 2) + 0.5);
+  }
+}
+
+function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day', isRegisteredOpen = false) {
+  const { x, y, w, h, theme, id } = b;
+  const isOpen = isRegisteredOpen;
   const effTick = reducedMotion ? 0 : tick;
 
   // Ground shadow
@@ -104,38 +294,34 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
   px(ctx, x + w - 10, y + 34, 4, h - 34, 'rgba(0,0,0,0.06)');
 
   if (id === 'language') {
-    // Cozy warm pitched terracotta-amber roof + smoking chimney + striped café awning!
     px(ctx, x + 2, y + 18, w - 4, 20, theme.roof);
     px(ctx, x + 12, y + 8, w - 24, 13, theme.roofLight);
     px(ctx, x + 26, y + 2, w - 52, 8, '#ECAE57');
-    // Roof ridge trim
     px(ctx, x + 26, y + 1, w - 52, 2, '#FFF3D4');
-    // Brick chimney + gentle coffee steam
     px(ctx, x + w - 34, y + 2, 12, 18, '#8E561B');
     const steamOff = Math.floor(effTick / 16) % 8;
     px(ctx, x + w - 30, y - 5 - steamOff, 5, 4, 'rgba(255,252,245,0.85)');
     px(ctx, x + w - 27, y - 13 - (steamOff % 5), 4, 3, 'rgba(255,252,245,0.55)');
 
-    // Striped amber-and-cream café awning
     for (let ax = x + 10; ax < x + w - 12; ax += 12) {
       px(ctx, ax, y + 38, 6, 12, '#C7871A');
       px(ctx, ax + 6, y + 38, 6, 12, '#FFFDF6');
     }
     px(ctx, x + 10, y + 50, w - 20, 3, '#8F5D10');
 
-    // Glowing sunlit café windows with flowerboxes
     drawWindow(ctx, x + 16, y + 58, 34, 26, '#7A4F11', true, true, period);
     drawWindow(ctx, x + w - 50, y + 58, 34, 26, '#7A4F11', true, true, period);
 
-    // Inviting open double café doorway with warm light spilling onto welcome mat
     px(ctx, x + w / 2 - 16, y + 58, 32, 46, '#6E4510');
     px(ctx, x + w / 2 - 13, y + 61, 26, 22, '#FFE9A8');
     px(ctx, x + w / 2 - 13, y + 83, 26, 21, '#9E681E');
     px(ctx, x + w / 2 - 1, y + 61, 2, 43, '#6E4510');
-    // Warm sunlit welcome mat (walk straight onto this mat to enter!)
-    px(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#E8C58E');
-    strokePxRect(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#9E681E', 1);
-    px(ctx, x + w / 2 - 14, y + h + 3, 28, 6, '#F7E1B8');
+
+    if (isOpen) {
+      px(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#E8C58E');
+      strokePxRect(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#9E681E', 1);
+      px(ctx, x + w / 2 - 14, y + h + 3, 28, 6, '#F7E1B8');
+    }
   } else if (id === 'ai-engineering') {
     px(ctx, x + 2, y + 14, w - 4, 24, theme.roof);
     px(ctx, x + 8, y + 7, w - 16, 10, theme.roofLight);
@@ -147,11 +333,6 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
     px(ctx, x + w / 2 - 16, y + 54, 32, 44, '#212A6E');
     px(ctx, x + w / 2 - 13, y + 57, 26, 20, isOpen ? '#FFE9A8' : '#8CB6E8');
     px(ctx, x + w / 2 - 13, y + 77, 26, 21, '#3B4CCA');
-    if (isOpen) {
-      px(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#CBD5E1');
-      strokePxRect(ctx, x + w / 2 - 20, y + h - 1, 40, 14, '#3550C4', 1);
-      px(ctx, x + w / 2 - 14, y + h + 3, 28, 6, '#E8ECFA');
-    }
   } else if (id === 'curiosity') {
     px(ctx, x + 4, y + 24, w - 8, 14, theme.roof);
     px(ctx, x + 16, y + 6, 52, 22, '#247A84');
@@ -175,28 +356,53 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
     px(ctx, x + w / 2 - 13, y + 52, 26, 40, '#463775');
     px(ctx, x + w / 2 - 10, y + 55, 20, 37, '#8470C7');
   } else if (id === 'life-os') {
+    // Daily Post: North-facing entrance canopy & sunlit porch matching its north stone lane!
     px(ctx, x + 4, y + 22, w - 8, 16, theme.roof);
     px(ctx, x + w - 42, y + 2, 32, 34, '#2A3F48');
     px(ctx, x + w - 39, y + 5, 26, 28, theme.roofLight);
     px(ctx, x + w - 34, y + 10, 16, 16, '#FAF6EA');
     px(ctx, x + w - 27, y + 13, 2, 6, '#1E242B');
     px(ctx, x + w - 26, y + 17, 5, 2, '#C25E4A');
-    drawWindow(ctx, x + 16, y + 48, 36, 24, '#293E47', false, false, period);
-    px(ctx, x + w / 2 - 12, y + 54, 24, 44, '#293E47');
-    px(ctx, x + w / 2 - 9, y + 57, 18, 41, '#9CBBC6');
-    // Charming red garden mailbox outside!
-    px(ctx, x + 18, y + h - 8, 8, 12, '#B84A39');
-    px(ctx, x + 19, y + h - 5, 6, 2, '#FFFDF5');
+
+    // Clear North Entry Awning & Warm Glowing Threshold on the north side where visitors enter!
+    if (isOpen) {
+      px(ctx, x + w / 2 - 22, y - 9, 44, 16, '#C7DCE3');
+      strokePxRect(ctx, x + w / 2 - 22, y - 9, 44, 16, '#2A4E5C', 1.5);
+      px(ctx, x + w / 2 - 16, y - 5, 32, 8, '#FFF4C7'); // warm doorway light spilling north
+      px(ctx, x + w / 2 - 18, y + 7, 36, 14, '#244A40'); // north porch hood
+      px(ctx, x + w / 2 - 14, y + 10, 28, 8, '#FFE8A0'); // visible north glass transom
+      px(ctx, x + w / 2 - 2, y + 8, 4, 3, '#E8C56C');    // brass post horn crest
+      // Charming red garden postbox right beside north entrance
+      px(ctx, x + w / 2 - 34, y - 4, 8, 13, '#B84A39');
+      px(ctx, x + w / 2 - 33, y - 1, 6, 2, '#FFFDF5');
+    }
+
+    // South facade: tidy lit windows (no misleading south entrance)
+    drawWindow(ctx, x + 16, y + 48, 34, 24, '#293E47', isOpen, false, period);
+    drawWindow(ctx, x + 60, y + 48, 34, 24, '#293E47', isOpen, false, period);
+    drawWindow(ctx, x + 104, y + 48, 28, 24, '#293E47', isOpen, false, period);
   } else if (id === 'legal') {
+    // Moot Court: Dignified north portico steps & warm archway matching its north entry!
     px(ctx, x + 2, y + 24, w - 4, 14, theme.roof);
     px(ctx, x + 16, y + 13, w - 32, 13, theme.roofLight);
     px(ctx, x + 36, y + 4, w - 72, 10, '#DE8470');
+
+    if (isOpen) {
+      // North stone steps + warm arched portico entry right on the north face!
+      px(ctx, x + w / 2 - 23, y - 9, 46, 16, '#E8C5B8');
+      strokePxRect(ctx, x + w / 2 - 23, y - 9, 46, 16, '#8F3E30', 1.5);
+      px(ctx, x + w / 2 - 17, y - 5, 34, 8, '#FFF2C2'); // warm light welcoming north entry
+      px(ctx, x + w / 2 - 20, y + 7, 40, 14, '#6A2F23'); // north pediment frame
+      px(ctx, x + w / 2 - 15, y + 10, 30, 8, '#FFE7A0'); // glowing archway doorway
+      px(ctx, x + w / 2 - 4, y + 5, 8, 4, '#E2B857');    // subtle gold scales crest
+    }
+
+    // Dignified classical columns & tall courtroom windows on south facade (no misleading south door)
     [x + 14, x + 42, x + w - 50, x + w - 22].forEach((cx) => {
       px(ctx, cx, y + 38, 8, h - 46, '#E4D7CC');
       px(ctx, cx + 2, y + 38, 2, h - 46, '#FFFBF8');
     });
-    px(ctx, x + w / 2 - 13, y + 52, 26, 44, '#6A2F23');
-    px(ctx, x + w / 2 - 10, y + 55, 20, 41, '#914232');
+    drawWindow(ctx, x + 56, y + 48, 40, 30, '#6A2F23', isOpen, false, period);
   } else {
     px(ctx, x + 2, y + 18, w - 4, 20, theme.roof);
     px(ctx, x + 12, y + 9, w - 24, 12, theme.roofLight);
@@ -207,7 +413,6 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
     px(ctx, x + w / 2 - 10, y + 55, 20, 39, '#8E583A');
   }
 
-  // Calm wooden "Coming Soon" easel beside locked cottages
   if (!isOpen) {
     const easelX = x + w - 26;
     const easelY = b.door.y > y + h / 2 ? y + h - 4 : y - 10;
@@ -215,19 +420,16 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day') {
   }
 }
 
-function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
+function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpState, pondState) {
   const effTick = reducedMotion ? 0 : tick;
 
   // Lush sunlit countryside grass base
   px(ctx, 0, 0, 960, 640, '#CFE1BE');
-
-  // Soft sunlit meadow glades & natural tone layers
   px(ctx, 40, 40, 260, 200, '#C5D9B3');
   px(ctx, 640, 40, 280, 210, '#D7E6C9');
-  px(ctx, 488, 224, 276, 214, '#DFECD1'); // warm sunlit clearing around Language Café
+  px(ctx, 488, 224, 276, 214, '#DFECD1');
   px(ctx, 320, 430, 280, 180, '#C8DBB6');
 
-  // Subtle meadow grass & tiny wildflower speckles
   for (let gx = 16; gx < 944; gx += 32) {
     for (let gy = 16; gy < 624; gy += 32) {
       const h = (gx * 13 + gy * 29) % 19;
@@ -246,7 +448,6 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   px(ctx, 0, 0, 10, 640, '#A5B994');
   px(ctx, 950, 0, 10, 640, '#A5B994');
 
-  // Winding gravel & cobblestone garden paths
   const drawPathBlob = (x, y, w, h) => {
     px(ctx, x - 3, y - 3, w + 6, h + 6, '#C4B699');
     px(ctx, x, y, w, h, '#ECE2CB');
@@ -262,30 +463,26 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   px(ctx, 424, 302, 98, 78, '#E4D9BF');
   strokePxRect(ctx, 424, 302, 98, 78, '#C9BC9F', 1);
 
-  // East warm promenade straight into Language Café patio!
+  // East promenade into Language Café
   drawPathBlob(528, 344, 152, 46);
   drawPathBlob(596, 356, 56, 46);
 
-  // Cozy wooden café outdoor patio terrace (south-east of Language Café)
+  // Wooden café outdoor patio terrace
   px(ctx, 660, 358, 92, 42, '#A27247');
   for (let py = 360; py < 398; py += 6) {
     px(ctx, 662, py, 88, 4, '#C59362');
   }
   strokePxRect(ctx, 660, 358, 92, 42, '#734E2E', 1.5);
 
-  // Northeast path to Blind-Test Studio
+  // Northeast, North, West, South & Southeast stone lanes
   drawPathBlob(654, 198, 36, 152);
   drawPathBlob(666, 194, 146, 36);
-  // North path to Hilltop Dome
   drawPathBlob(442, 162, 38, 134);
-  // West lane curving around pond to Woodland Cottage & Legal Archive
   drawPathBlob(184, 322, 232, 36);
   drawPathBlob(154, 196, 38, 162);
   drawPathBlob(154, 344, 38, 162);
   drawPathBlob(154, 480, 120, 34);
-  // South garden path to Wisteria Conservatory
   drawPathBlob(442, 388, 38, 66);
-  // Southeast lane to Daily Post
   drawPathBlob(636, 396, 36, 36);
   drawPathBlob(636, 404, 196, 32);
 
@@ -295,12 +492,15 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   px(ctx, 256, 184, 152, 102, period === 'night' ? '#254F6B' : '#3A929E');
   px(ctx, 264, 192, 136, 86, period === 'night' ? '#2F6282' : '#4FA6B2');
   if (period === 'night') {
-    // Gentle moon reflection on pond surface
     px(ctx, 370, 198, 12, 10, 'rgba(255, 245, 196, 0.35)');
     px(ctx, 372, 200, 8, 6, 'rgba(255, 250, 220, 0.55)');
   } else if (period === 'dusk') {
     px(ctx, 290, 200, 56, 8, 'rgba(255, 196, 138, 0.28)');
   }
+
+  // Easter Egg 01 (双鸭山 — S1): Serene 3-peak reflection appears ONLY after quiet pause on wooden pier!
+  drawPondMountainReflection(ctx, effTick, period, pondState.alpha, pondState.rippleP, reducedMotion);
+
   // Pond reeds along northwest bank
   for (let rx = 262; rx <= 284; rx += 6) {
     px(ctx, rx, 182, 2, 10, '#4E7D4A');
@@ -316,7 +516,7 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   const shimmer = Math.floor(effTick / 16) % 8;
   px(ctx, 294 + shimmer, 214, 18, 2, '#9EE0E8');
   px(ctx, 324 - shimmer, 244, 22, 2, '#9EE0E8');
-  // Two gently gliding pixel ducks!
+  // Two gently gliding pixel ducks (paths preserved verbatim!)
   const duckX = 310 + Math.round(Math.sin(effTick * 0.03) * 18);
   px(ctx, duckX, 228, 8, 5, '#FFFDF5');
   px(ctx, duckX + 6, 225, 4, 4, '#FFFDF5');
@@ -332,10 +532,11 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
     px(ctx, 316, py, 24, 3, '#B7855B');
   }
 
-  // Garden Flowerbeds, Hedges, Benches & Fences
+  // Garden Flowerbeds (West flowerbed upgraded to Easter Egg 05 Tifosi 5-Red-Flower bed!)
   drawFlowerBed(ctx, 540, 412, 74, 26, ['#F4C95D', '#E88DA4', '#FFFDF5']);
-  drawFlowerBed(ctx, 266, 396, 86, 28, ['#9B86DC', '#F4C95D', '#E88DA4']);
+  drawTifosiFlowerBed(ctx, tick, reducedMotion, isNearTifosi, gpState);
   drawFlowerBed(ctx, 558, 162, 68, 24, ['#85B3E6', '#FFFDF5', '#F4C95D']);
+
   drawHedgeBush(ctx, 504, 272, 28);
   drawHedgeBush(ctx, 504, 404, 26);
   drawHedgeBush(ctx, 386, 294, 22);
@@ -345,7 +546,7 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   drawFenceSegment(ctx, 502, 252, true, 36);
   drawFenceSegment(ctx, 252, 488, true, 72);
 
-  // Café Patio Umbrella Tables!
+  // Café Patio Umbrella Tables
   drawPatioUmbrella(ctx, 674, 364, '#C7871A');
   drawPatioUmbrella(ctx, 718, 364, '#23704D');
 
@@ -365,12 +566,11 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period = 'day') {
   drawGardenLantern(ctx, 420, 282, effTick, reducedMotion);
 }
 
-function drawEstateAtmosphere(ctx, estateData, tick, state) {
+function drawEstateAtmosphere(ctx, estateData, tick, state, registeredSet) {
   const period = state.timePeriod || 'day';
   if (period === 'day') return;
   const effTick = state.reducedMotion ? 0 : tick;
 
-  // Ambient twilight / evening wash over terrain, roofs & trees (kept below lanterns, glows & signs)
   if (period === 'dusk') {
     ctx.fillStyle = 'rgba(218, 118, 58, 0.14)';
     ctx.fillRect(0, 0, 960, 640);
@@ -389,28 +589,24 @@ function drawEstateAtmosphere(ctx, estateData, tick, state) {
     ctx.fill();
   };
 
-  // Warm golden pools around the 4 garden iron lanterns
   const lanternAlpha = period === 'night' ? 0.36 : 0.18;
   [[519, 332], [591, 372], [425, 378], [425, 286]].forEach(([lx, ly]) => {
     drawGlow(lx, ly, period === 'night' ? 54 : 36, `rgba(255, 224, 128, ${lanternAlpha})`, 'rgba(255, 224, 128, 0)');
   });
 
-  // Cozy light spilling from cottage windows & open doorways
   estateData.buildings.forEach((b) => {
-    const isOpen = b.access.status === 'open';
+    const isOpen = b.access.status === 'open' && registeredSet.has(b.id);
+    const northEntry = b.door.y < b.y + b.h / 2;
     const cx = b.x + b.w / 2;
-    const cy = b.y + b.h - 24;
+    const cy = northEntry ? b.y + 10 : b.y + b.h - 24;
     if (isOpen) {
-      const col = b.id === 'ai-engineering'
-        ? (period === 'night' ? 'rgba(148, 212, 255, 0.28)' : 'rgba(148, 212, 255, 0.12)')
-        : (period === 'night' ? 'rgba(255, 218, 122, 0.36)' : 'rgba(255, 218, 122, 0.16)');
+      const col = period === 'night' ? 'rgba(255, 218, 122, 0.36)' : 'rgba(255, 218, 122, 0.16)';
       drawGlow(cx, cy, period === 'night' ? 88 : 54, col, 'rgba(255, 218, 122, 0)');
     } else if (period === 'night') {
-      drawGlow(cx, cy - 4, 52, 'rgba(255, 214, 132, 0.18)', 'rgba(255, 214, 132, 0)');
+      drawGlow(cx, b.y + b.h - 28, 52, 'rgba(255, 214, 132, 0.18)', 'rgba(255, 214, 132, 0)');
     }
   });
 
-  // Gentle drifting fireflies at night around the duck pond & garden glades
   if (period === 'night') {
     const fireflies = [
       [284, 198], [362, 232], [326, 268], [556, 424], [612, 174], [292, 408], [730, 382], [430, 336]
@@ -447,24 +643,101 @@ const ESTATE_TREES = [
   { x: 894, y: 514, v: 'pine' }
 ];
 
-export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpost, onInspectContact }) {
+export function createEstateScene({
+  estateData,
+  registeredIds = ['language', 'legal', 'life-os'],
+  onEnterBuilding,
+  onInspectSignpost,
+  onInspectContact
+}) {
   const { width, height, spawn } = estateData.world;
+  const registeredSet = new Set(registeredIds);
+
+  // Easter Egg 05 (Tifosi Garden GP) state — strictly 1 active run at a time, zero side-effects
+  // Triggered silently by: (1) clicking/tapping 5 red flowers, (2) pausing ~1.5s beside flowerbed (T1),
+  // or (3) blind-typing 'forza' or 'f1' anywhere in the Garden (T3).
+  const gp = {
+    active: false,
+    elapsed: 0,
+    duration: 5.05,
+    litCount: 0,
+    lightsOut: false,
+    carVisible: false,
+    carX: 148,
+    carY: 338,
+    flagUp: false,
+    bannerProgress: 0,
+    petals: [],
+    dwellTime: 0,
+    dwellArmed: true
+  };
+
+  // Easter Egg 01 (双鸭山 — S1): Pond mountain reflection emerges quietly after standing ~1.5s on the wooden pier
+  const pond = {
+    dwellTime: 0,
+    dwellArmed: true,
+    active: false,
+    elapsed: 0,
+    duration: 9.2,
+    alpha: 0,
+    rippleP: 0
+  };
+
+  let secretBuf = '';
+  let lastSecretTs = 0;
+
+  function startPondReflection() {
+    if (pond.active) return;
+    pond.active = true;
+    pond.elapsed = 0;
+    pond.alpha = 0;
+    pond.rippleP = 0;
+  }
+
+  function startGardenGp() {
+    if (gp.active) return; // Guard: only 1 car on track at a time!
+    gp.active = true;
+    gp.elapsed = 0;
+    gp.litCount = 1;
+    gp.lightsOut = false;
+    gp.carVisible = false;
+    gp.carX = 148;
+    gp.carY = 338;
+    gp.flagUp = false;
+    gp.bannerProgress = 0;
+    gp.petals = [];
+    gp.dwellTime = 0;
+    gp.dwellArmed = false;
+  }
+
+  function resetGardenGp() {
+    gp.active = false;
+    gp.elapsed = 0;
+    gp.litCount = 0;
+    gp.lightsOut = false;
+    gp.carVisible = false;
+    gp.flagUp = false;
+    gp.bannerProgress = 0;
+    gp.petals = [];
+  }
 
   const solids = [
-    { x: 250, y: 178, w: 164, h: 112 } // Duck pond
+    { x: 250, y: 178, w: 164, h: 112 } // Duck pond (rockery on north bank does NOT block paths!)
   ];
 
   const triggerZones = [];
 
   estateData.buildings.forEach((b) => {
-    if (b.access.status === 'open') {
+    const northEntry = b.door.y < b.y + b.h / 2;
+    const isRegisteredOpen = b.access.status === 'open' && registeredSet.has(b.id);
+    if (isRegisteredOpen) {
       solids.push({ x: b.x + 8, y: b.y + 24, w: b.w - 16, h: b.h - 32 });
       triggerZones.push({
         id: `enter-${b.id}`,
-        x: b.x + b.w / 2 - 22,
-        y: b.y + b.h - 8,
-        w: 44,
-        h: 22,
+        x: b.x + b.w / 2 - 24,
+        y: northEntry ? b.y - 12 : b.y + b.h - 8,
+        w: 48,
+        h: northEntry ? 30 : 22,
         onTrigger: () => onEnterBuilding(b)
       });
     } else {
@@ -472,24 +745,33 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
     }
   });
 
-  // Only open buildings are interactive; unopened cottages show zero approach prompts or descriptions.
+  // Only explicitly registered open buildings are interactive; unopened/unregistered stay silent.
   const interactables = estateData.buildings
-    .filter((b) => b.access.status === 'open')
-    .map((b) => ({
-      id: `building-${b.id}`,
-      building: b,
-      x: b.door.x,
-      y: b.door.y,
-      interactX: b.x + b.w / 2,
-      interactY: b.y + b.h + 4,
-      promptX: b.x + b.w / 2,
-      promptY: b.y - 6,
-      radius: 54,
-      hitRect: { x: b.x - 6, y: b.y - 6, w: b.w + 12, h: b.h + 24 },
-      promptLabel: (lang) => (lang === 'zh' ? `进入 · ${t(b.name, lang)}` : `Enter · ${t(b.name, lang)}`),
-      onInteract: () => onEnterBuilding(b)
-    }));
+    .filter((b) => b.access.status === 'open' && registeredSet.has(b.id))
+    .map((b) => {
+      const northEntry = b.door.y < b.y + b.h / 2;
+      const placeAbove = b.y > 420;
+      // hitRect covers BOTH the building body AND its floating sign plate!
+      const hitRect = placeAbove
+        ? { x: b.x - 6, y: b.y - 46, w: b.w + 12, h: b.h + 54 }
+        : { x: b.x - 6, y: b.y - 10, w: b.w + 12, h: b.h + 56 };
+      return {
+        id: `building-${b.id}`,
+        building: b,
+        x: b.door.x,
+        y: b.door.y,
+        interactX: b.x + b.w / 2,
+        interactY: northEntry ? b.y - 4 : b.y + b.h + 4,
+        promptX: b.x + b.w / 2,
+        promptY: placeAbove ? b.y - 52 : b.y - 8,
+        radius: 56,
+        hitRect,
+        promptLabel: (lang) => (lang === 'zh' ? `进入 · ${t(b.name, lang)}` : `Enter · ${t(b.name, lang)}`),
+        onInteract: () => onEnterBuilding(b)
+      };
+    });
 
+  // Independent non-overlapping hitRects for central wooden signpost & dark-green contact postbox!
   (estateData.signposts || []).forEach((sp) => {
     interactables.push({
       id: sp.id,
@@ -498,29 +780,43 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
       interactX: sp.x,
       interactY: sp.y + 34,
       promptX: sp.x,
-      promptY: sp.y - 12,
+      promptY: sp.y - 14,
       radius: 44,
-      clickRadius: 20,
+      hitRect: { x: sp.x - 20, y: sp.y - 14, w: 40, h: 40 },
       promptLabel: (lang) => (lang === 'zh' ? 'E / 点击读花园路牌' : 'E / Read Signpost'),
       onInteract: () => onInspectSignpost(sp)
     });
   });
 
-  // Understated garden postbox tucked quietly beside the signpost (no loud label!)
   interactables.push({
     id: 'contact-postbox',
     x: 502,
     y: 306,
     interactX: 502,
     interactY: 332,
-    promptX: 502,
+    promptX: 506,
     promptY: 288,
     radius: 40,
-    clickRadius: 18,
+    hitRect: { x: 494, y: 292, w: 22, h: 32 },
     promptLabel: (lang) => (lang === 'zh' ? 'E / 点击 · 联系邮箱与 GitHub' : 'E / Contact & GitHub'),
     onInteract: () => {
       if (onInspectContact) onInspectContact();
     }
+  });
+
+  // Easter Egg 05: West 5-Red-Flower Bed — completely silent (zero floating prompt or HUD button!)
+  interactables.push({
+    id: 'tifosi-flowerbed',
+    x: 309,
+    y: 410,
+    interactX: 309,
+    interactY: 382,
+    promptX: 309,
+    promptY: 390,
+    radius: 56,
+    hitRect: { x: 262, y: 392, w: 94, h: 36 },
+    promptLabel: () => null,
+    onInteract: () => startGardenGp()
   });
 
   const outdoorGreeter = {
@@ -545,15 +841,201 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
     solids,
     triggerZones,
     interactables,
-    renderBackground(ctx, tick, state) {
-      drawEstateLandscape(ctx, tick, state.reducedMotion, state.timePeriod || 'day');
+    handleSecretKey(key) {
+      if (!/^[a-z0-9]$/.test(key)) return false;
+      const now = performance.now();
+      if (now - lastSecretTs > 3200) secretBuf = '';
+      lastSecretTs = now;
+      // Consume the final 'a' of 'forza' so typing it does not nudge the character left!
+      if (secretBuf.endsWith('forz') && key === 'a') {
+        secretBuf = '';
+        startGardenGp();
+        return true;
+      }
+      secretBuf = (secretBuf + key).slice(-8);
+      if (secretBuf.endsWith('f1')) {
+        secretBuf = '';
+        startGardenGp();
+        return true;
+      }
+      return false;
+    },
+    isShowcasePlaying() {
+      return gp.active;
+    },
+    getPlayerDrawExtras(tick, state) {
+      if (!gp.active || !gp.flagUp) return null;
+      return {
+        facing: 'up',
+        holding: 'w-flag',
+        flagWave: state.reducedMotion ? 0 : ((Math.floor(tick / 6) % 2 === 0) ? -1 : 1)
+      };
+    },
+    update(dt, tick, player, state) {
+      // --- S1 (双鸭山): Quiet dwell on the south wooden pier reveals misty pond mountain reflection ---
+      const onPier = player.x >= 306 && player.x <= 350 && player.y >= 290 && player.y <= 318;
+      if (onPier && !player.moving) {
+        if (pond.dwellArmed && !pond.active) {
+          pond.dwellTime += dt;
+          if (pond.dwellTime >= 1.5) {
+            pond.dwellArmed = false;
+            pond.dwellTime = 0;
+            startPondReflection();
+          }
+        }
+      } else {
+        pond.dwellTime = 0;
+        if (!onPier) pond.dwellArmed = true;
+      }
+
+      if (pond.active) {
+        pond.elapsed += dt;
+        const pe = pond.elapsed;
+        if (pe < 1.8) {
+          pond.alpha = pe / 1.8;
+          pond.rippleP = pe / 1.8;
+        } else if (pe < 7.0) {
+          pond.alpha = 1;
+          pond.rippleP = 0;
+        } else if (pe < pond.duration) {
+          const outP = (pe - 7.0) / (pond.duration - 7.0);
+          pond.alpha = Math.max(0, 1 - outP);
+          pond.rippleP = outP;
+        } else {
+          pond.active = false;
+          pond.elapsed = 0;
+          pond.alpha = 0;
+          pond.rippleP = 0;
+        }
+      }
+
+      // --- T1 (Tifosi Grandstand Dwell): Standing quietly beside the 5 red flowers (~1.5s) starts the lights ---
+      const nearFlowers = player.x >= 258 && player.x <= 360 && player.y >= 364 && player.y <= 436;
+      if (nearFlowers && !player.moving && !gp.active) {
+        if (gp.dwellArmed) {
+          gp.dwellTime += dt;
+          if (gp.dwellTime >= 1.5) {
+            startGardenGp();
+          }
+        }
+      } else {
+        gp.dwellTime = 0;
+        if (!nearFlowers) gp.dwellArmed = true;
+      }
+
+      if (!gp.active) return;
+      gp.elapsed += dt;
+      const e = gp.elapsed;
+
+      if (state.reducedMotion) {
+        // Static 4-beat storyboard (no fast motion, no rapid flicker, zero side effects)
+        if (e < 1.25) {
+          gp.litCount = 5;
+          gp.lightsOut = false;
+          gp.carVisible = false;
+          gp.flagUp = false;
+          gp.bannerProgress = 0;
+        } else if (e < 2.25) {
+          gp.litCount = 5;
+          gp.lightsOut = true;
+          gp.carVisible = false;
+          gp.flagUp = false;
+          gp.bannerProgress = 0;
+        } else if (e < 3.65) {
+          gp.litCount = 5;
+          gp.lightsOut = true;
+          gp.carVisible = true;
+          gp.carX = 309;
+          gp.carY = 338;
+          gp.flagUp = true;
+          gp.bannerProgress = 0;
+        } else if (e < gp.duration) {
+          gp.litCount = 5;
+          gp.lightsOut = true;
+          gp.carVisible = true;
+          gp.carX = 342;
+          gp.carY = 338;
+          gp.flagUp = true;
+          gp.bannerProgress = 1;
+        } else {
+          resetGardenGp();
+        }
+        return;
+      }
+
+      // Full animated ~5s sequence:
+      // 0.00–1.75: 5 red flowers light left-to-right (0.35s each)
+      // 1.75–2.25: Hold all 5 lit
+      // 2.25–2.40: Lights out simultaneously!
+      // 2.35–3.85: Red open-wheel F1 car rockets along west stone lane (x=148 -> 472), kicking petals
+      // 2.55–4.85: Player waves crimson W flag beside the lane (camera stays put!)
+      // 3.55–4.95: Hand-drawn "FORZA FERRARI!" cheer banner flips up & folds cleanly away
+      if (e < 1.75) {
+        gp.litCount = Math.min(5, Math.floor(e / 0.35) + 1);
+        gp.lightsOut = false;
+      } else if (e < 2.25) {
+        gp.litCount = 5;
+        gp.lightsOut = false;
+      } else {
+        gp.litCount = 5;
+        gp.lightsOut = true;
+      }
+
+      if (e >= 2.35 && e <= 3.85) {
+        const p = (e - 2.35) / 1.5;
+        const eased = p < 0.25 ? (p * p * 4 * 0.25) : (0.0625 + (p - 0.25) * 1.25);
+        gp.carVisible = true;
+        gp.carX = 148 + Math.min(1, eased) * 324;
+        // Subtle corner chicane dip right around the west bend
+        gp.carY = 338 + Math.round(Math.sin(p * Math.PI * 1.4) * 3);
+        if (Math.floor(tick) % 3 === 0 && gp.petals.length < 12) {
+          gp.petals.push({
+            x: gp.carX - 16,
+            y: gp.carY + ((gp.petals.length % 3) - 1) * 3,
+            vx: -24 - (gp.petals.length % 4) * 8,
+            vy: -12 + (gp.petals.length % 5) * 5,
+            life: 0.65,
+            color: gp.petals.length % 3 === 0 ? '#F3C440' : '#D32426'
+          });
+        }
+      } else {
+        gp.carVisible = false;
+      }
+
+      gp.petals = gp.petals
+        .map((pt) => ({
+          ...pt,
+          x: pt.x + pt.vx * dt,
+          y: pt.y + pt.vy * dt,
+          life: pt.life - dt
+        }))
+        .filter((pt) => pt.life > 0);
+
+      gp.flagUp = e >= 2.55 && e <= 4.85;
+
+      if (e >= 3.55 && e <= 4.95) {
+        if (e < 3.8) gp.bannerProgress = (e - 3.55) / 0.25;
+        else if (e > 4.65) gp.bannerProgress = Math.max(0, (4.95 - e) / 0.3);
+        else gp.bannerProgress = 1;
+      } else {
+        gp.bannerProgress = 0;
+      }
+
+      if (e >= gp.duration) {
+        resetGardenGp();
+      }
+    },
+    renderBackground(ctx, tick, state, nearest) {
+      const isNearTifosi = Boolean(nearest && nearest.id === 'tifosi-flowerbed');
+      drawEstateLandscape(ctx, tick, state.reducedMotion, state.timePeriod || 'day', isNearTifosi, gp, pond);
     },
     collectDrawables(drawables, tick, state) {
       const period = state.timePeriod || 'day';
       estateData.buildings.forEach((b) => {
+        const isRegisteredOpen = b.access.status === 'open' && registeredSet.has(b.id);
         drawables.push({
           y: b.y + b.h,
-          draw: (c) => drawCottageBuilding(c, b, tick, state.reducedMotion, period)
+          draw: (c) => drawCottageBuilding(c, b, tick, state.reducedMotion, period, isRegisteredOpen)
         });
       });
 
@@ -576,22 +1058,39 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
           nameTag: state.lang === 'zh' ? '欢迎光临' : 'Welcome!'
         })
       });
+
+      // Racing car & petals depth-sorted cleanly on the stone lane!
+      if (gp.active && (gp.carVisible || gp.petals.length > 0)) {
+        drawables.push({
+          y: gp.carY + 4,
+          draw: (c) => {
+            gp.petals.forEach((pt) => {
+              px(c, pt.x, pt.y, 2, 1.5, pt.color);
+            });
+            if (gp.carVisible) {
+              drawPixelF1Car(c, gp.carX, gp.carY, state.reducedMotion, tick);
+            }
+          }
+        });
+      }
     },
     renderOverlay(ctx, tick, state, nearest) {
-      drawEstateAtmosphere(ctx, estateData, tick, state);
+      drawEstateAtmosphere(ctx, estateData, tick, state, registeredSet);
       const lang = state.lang;
       const effTick = state.reducedMotion ? 0 : tick;
 
+      // Render Tifosi cheer banner ABOVE night wash so it stays crisp and readable
+      if (gp.active && gp.bannerProgress > 0.05) {
+        drawTifosiBanner(ctx, gp.bannerProgress);
+      }
+
       estateData.buildings.forEach((b) => {
-        const isOpen = b.access.status === 'open';
+        const isOpen = b.access.status === 'open' && registeredSet.has(b.id);
         const isNear = nearest && nearest.id === `building-${b.id}`;
         const cx = b.x + b.w / 2;
-        // Put bottom-row building signs cleanly above their roof so they never collide with bottom HUD!
         const placeAbove = b.y > 420;
         const nameText = t(b.name, lang);
-        const badgeText = isOpen
-          ? 'OPEN'
-          : (lang === 'zh' ? 'Coming Soon' : 'Coming Soon');
+        const badgeText = isOpen ? 'OPEN' : 'Coming Soon';
 
         ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         const nameW = Math.ceil(ctx.measureText(nameText).width);
@@ -601,7 +1100,7 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
         const boxW = Math.max(nameW, badgeW) + 18;
         const boxH = 29;
         const bx = Math.round(cx - boxW / 2);
-        const by = placeAbove ? Math.round(b.y - boxH - 6) : Math.round(b.y + b.h + 15);
+        const by = placeAbove ? Math.round(b.y - boxH - 12) : Math.round(b.y + b.h + 15);
 
         px(ctx, bx + 2, by + 2, boxW, boxH, 'rgba(24, 30, 24, 0.22)');
         px(ctx, bx, by, boxW, boxH, isOpen ? '#FFFDF7' : 'rgba(250, 246, 238, 0.92)');
@@ -618,9 +1117,10 @@ export function createEstateScene({ estateData, onEnterBuilding, onInspectSignpo
         ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         ctx.fillText(nameText, Math.round(cx), by + 21);
 
+        // Bouncing gold indicator arrow cleanly OUTSIDE the sign plate (never covering text!)
         if (isOpen && !isNear) {
           const bob = Math.round(Math.sin(effTick * 0.08) * 3);
-          const ay = b.y - 16 + bob;
+          const ay = placeAbove ? (by - 15 + bob) : (b.y - 16 + bob);
           px(ctx, cx - 5, ay, 10, 6, '#F2C14E');
           px(ctx, cx - 3, ay + 6, 6, 3, '#D49A22');
           px(ctx, cx - 1, ay + 9, 2, 2, '#996410');

@@ -97,8 +97,9 @@ export function createOverlayController({
   onReplayChat
 }) {
   let activeModal = null;
+  let lastFocusedEl = null;
 
-  let selectedRecipeId = data.cafe.defaultRecipeId || data.cafe.recipes[0].recipeId;
+  let selectedRecipeId = data.cafe?.defaultRecipeId || data.cafe?.recipes?.[0]?.recipeId || null;
   let recipeInnerTab = 'part2'; // 'part2' | 'turns' | 'beans'
   let selectedPastryIdx = 0;
   let beanCardIdx = 0;
@@ -107,12 +108,42 @@ export function createOverlayController({
   let seenBeans = new Set();
   let browseFilter = 'all';
 
+  function getFocusableElements() {
+    const modal = rootEl.querySelector('.rpg-modal');
+    if (!modal) return [];
+    const selector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(modal.querySelectorAll(selector)).filter((el) => el.offsetParent !== null);
+  }
+
+  function focusModalEntry() {
+    const modal = rootEl.querySelector('.rpg-modal');
+    if (!modal) return;
+    if (!modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1');
+    const focusables = getFocusableElements();
+    const target = focusables.find((el) => !el.hasAttribute('data-close')) || focusables[0] || modal;
+    target.focus({ preventScroll: true });
+  }
+
+  function preserveModalScroll(renderFn, { focusSelector = null } = {}) {
+    const prevBody = rootEl.querySelector('.rpg-modal-body');
+    const prevTop = prevBody ? prevBody.scrollTop : 0;
+    renderFn();
+    const modal = rootEl.querySelector('.rpg-modal');
+    if (modal && !modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1');
+    const nextBody = rootEl.querySelector('.rpg-modal-body');
+    if (nextBody) nextBody.scrollTop = prevTop;
+    if (focusSelector) {
+      rootEl.querySelector(focusSelector)?.focus({ preventScroll: true });
+    }
+  }
+
   function getRecipe() {
+    if (!data.cafe?.recipes?.length) return null;
     return data.cafe.recipes.find((r) => r.recipeId === selectedRecipeId) || data.cafe.recipes[0];
   }
 
   function switchRecipe(nextId) {
-    if (selectedRecipeId === nextId) return;
+    if (!nextId || selectedRecipeId === nextId) return;
     selectedRecipeId = nextId;
     selectedPastryIdx = 0;
     beanCardIdx = 0;
@@ -121,11 +152,22 @@ export function createOverlayController({
     if (onSelectRecipe) onSelectRecipe(nextId);
   }
 
-  function close() {
+  function close(opts = {}) {
+    const closedType = activeModal?.type || null;
+    const prevFocus = lastFocusedEl;
     activeModal = null;
+    lastFocusedEl = null;
     rootEl.hidden = true;
     rootEl.innerHTML = '';
-    if (onClose) onClose();
+    if (onClose) onClose({ closedType, silent: Boolean(opts.silent) });
+    if (!opts.skipFocusRestore) {
+      const canvas = document.getElementById('world-canvas');
+      if (prevFocus && prevFocus.isConnected && prevFocus !== document.body && !rootEl.contains(prevFocus)) {
+        prevFocus.focus({ preventScroll: true });
+      } else if (canvas) {
+        canvas.focus({ preventScroll: true });
+      }
+    }
   }
 
   function renderRecipeSwitcherBar(lang) {
@@ -823,11 +865,17 @@ export function createOverlayController({
                 <div class="browse-lab-card" style="--accent:${sp.accent}">
                   <div class="browse-lab-head">
                     <div>
-                      <span class="rpg-badge${isOpen ? ' is-open' : ' is-locked'}">${isOpen ? (lang === 'zh' ? '已开放' : 'OPEN') : 'Coming Soon'}</span>
+                      <span class="rpg-badge${isOpen ? ' is-open' : ' is-locked'}">${isOpen ? (lang === 'zh' ? '已开放' : 'OPEN') : (sp.id === 'ai-engineering' ? (lang === 'zh' ? '拟支持 · Coming Soon' : 'Planned · Coming Soon') : 'Coming Soon')}</span>
                       <h3>${esc(t(sp.name, lang))} · ${esc(t(sp.subtitle, lang))}</h3>
                     </div>
                     ${isOpen && sp.id === 'language' ? `<button type="button" class="rpg-btn is-primary is-sm" data-enter-cafe>☕ ${lang === 'zh' ? '走进咖啡馆 →' : 'Enter Café →'}</button>` : ''}
                   </div>
+                  ${(sp.workflowStatus || sp.siteDemoStatus) ? `
+                    <div class="overview-status-pills">
+                      ${sp.workflowStatus ? `<span class="${sp.id === 'ai-engineering' ? 'status-pill-planned' : 'status-pill-workflow'}">${esc(t(sp.workflowStatus, lang))}</span>` : ''}
+                      ${sp.siteDemoStatus ? `<span class="status-pill-demo">${esc(t(sp.siteDemoStatus, lang))}</span>` : ''}
+                    </div>
+                  ` : ''}
                   <div class="browse-prod-grid">
                     ${(sp.items || []).map((item) => `
                       <div class="browse-prod-item">
@@ -874,13 +922,15 @@ export function createOverlayController({
     rootEl.querySelectorAll('[data-bf]').forEach((btn) => {
       btn.addEventListener('click', () => {
         browseFilter = btn.dataset.bf;
-        renderQuickBrowseModal();
-        bindCommonClose();
+        preserveModalScroll(() => {
+          renderQuickBrowseModal();
+          bindCommonClose();
+        }, { focusSelector: `[data-bf="${btn.dataset.bf}"]` });
       });
     });
     rootEl.querySelectorAll('[data-enter-cafe]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        close();
+        close({ silent: true });
         if (onEnterCafe) onEnterCafe();
       });
     });
@@ -901,8 +951,73 @@ export function createOverlayController({
     }
   }
 
+  function renderRoomLoadErrorModal(payload = {}) {
+    const { lang } = getState();
+    const roomName = payload.roomName || (lang === 'zh' ? '语言咖啡馆' : 'Language Café');
+    const errorMsg = payload.error || (lang === 'zh' ? '房间数据暂不可用。' : 'Room data is temporarily unavailable.');
+
+    rootEl.innerHTML = `
+      <div class="rpg-modal is-compact" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
+        <div class="rpg-modal-head" style="--accent:#8F3E30">
+          <div>
+            <span class="rpg-badge is-locked">${lang === 'zh' ? '房间加载失败' : 'Room Load Error'}</span>
+            <h2 id="rpg-modal-title">${esc(roomName)}</h2>
+          </div>
+          <button type="button" class="rpg-close-btn" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="rpg-modal-body">
+          <div class="retry-room-box">
+            <strong>${lang === 'zh' ? '花园外部仍可正常浏览' : 'The Garden exterior remains usable'}</strong>
+            <p class="rpg-lead">${lang === 'zh' ? '当前未能加载此空间的数据文件，你可以就地重试或留在电子花园。' : 'Could not load data for this space. Retry in place or stay in the Garden.'}</p>
+            <small data-retry-err>${esc(errorMsg)}</small>
+          </div>
+        </div>
+        <div class="rpg-modal-foot">
+          <button type="button" class="rpg-btn is-primary" data-retry-room>
+            ↻ ${lang === 'zh' ? '重试加载该空间' : 'Retry Loading Space'}
+          </button>
+          <button type="button" class="rpg-btn" data-close>${lang === 'zh' ? '留在电子花园' : 'Stay in Garden'}</button>
+        </div>
+      </div>
+    `;
+
+    const retryBtn = rootEl.querySelector('[data-retry-room]');
+    if (retryBtn && typeof payload.onRetry === 'function') {
+      retryBtn.addEventListener('click', async () => {
+        retryBtn.disabled = true;
+        retryBtn.textContent = lang === 'zh' ? '正在重试…' : 'Retrying…';
+        try {
+          const ok = await payload.onRetry();
+          if (ok) {
+            close({ silent: true });
+            return;
+          }
+        } catch (err) {
+          const errEl = rootEl.querySelector('[data-retry-err]');
+          if (errEl) errEl.textContent = err?.message || errorMsg;
+        }
+        retryBtn.disabled = false;
+        retryBtn.textContent = lang === 'zh' ? '↻ 重试加载该空间' : '↻ Retry Loading Space';
+      });
+    }
+  }
+
   function bindCommonClose() {
-    rootEl.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', close));
+    rootEl.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => close()));
+  }
+
+  function renderActiveType(type, payload) {
+    if (type === 'room-load-error') renderRoomLoadErrorModal(payload);
+    else if (type === 'signpost') renderSignpost(payload);
+    else if (type === 'chat-table' && data.cafe) renderChatTableModal(payload || {});
+    else if (type === 'recipe-wall' && data.cafe) renderRecipeWallModal();
+    else if (type === 'pastry-case' && data.cafe) renderPastryCaseModal();
+    else if (type === 'bean-shelf' && data.cafe) renderBeanShelfModal();
+    else if (type === 'door-plaque' && data.cafe) renderDoorPlaqueModal();
+    else if (type === 'cafe-welcome' && data.cafe) renderCafeWelcomeModal();
+    else if (type === 'contact') renderContactModal();
+    else if (type === 'quick-browse') renderQuickBrowseModal();
+    bindCommonClose();
   }
 
   rootEl.addEventListener('click', (e) => {
@@ -910,30 +1025,62 @@ export function createOverlayController({
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && activeModal) {
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
       close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getFocusableElements();
+      if (focusables.length === 0) {
+        e.preventDefault();
+        focusModalEntry();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !rootEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !rootEl.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
   return {
     open(type, payload) {
+      if (!activeModal && document.activeElement && !rootEl.contains(document.activeElement)) {
+        lastFocusedEl = document.activeElement;
+      }
       if (payload?.recipeId) switchRecipe(payload.recipeId);
       activeModal = { type, payload };
       rootEl.hidden = false;
-      if (type === 'signpost') renderSignpost(payload);
-      else if (type === 'chat-table') renderChatTableModal(payload || {});
-      else if (type === 'recipe-wall') renderRecipeWallModal();
-      else if (type === 'pastry-case') renderPastryCaseModal();
-      else if (type === 'bean-shelf') renderBeanShelfModal();
-      else if (type === 'door-plaque') renderDoorPlaqueModal();
-      else if (type === 'cafe-welcome') renderCafeWelcomeModal();
-      else if (type === 'contact') renderContactModal();
-      else if (type === 'quick-browse') renderQuickBrowseModal();
-      bindCommonClose();
+      renderActiveType(type, payload);
+      focusModalEntry();
+    },
+    rerenderActive() {
+      if (!activeModal) return;
+      preserveModalScroll(() => {
+        renderActiveType(activeModal.type, activeModal.payload);
+      });
+    },
+    attachRoomData(key) {
+      if (key === 'cafe' && data.cafe && !selectedRecipeId) {
+        selectedRecipeId = data.cafe.defaultRecipeId || data.cafe.recipes?.[0]?.recipeId || null;
+      }
     },
     close,
     isOpen() {
       return Boolean(activeModal);
+    },
+    getActiveType() {
+      return activeModal?.type || null;
     }
   };
 }

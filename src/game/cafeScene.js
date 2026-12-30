@@ -397,6 +397,10 @@ export function createCafeScene({
   let showTimer = 0;
   let bubbleIdx = 0;
   let recipeJustHung = false;
+  // Easter Egg 02: count ONLY actual entries into Breeze's 'deliver' phase (2nd delivery -> Cantonese)
+  let breezeDeliverCount = 0;
+  let demoRunCount = 0;
+  let recipePinnedByUser = false;
 
   const breezeHome = { x: 224, y: 212 };
   const breezePos = { x: breezeHome.x, y: breezeHome.y, facing: 'right', moving: false, holding: null };
@@ -415,8 +419,15 @@ export function createCafeScene({
     { x: 432, y: 338, w: 74, h: 46 }
   ];
 
-  function startLiveChatShowcase(partnerName) {
+  function startLiveChatShowcase(partnerName, opts = {}) {
     if (partnerName) activePartnerName = partnerName;
+    if (!opts.keepCurrent && !recipePinnedByUser && demoRunCount > 0 && cafeData.recipes.length > 1) {
+      const idx = cafeData.recipes.findIndex((r) => r.recipeId === activeRecipeId);
+      const nextRec = cafeData.recipes[(idx + 1) % cafeData.recipes.length];
+      activeRecipeId = nextRec.recipeId;
+    }
+    recipePinnedByUser = false;
+    demoRunCount += 1;
     showPhase = 'chat';
     showTimer = 0;
     bubbleIdx = 0;
@@ -547,6 +558,7 @@ export function createCafeScene({
     },
     setActiveRecipe(recipeId) {
       activeRecipeId = recipeId;
+      recipePinnedByUser = true;
     },
     getShowcaseState() {
       return { showPhase, recipeJustHung, activePartnerName, activeRecipeId, recipe: getActiveRecipe() };
@@ -584,33 +596,55 @@ export function createCafeScene({
           bubbleIdx += 1;
           if (bubbleIdx >= bubbles.length) {
             showPhase = 'deliver';
+            breezeDeliverCount += 1;
             showTimer = 0;
             playerSeatedPos = null;
-            breezePos.x = 190;
-            breezePos.y = 248;
+            if (state.reducedMotion) {
+              breezePos.x = 252;
+              breezePos.y = 214;
+              breezePos.facing = 'right';
+              breezePos.moving = false;
+            } else {
+              breezePos.x = 190;
+              breezePos.y = 248;
+              breezePos.moving = true;
+            }
             breezePos.holding = 'slip';
-            breezePos.moving = true;
           }
         }
       } else if (showPhase === 'deliver') {
         const targetX = 314;
         const targetY = 182;
-        const dx = targetX - breezePos.x;
-        const dy = targetY - breezePos.y;
-        const dist = Math.hypot(dx, dy);
-        const speed = state.reducedMotion ? 260 : 125;
-        if (dist <= 6) {
-          breezePos.x = targetX;
-          breezePos.y = targetY;
-          breezePos.facing = 'up';
+        if (state.reducedMotion) {
+          breezePos.x = 252;
+          breezePos.y = 214;
+          breezePos.facing = 'right';
           breezePos.moving = false;
-          showPhase = 'brew';
-          showTimer = 0;
+          if (showTimer >= 1.25) {
+            breezePos.x = targetX;
+            breezePos.y = targetY;
+            breezePos.facing = 'up';
+            showPhase = 'brew';
+            showTimer = 0;
+          }
         } else {
-          breezePos.x += (dx / dist) * speed * dt;
-          breezePos.y += (dy / dist) * speed * dt;
-          breezePos.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : 'up';
-          breezePos.moving = true;
+          const dx = targetX - breezePos.x;
+          const dy = targetY - breezePos.y;
+          const dist = Math.hypot(dx, dy);
+          const speed = 125;
+          if (dist <= 6) {
+            breezePos.x = targetX;
+            breezePos.y = targetY;
+            breezePos.facing = 'up';
+            breezePos.moving = false;
+            showPhase = 'brew';
+            showTimer = 0;
+          } else {
+            breezePos.x += (dx / dist) * speed * dt;
+            breezePos.y += (dy / dist) * speed * dt;
+            breezePos.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : 'up';
+            breezePos.moving = true;
+          }
         }
       } else if (showPhase === 'brew') {
         if (showTimer >= (state.reducedMotion ? 0.8 : 2.2)) {
@@ -725,12 +759,15 @@ export function createCafeScene({
           isUser ? '#3550C4' : '#3E5C50'
         );
       } else if (showPhase === 'deliver') {
+        const isCantoneseBeat = breezeDeliverCount === 2;
         drawCafeSpeechBubble(
           ctx,
           breezePos.x,
-          breezePos.y - 32,
+          breezePos.y - 40,
           'Breeze',
-          lang === 'zh' ? '收到对话纸条！送给 Juniper 整理配方～' : 'Order slip ready! Bringing it to Juniper!',
+          isCantoneseBeat
+            ? '唔该借借！！'
+            : (lang === 'zh' ? '收到对话纸条！送给 Juniper 整理配方～' : 'Order slip ready! Bringing it to Juniper!'),
           '#2E7480'
         );
       } else if (showPhase === 'brew') {
