@@ -280,7 +280,7 @@ function drawTifosiBanner(ctx, progress) {
 }
 
 const SIGN_BOX_H = 29;
-const SIGN_GAP = 12;
+const SIGN_GAP = 6;
 
 /**
  * Exact visual top Y pixel of each building directly beneath its centered floating sign,
