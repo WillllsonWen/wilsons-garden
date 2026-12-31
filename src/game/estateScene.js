@@ -351,10 +351,13 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day', isRegi
       px(ctx, sx + 4, y + 8, 36, 10, theme.roofLight);
       px(ctx, sx + 32, y + 10, 10, 22, period === 'night' ? '#F5D993' : '#D7EBFB');
     }
-    drawWindow(ctx, x + 18, y + 48, 34, 26, '#463775', false, true, period);
-    drawWindow(ctx, x + w - 52, y + 48, 34, 26, '#463775', false, true, period);
-    px(ctx, x + w / 2 - 13, y + 52, 26, 40, '#463775');
-    px(ctx, x + w / 2 - 10, y + 55, 20, 37, '#8470C7');
+    // North glass conservatory entrance step meeting the south garden road seamlessly
+    px(ctx, x + w / 2 - 18, y + 3, 36, 12, '#463775');
+    px(ctx, x + w / 2 - 14, y + 6, 28, 7, period === 'night' ? '#E8C57B' : '#CFE6F7');
+    // South conservatory glass facade (3 neat windows, no backward south door!)
+    drawWindow(ctx, x + 16, y + 48, 32, 26, '#463775', false, true, period);
+    drawWindow(ctx, x + 56, y + 46, 40, 28, '#463775', false, true, period);
+    drawWindow(ctx, x + w - 48, y + 48, 32, 26, '#463775', false, true, period);
   } else if (id === 'life-os') {
     // Daily Post: North-facing entrance canopy & sunlit porch matching its north stone lane!
     px(ctx, x + 4, y + 22, w - 8, 16, theme.roof);
@@ -449,27 +452,22 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   px(ctx, 950, 0, 10, 640, '#A5B994');
 
   // Unified 2-pass cobblestone path network:
-  // Pass 1 draws outer stone curb for every segment; Pass 2 draws seamless inner paving
-  // aligned to a single global cobblestone grid — zero mismatched seams or awkward stubs!
+  // 3 straight vertical avenues (West, Center, East) + 2 straight horizontal promenades + Central Courtyard.
+  // Every road extends flush under every building's roofline/doorway with zero grass gaps or awkward jogs!
   const pathSegments = [
     // Central Flagstone Courtyard (x=412..534, y=290..392)
     { x: 412, y: 290, w: 122, h: 102 },
-    // North lane -> Hilltop Dome (door center x=461)
-    { x: 443, y: 160, w: 36, h: 136 },
-    // South lane -> Wisteria Conservatory (door center x=462)
-    { x: 444, y: 386, w: 36, h: 64 },
-    // West avenue -> Woodland Cottage (north, x=170) to Moot Court (south, x=168)
-    { x: 152, y: 192, w: 36, h: 234 },
-    // West horizontal lane (F1 track!) connecting West avenue flush into Central Courtyard
+    // Center Vertical Axis -> Hilltop Dome (y=156) through Courtyard to Wisteria Conservatory (y=466)
+    { x: 444, y: 156, w: 36, h: 140 },
+    { x: 444, y: 386, w: 36, h: 80 },
+    // West Vertical Avenue -> Woodland Cottage (y=186) straight down to Moot Court (y=448)
+    { x: 152, y: 186, w: 36, h: 262 },
+    // West Horizontal Lane (F1 track!) connecting West Avenue flush into Central Courtyard
     { x: 152, y: 322, w: 266, h: 36 },
-    // East promenade flush with bottom of Courtyard -> Language Café doorway (x=624)
-    { x: 528, y: 356, w: 138, h: 36 },
-    // Southeast stem & lane -> Daily Post north doorway (x=800)
-    { x: 618, y: 386, w: 36, h: 46 },
-    { x: 618, y: 400, w: 202, h: 32 },
-    // Northeast lane (cleanly east of Café wall x=702, west of apple tree x=760) -> Blind-Test Studio (x=779)
-    { x: 710, y: 194, w: 34, h: 168 },
-    { x: 710, y: 194, w: 88, h: 34 }
+    // East Promenade -> straight from Central Courtyard past Language Café welcome mat to East Avenue
+    { x: 528, y: 356, w: 278, h: 36 },
+    // East Vertical Avenue -> Blind-Test Studio (y=186) straight down to Daily Post (y=456)
+    { x: 770, y: 186, w: 36, h: 270 }
   ];
 
   // Pass 1: Unified outer stone curbing
@@ -492,12 +490,12 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   px(ctx, 424, 302, 98, 78, '#E4D9BF');
   strokePxRect(ctx, 424, 302, 98, 78, '#C9BC9F', 1);
 
-  // Wooden café outdoor patio terrace (sits cleanly beside east promenade & NE connector)
-  px(ctx, 660, 358, 92, 42, '#A27247');
-  for (let py = 360; py < 398; py += 6) {
-    px(ctx, 662, py, 88, 4, '#C59362');
+  // Cozy wooden café outdoor patio tucked neatly along the Café's east flank (clear of stone roads!)
+  px(ctx, 700, 276, 60, 76, '#A27247');
+  for (let py = 278; py < 350; py += 6) {
+    px(ctx, 702, py, 56, 4, '#C59362');
   }
-  strokePxRect(ctx, 660, 358, 92, 42, '#734E2E', 1.5);
+  strokePxRect(ctx, 700, 276, 60, 76, '#734E2E', 1.5);
 
   // Shimmering Duck Pond (250, 178, 162 x 112)
   px(ctx, 248, 176, 168, 118, '#BCB49B');
@@ -559,9 +557,9 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   drawFenceSegment(ctx, 502, 252, true, 36);
   drawFenceSegment(ctx, 252, 488, true, 72);
 
-  // Café Patio Umbrella Tables
-  drawPatioUmbrella(ctx, 674, 364, '#C7871A');
-  drawPatioUmbrella(ctx, 718, 364, '#23704D');
+  // Café Patio Umbrella Tables on east terrace
+  drawPatioUmbrella(ctx, 720, 282, '#C7871A');
+  drawPatioUmbrella(ctx, 720, 318, '#23704D');
 
   // Central Wooden Signpost + quiet dark-green Contact Postbox beside it
   px(ctx, 468, 318, 10, 4, 'rgba(30,42,34,0.22)');
@@ -574,7 +572,7 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
 
   // Warm iron lanterns along garden paths
   drawGardenLantern(ctx, 514, 328, effTick, reducedMotion);
-  drawGardenLantern(ctx, 586, 368, effTick, reducedMotion);
+  drawGardenLantern(ctx, 586, 396, effTick, reducedMotion);
   drawGardenLantern(ctx, 420, 374, effTick, reducedMotion);
   drawGardenLantern(ctx, 420, 282, effTick, reducedMotion);
 }
@@ -603,7 +601,7 @@ function drawEstateAtmosphere(ctx, estateData, tick, state, registeredSet) {
   };
 
   const lanternAlpha = period === 'night' ? 0.36 : 0.18;
-  [[519, 332], [591, 372], [425, 378], [425, 286]].forEach(([lx, ly]) => {
+  [[519, 332], [591, 400], [425, 378], [425, 286]].forEach(([lx, ly]) => {
     drawGlow(lx, ly, period === 'night' ? 54 : 36, `rgba(255, 224, 128, ${lanternAlpha})`, 'rgba(255, 224, 128, 0)');
   });
 
@@ -647,7 +645,7 @@ const ESTATE_TREES = [
   { x: 46, y: 280, v: 'pine' },
   { x: 212, y: 222, v: 'willow' },
   { x: 404, y: 192, v: 'willow' },
-  { x: 760, y: 258, v: 'apple' },
+  { x: 838, y: 262, v: 'apple' },
   { x: 888, y: 284, v: 'oak' },
   { x: 26, y: 506, v: 'oak' },
   { x: 278, y: 536, v: 'pine' },
@@ -819,8 +817,8 @@ export function createEstateScene({
   });
 
   const outdoorGreeter = {
-    x: 696,
-    y: 394,
+    x: 712,
+    y: 344,
     palette: { H: '#704F2F', S: '#F4CCA8', E: '#1E242B', C: '#C7871A', B: '#FFFDF6', P: '#334155', D: '#1E242B' }
   };
 
