@@ -279,6 +279,24 @@ function drawTifosiBanner(ctx, progress) {
   }
 }
 
+const SIGN_BOX_H = 29;
+const SIGN_GAP = 12;
+
+/**
+ * Exact visual top Y pixel of each building directly beneath its centered floating sign,
+ * so every sign hovers at an identical 12px gap above its building!
+ */
+function getBuildingVisualTop(b, isOpen) {
+  if (b.id === 'language') return b.y + 1;
+  if (b.id === 'ai-engineering') return b.y + 7;
+  if (b.id === 'research') return b.y + 3;
+  if (b.id === 'curiosity') return b.y + 1;
+  if (b.id === 'creative') return b.y + 3;
+  if (b.id === 'legal') return isOpen ? b.y - 4 : b.y + 4;
+  if (b.id === 'life-os') return isOpen ? b.y - 4 : b.y + 2;
+  return b.y + 3;
+}
+
 function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day', isRegisteredOpen = false) {
   const { x, y, w, h, theme, id } = b;
   const isOpen = isRegisteredOpen;
@@ -359,25 +377,27 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day', isRegi
     drawWindow(ctx, x + 56, y + 46, 40, 28, '#463775', false, true, period);
     drawWindow(ctx, x + w - 48, y + 48, 32, 26, '#463775', false, true, period);
   } else if (id === 'life-os') {
-    // Daily Post: North-facing entrance canopy & sunlit porch matching its north stone lane!
+    // Daily Post: Pitched slate village roof + corner clocktower + north entrance when open
     px(ctx, x + 4, y + 22, w - 8, 16, theme.roof);
+    px(ctx, x + 14, y + 12, w - 58, 12, theme.roofLight);
+    px(ctx, x + 26, y + 5, w - 82, 9, '#7EA4B2');
     px(ctx, x + w - 42, y + 2, 32, 34, '#2A3F48');
     px(ctx, x + w - 39, y + 5, 26, 28, theme.roofLight);
     px(ctx, x + w - 34, y + 10, 16, 16, '#FAF6EA');
     px(ctx, x + w - 27, y + 13, 2, 6, '#1E242B');
     px(ctx, x + w - 26, y + 17, 5, 2, '#C25E4A');
 
-    // Clear North Entry Awning & Warm Glowing Threshold on the north side where visitors enter!
+    // Clear North Entry Awning & Warm Glowing Threshold on the north side when open!
     if (isOpen) {
-      px(ctx, x + w / 2 - 22, y - 9, 44, 16, '#C7DCE3');
-      strokePxRect(ctx, x + w / 2 - 22, y - 9, 44, 16, '#2A4E5C', 1.5);
-      px(ctx, x + w / 2 - 16, y - 5, 32, 8, '#FFF4C7'); // warm doorway light spilling north
-      px(ctx, x + w / 2 - 18, y + 7, 36, 14, '#244A40'); // north porch hood
-      px(ctx, x + w / 2 - 14, y + 10, 28, 8, '#FFE8A0'); // visible north glass transom
-      px(ctx, x + w / 2 - 2, y + 8, 4, 3, '#E8C56C');    // brass post horn crest
+      px(ctx, x + w / 2 - 22, y - 4, 44, 13, '#C7DCE3');
+      strokePxRect(ctx, x + w / 2 - 22, y - 4, 44, 13, '#2A4E5C', 1.5);
+      px(ctx, x + w / 2 - 16, y - 1, 32, 7, '#FFF4C7');
+      px(ctx, x + w / 2 - 18, y + 9, 36, 13, '#244A40');
+      px(ctx, x + w / 2 - 14, y + 12, 28, 7, '#FFE8A0');
+      px(ctx, x + w / 2 - 2, y + 10, 4, 3, '#E8C56C');
       // Charming red garden postbox right beside north entrance
-      px(ctx, x + w / 2 - 34, y - 4, 8, 13, '#B84A39');
-      px(ctx, x + w / 2 - 33, y - 1, 6, 2, '#FFFDF5');
+      px(ctx, x + w / 2 - 34, y - 1, 8, 12, '#B84A39');
+      px(ctx, x + w / 2 - 33, y + 2, 6, 2, '#FFFDF5');
     }
 
     // South facade: tidy lit windows (no misleading south entrance)
@@ -392,12 +412,12 @@ function drawCottageBuilding(ctx, b, tick, reducedMotion, period = 'day', isRegi
 
     if (isOpen) {
       // North stone steps + warm arched portico entry right on the north face!
-      px(ctx, x + w / 2 - 23, y - 9, 46, 16, '#E8C5B8');
-      strokePxRect(ctx, x + w / 2 - 23, y - 9, 46, 16, '#8F3E30', 1.5);
-      px(ctx, x + w / 2 - 17, y - 5, 34, 8, '#FFF2C2'); // warm light welcoming north entry
-      px(ctx, x + w / 2 - 20, y + 7, 40, 14, '#6A2F23'); // north pediment frame
-      px(ctx, x + w / 2 - 15, y + 10, 30, 8, '#FFE7A0'); // glowing archway doorway
-      px(ctx, x + w / 2 - 4, y + 5, 8, 4, '#E2B857');    // subtle gold scales crest
+      px(ctx, x + w / 2 - 23, y - 4, 46, 13, '#E8C5B8');
+      strokePxRect(ctx, x + w / 2 - 23, y - 4, 46, 13, '#8F3E30', 1.5);
+      px(ctx, x + w / 2 - 17, y - 1, 34, 7, '#FFF2C2');
+      px(ctx, x + w / 2 - 20, y + 9, 40, 13, '#6A2F23');
+      px(ctx, x + w / 2 - 15, y + 12, 30, 7, '#FFE7A0');
+      px(ctx, x + w / 2 - 4, y + 7, 8, 4, '#E2B857');
     }
 
     // Dignified classical columns & tall courtroom windows on south facade (no misleading south door)
@@ -762,11 +782,15 @@ export function createEstateScene({
     .filter((b) => b.access.status === 'open' && registeredSet.has(b.id))
     .map((b) => {
       const northEntry = b.door.y < b.y + b.h / 2;
-      const placeAbove = b.y > 420;
-      // hitRect covers BOTH the building body AND its floating sign plate!
-      const hitRect = placeAbove
-        ? { x: b.x - 6, y: b.y - 46, w: b.w + 12, h: b.h + 54 }
-        : { x: b.x - 6, y: b.y - 10, w: b.w + 12, h: b.h + 56 };
+      const topY = getBuildingVisualTop(b, true);
+      const signTopY = Math.round(topY - SIGN_BOX_H - SIGN_GAP);
+      // hitRect uniformly covers the floating sign directly above the roof + full building + welcome mat!
+      const hitRect = {
+        x: b.x - 6,
+        y: signTopY - 4,
+        w: b.w + 12,
+        h: (b.y + b.h + 16) - (signTopY - 4)
+      };
       return {
         id: `building-${b.id}`,
         building: b,
@@ -775,7 +799,7 @@ export function createEstateScene({
         interactX: b.x + b.w / 2,
         interactY: northEntry ? b.y - 4 : b.y + b.h + 4,
         promptX: b.x + b.w / 2,
-        promptY: placeAbove ? b.y - 52 : b.y - 8,
+        promptY: signTopY - 6,
         radius: 56,
         hitRect,
         promptLabel: (lang) => (lang === 'zh' ? `进入 · ${t(b.name, lang)}` : `Enter · ${t(b.name, lang)}`),
@@ -1085,7 +1109,6 @@ export function createEstateScene({
         const isOpen = b.access.status === 'open' && registeredSet.has(b.id);
         const isNear = nearest && nearest.id === `building-${b.id}`;
         const cx = b.x + b.w / 2;
-        const placeAbove = b.y > 420;
         const nameText = t(b.name, lang);
         const badgeText = isOpen ? 'OPEN' : 'Coming Soon';
 
@@ -1095,9 +1118,11 @@ export function createEstateScene({
         const badgeW = Math.ceil(ctx.measureText(badgeText).width);
 
         const boxW = Math.max(nameW, badgeW) + 18;
-        const boxH = 29;
+        const boxH = SIGN_BOX_H;
         const bx = Math.round(cx - boxW / 2);
-        const by = placeAbove ? Math.round(b.y - boxH - 12) : Math.round(b.y + b.h + 15);
+        // Every building's sign floats directly above its exact visual rooftop with an identical 12px gap!
+        const visualTop = getBuildingVisualTop(b, isOpen);
+        const by = Math.round(visualTop - boxH - SIGN_GAP);
 
         px(ctx, bx + 2, by + 2, boxW, boxH, 'rgba(24, 30, 24, 0.22)');
         px(ctx, bx, by, boxW, boxH, isOpen ? '#FFFDF7' : 'rgba(250, 246, 238, 0.92)');
@@ -1114,10 +1139,10 @@ export function createEstateScene({
         ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         ctx.fillText(nameText, Math.round(cx), by + 21);
 
-        // Bouncing gold indicator arrow cleanly OUTSIDE the sign plate (never covering text!)
+        // Bouncing gold indicator arrow cleanly ABOVE the floating sign plate (zero overlap!)
         if (isOpen && !isNear) {
           const bob = Math.round(Math.sin(effTick * 0.08) * 3);
-          const ay = placeAbove ? (by - 15 + bob) : (b.y - 16 + bob);
+          const ay = by - 14 + bob;
           px(ctx, cx - 5, ay, 10, 6, '#F2C14E');
           px(ctx, cx - 3, ay + 6, 6, 3, '#D49A22');
           px(ctx, cx - 1, ay + 9, 2, 2, '#996410');
