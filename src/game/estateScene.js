@@ -448,43 +448,56 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   px(ctx, 0, 0, 10, 640, '#A5B994');
   px(ctx, 950, 0, 10, 640, '#A5B994');
 
-  const drawPathBlob = (x, y, w, h) => {
-    px(ctx, x - 3, y - 3, w + 6, h + 6, '#C4B699');
-    px(ctx, x, y, w, h, '#ECE2CB');
-    for (let sx = x + 6; sx < x + w - 6; sx += 14) {
-      for (let sy = y + 6; sy < y + h - 6; sy += 12) {
+  // Unified 2-pass cobblestone path network:
+  // Pass 1 draws outer stone curb for every segment; Pass 2 draws seamless inner paving
+  // aligned to a single global cobblestone grid — zero mismatched seams or awkward stubs!
+  const pathSegments = [
+    // Central Flagstone Courtyard (x=412..534, y=290..392)
+    { x: 412, y: 290, w: 122, h: 102 },
+    // North lane -> Hilltop Dome (door center x=461)
+    { x: 443, y: 160, w: 36, h: 136 },
+    // South lane -> Wisteria Conservatory (door center x=462)
+    { x: 444, y: 386, w: 36, h: 64 },
+    // West avenue -> Woodland Cottage (north, x=170) to Moot Court (south, x=168)
+    { x: 152, y: 192, w: 36, h: 234 },
+    // West horizontal lane (F1 track!) connecting West avenue flush into Central Courtyard
+    { x: 152, y: 322, w: 266, h: 36 },
+    // East promenade flush with bottom of Courtyard -> Language Café doorway (x=624)
+    { x: 528, y: 356, w: 138, h: 36 },
+    // Southeast stem & lane -> Daily Post north doorway (x=800)
+    { x: 618, y: 386, w: 36, h: 46 },
+    { x: 618, y: 400, w: 202, h: 32 },
+    // Northeast lane (cleanly east of Café wall x=702, west of apple tree x=760) -> Blind-Test Studio (x=779)
+    { x: 710, y: 194, w: 34, h: 168 },
+    { x: 710, y: 194, w: 88, h: 34 }
+  ];
+
+  // Pass 1: Unified outer stone curbing
+  pathSegments.forEach((seg) => {
+    px(ctx, seg.x - 3, seg.y - 3, seg.w + 6, seg.h + 6, '#C4B699');
+  });
+  // Pass 2: Seamless inner flagstone fill + globally aligned cobblestone pattern
+  pathSegments.forEach((seg) => {
+    px(ctx, seg.x, seg.y, seg.w, seg.h, '#ECE2CB');
+    const startX = Math.ceil((seg.x + 3) / 14) * 14;
+    const startY = Math.ceil((seg.y + 3) / 12) * 12;
+    for (let sx = startX; sx <= seg.x + seg.w - 9; sx += 14) {
+      for (let sy = startY; sy <= seg.y + seg.h - 7; sy += 12) {
         px(ctx, sx, sy, 6, 4, '#E0D5BC');
       }
     }
-  };
+  });
 
-  // Central Flagstone Fountain Courtyard
-  drawPathBlob(412, 290, 122, 102);
+  // Central Flagstone Courtyard inner border inset
   px(ctx, 424, 302, 98, 78, '#E4D9BF');
   strokePxRect(ctx, 424, 302, 98, 78, '#C9BC9F', 1);
 
-  // East promenade into Language Café
-  drawPathBlob(528, 344, 152, 46);
-  drawPathBlob(596, 356, 56, 46);
-
-  // Wooden café outdoor patio terrace
+  // Wooden café outdoor patio terrace (sits cleanly beside east promenade & NE connector)
   px(ctx, 660, 358, 92, 42, '#A27247');
   for (let py = 360; py < 398; py += 6) {
     px(ctx, 662, py, 88, 4, '#C59362');
   }
   strokePxRect(ctx, 660, 358, 92, 42, '#734E2E', 1.5);
-
-  // Northeast, North, West, South & Southeast stone lanes
-  drawPathBlob(654, 198, 36, 152);
-  drawPathBlob(666, 194, 146, 36);
-  drawPathBlob(442, 162, 38, 134);
-  drawPathBlob(184, 322, 232, 36);
-  drawPathBlob(154, 196, 38, 162);
-  drawPathBlob(154, 344, 38, 162);
-  drawPathBlob(154, 480, 120, 34);
-  drawPathBlob(442, 388, 38, 66);
-  drawPathBlob(636, 396, 36, 36);
-  drawPathBlob(636, 404, 196, 32);
 
   // Shimmering Duck Pond (250, 178, 162 x 112)
   px(ctx, 248, 176, 168, 118, '#BCB49B');
@@ -654,8 +667,8 @@ export function createEstateScene({
   const registeredSet = new Set(registeredIds);
 
   // Easter Egg 05 (Tifosi Garden GP) state — strictly 1 active run at a time, zero side-effects
-  // Triggered silently by: (1) clicking/tapping 5 red flowers, (2) pausing ~1.5s beside flowerbed (T1),
-  // or (3) blind-typing 'forza' or 'f1' anywhere in the Garden (T3).
+  // Triggered silently ONLY by: (1) pausing ~1.5s beside the 5 red flowers (T1),
+  // or (2) blind-typing 'forza' or 'f1' anywhere in the Garden (T3). Clicking does NOT trigger.
   const gp = {
     active: false,
     elapsed: 0,
@@ -669,7 +682,8 @@ export function createEstateScene({
     bannerProgress: 0,
     petals: [],
     dwellTime: 0,
-    dwellArmed: true
+    dwellArmed: true,
+    nearFlowers: false
   };
 
   // Easter Egg 01 (双鸭山 — S1): Pond mountain reflection emerges quietly after standing ~1.5s on the wooden pier
@@ -804,21 +818,6 @@ export function createEstateScene({
     }
   });
 
-  // Easter Egg 05: West 5-Red-Flower Bed — completely silent (zero floating prompt or HUD button!)
-  interactables.push({
-    id: 'tifosi-flowerbed',
-    x: 309,
-    y: 410,
-    interactX: 309,
-    interactY: 382,
-    promptX: 309,
-    promptY: 390,
-    radius: 56,
-    hitRect: { x: 262, y: 392, w: 94, h: 36 },
-    promptLabel: () => null,
-    onInteract: () => startGardenGp()
-  });
-
   const outdoorGreeter = {
     x: 696,
     y: 394,
@@ -911,6 +910,7 @@ export function createEstateScene({
 
       // --- T1 (Tifosi Grandstand Dwell): Standing quietly beside the 5 red flowers (~1.5s) starts the lights ---
       const nearFlowers = player.x >= 258 && player.x <= 360 && player.y >= 364 && player.y <= 436;
+      gp.nearFlowers = nearFlowers;
       if (nearFlowers && !player.moving && !gp.active) {
         if (gp.dwellArmed) {
           gp.dwellTime += dt;
@@ -1025,9 +1025,8 @@ export function createEstateScene({
         resetGardenGp();
       }
     },
-    renderBackground(ctx, tick, state, nearest) {
-      const isNearTifosi = Boolean(nearest && nearest.id === 'tifosi-flowerbed');
-      drawEstateLandscape(ctx, tick, state.reducedMotion, state.timePeriod || 'day', isNearTifosi, gp, pond);
+    renderBackground(ctx, tick, state) {
+      drawEstateLandscape(ctx, tick, state.reducedMotion, state.timePeriod || 'day', gp.nearFlowers, gp, pond);
     },
     collectDrawables(drawables, tick, state) {
       const period = state.timePeriod || 'day';
