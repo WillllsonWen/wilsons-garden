@@ -510,23 +510,23 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   px(ctx, 424, 302, 98, 78, '#E4D9BF');
   strokePxRect(ctx, 424, 302, 98, 78, '#C9BC9F', 1);
 
-  // Cozy wooden café outdoor patio tucked neatly along the Café's east flank (clear of stone roads!)
-  px(ctx, 700, 276, 60, 76, '#A27247');
-  for (let py = 278; py < 350; py += 6) {
-    px(ctx, 702, py, 56, 4, '#C59362');
+  // Cozy wooden café outdoor patio tucked neatly along the Café's east flank (clear of wall x=700 & roads!)
+  px(ctx, 702, 274, 58, 78, '#A27247');
+  for (let py = 276; py < 350; py += 6) {
+    px(ctx, 704, py, 54, 4, '#C59362');
   }
-  strokePxRect(ctx, 700, 276, 60, 76, '#734E2E', 1.5);
+  strokePxRect(ctx, 702, 274, 58, 78, '#734E2E', 1.5);
 
-  // Shimmering Duck Pond (250, 178, 162 x 112)
-  px(ctx, 248, 176, 168, 118, '#BCB49B');
-  px(ctx, 252, 180, 160, 110, period === 'night' ? '#1C3F56' : '#2C7A86');
-  px(ctx, 256, 184, 152, 102, period === 'night' ? '#254F6B' : '#3A929E');
-  px(ctx, 264, 192, 136, 86, period === 'night' ? '#2F6282' : '#4FA6B2');
+  // Shimmering Duck Pond (248..406, clean grass margin before Central Courtyard x=412!)
+  px(ctx, 248, 176, 158, 118, '#BCB49B');
+  px(ctx, 252, 180, 150, 110, period === 'night' ? '#1C3F56' : '#2C7A86');
+  px(ctx, 256, 184, 142, 102, period === 'night' ? '#254F6B' : '#3A929E');
+  px(ctx, 264, 192, 126, 86, period === 'night' ? '#2F6282' : '#4FA6B2');
   if (period === 'night') {
-    px(ctx, 370, 198, 12, 10, 'rgba(255, 245, 196, 0.35)');
-    px(ctx, 372, 200, 8, 6, 'rgba(255, 250, 220, 0.55)');
+    px(ctx, 366, 198, 12, 10, 'rgba(255, 245, 196, 0.35)');
+    px(ctx, 368, 200, 8, 6, 'rgba(255, 250, 220, 0.55)');
   } else if (period === 'dusk') {
-    px(ctx, 290, 200, 56, 8, 'rgba(255, 196, 138, 0.28)');
+    px(ctx, 286, 200, 56, 8, 'rgba(255, 196, 138, 0.28)');
   }
 
   // Easter Egg 01 (双鸭山 — S1): Serene 3-peak reflection appears ONLY after quiet pause on wooden pier!
@@ -540,19 +540,19 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
   // Lily pads & blossoms
   px(ctx, 276, 206, 12, 8, '#5E9864');
   px(ctx, 280, 208, 4, 3, '#F8D4E0');
-  px(ctx, 368, 250, 14, 9, '#5E9864');
-  px(ctx, 372, 252, 4, 3, '#FFF8D6');
-  px(ctx, 356, 210, 10, 7, '#5E9864');
+  px(ctx, 364, 250, 14, 9, '#5E9864');
+  px(ctx, 368, 252, 4, 3, '#FFF8D6');
+  px(ctx, 352, 210, 10, 7, '#5E9864');
   // Animated water shimmers
   const shimmer = Math.floor(effTick / 16) % 8;
   px(ctx, 294 + shimmer, 214, 18, 2, '#9EE0E8');
-  px(ctx, 324 - shimmer, 244, 22, 2, '#9EE0E8');
+  px(ctx, 322 - shimmer, 244, 22, 2, '#9EE0E8');
   // Two gently gliding pixel ducks (paths preserved verbatim!)
-  const duckX = 310 + Math.round(Math.sin(effTick * 0.03) * 18);
+  const duckX = 308 + Math.round(Math.sin(effTick * 0.03) * 18);
   px(ctx, duckX, 228, 8, 5, '#FFFDF5');
   px(ctx, duckX + 6, 225, 4, 4, '#FFFDF5');
   px(ctx, duckX + 10, 226, 3, 2, '#E89B2D');
-  const duck2X = 342 - Math.round(Math.cos(effTick * 0.025) * 12);
+  const duck2X = 340 - Math.round(Math.cos(effTick * 0.025) * 12);
   px(ctx, duck2X, 254, 7, 4, '#FFFDF5');
   px(ctx, duck2X - 3, 252, 3, 3, '#FFFDF5');
   px(ctx, duck2X - 5, 253, 2, 2, '#E89B2D');
@@ -570,31 +570,32 @@ function drawEstateLandscape(ctx, tick, reducedMotion, period, isNearTifosi, gpS
 
   drawHedgeBush(ctx, 504, 272, 28);
   drawHedgeBush(ctx, 504, 404, 26);
-  drawHedgeBush(ctx, 386, 294, 22);
-  drawHedgeBush(ctx, 386, 376, 22);
-  drawGardenBench(ctx, 426, 304);
-  drawGardenBench(ctx, 488, 304);
+  drawHedgeBush(ctx, 384, 296, 22);
+  drawHedgeBush(ctx, 384, 376, 22);
+  // Symmetrical courtyard benches cleanly flanking the central wooden signpost (zero overlap!)
+  drawGardenBench(ctx, 416, 304);
+  drawGardenBench(ctx, 494, 304);
   drawFenceSegment(ctx, 502, 252, true, 36);
   drawFenceSegment(ctx, 252, 488, true, 72);
 
-  // Café Patio Umbrella Tables on east terrace
-  drawPatioUmbrella(ctx, 720, 282, '#C7871A');
-  drawPatioUmbrella(ctx, 720, 318, '#23704D');
+  // Café Patio Umbrella Tables neatly staggered on upper east terrace (leaving front clear for greeter!)
+  drawPatioUmbrella(ctx, 706, 278, '#C7871A');
+  drawPatioUmbrella(ctx, 732, 294, '#23704D');
 
-  // Central Wooden Signpost + quiet dark-green Contact Postbox beside it
+  // Central Wooden Signpost + quiet dark-green Contact Postbox cleanly clear of the right bench!
   px(ctx, 468, 318, 10, 4, 'rgba(30,42,34,0.22)');
   px(ctx, 471, 296, 4, 24, '#7B5436');
   px(ctx, 456, 288, 34, 12, '#B68456');
   strokePxRect(ctx, 456, 288, 34, 12, '#69472B');
   px(ctx, 460, 292, 22, 2, '#FFFDF5');
   px(ctx, 460, 296, 16, 2, '#F2D08B');
-  drawContactPostbox(ctx, 496, 296, period);
+  drawContactPostbox(ctx, 526, 296, period);
 
-  // Warm iron lanterns along garden paths
-  drawGardenLantern(ctx, 514, 328, effTick, reducedMotion);
-  drawGardenLantern(ctx, 586, 396, effTick, reducedMotion);
-  drawGardenLantern(ctx, 420, 374, effTick, reducedMotion);
-  drawGardenLantern(ctx, 420, 282, effTick, reducedMotion);
+  // Warm iron lanterns cleanly placed at courtyard & path corners (zero overlap with benches/flowerbeds!)
+  drawGardenLantern(ctx, 522, 330, effTick, reducedMotion);
+  drawGardenLantern(ctx, 624, 396, effTick, reducedMotion);
+  drawGardenLantern(ctx, 416, 370, effTick, reducedMotion);
+  drawGardenLantern(ctx, 430, 270, effTick, reducedMotion);
 }
 
 function drawEstateAtmosphere(ctx, estateData, tick, state, registeredSet) {
@@ -621,7 +622,7 @@ function drawEstateAtmosphere(ctx, estateData, tick, state, registeredSet) {
   };
 
   const lanternAlpha = period === 'night' ? 0.36 : 0.18;
-  [[519, 332], [591, 400], [425, 378], [425, 286]].forEach(([lx, ly]) => {
+  [[527, 334], [629, 400], [421, 374], [435, 274]].forEach(([lx, ly]) => {
     drawGlow(lx, ly, period === 'night' ? 54 : 36, `rgba(255, 224, 128, ${lanternAlpha})`, 'rgba(255, 224, 128, 0)');
   });
 
@@ -664,7 +665,7 @@ const ESTATE_TREES = [
   { x: 24, y: 196, v: 'oak' },
   { x: 46, y: 280, v: 'pine' },
   { x: 212, y: 222, v: 'willow' },
-  { x: 404, y: 192, v: 'willow' },
+  { x: 486, y: 186, v: 'willow' },
   { x: 838, y: 262, v: 'apple' },
   { x: 888, y: 284, v: 'oak' },
   { x: 26, y: 506, v: 'oak' },
@@ -754,7 +755,7 @@ export function createEstateScene({
   }
 
   const solids = [
-    { x: 250, y: 178, w: 164, h: 112 } // Duck pond (rockery on north bank does NOT block paths!)
+    { x: 250, y: 178, w: 154, h: 112 } // Duck pond (clean grass margin before Courtyard!)
   ];
 
   const triggerZones = [];
@@ -786,9 +787,9 @@ export function createEstateScene({
       const signTopY = Math.round(topY - SIGN_BOX_H - SIGN_GAP);
       // hitRect uniformly covers the floating sign directly above the roof + full building + welcome mat!
       const hitRect = {
-        x: b.x - 6,
+        x: b.x - 2,
         y: signTopY - 4,
-        w: b.w + 12,
+        w: b.w + 4,
         h: (b.y + b.h + 16) - (signTopY - 4)
       };
       return {
@@ -826,23 +827,24 @@ export function createEstateScene({
 
   interactables.push({
     id: 'contact-postbox',
-    x: 502,
+    x: 533,
     y: 306,
-    interactX: 502,
-    interactY: 332,
-    promptX: 506,
+    interactX: 526,
+    interactY: 334,
+    promptX: 533,
     promptY: 288,
-    radius: 40,
-    hitRect: { x: 494, y: 292, w: 22, h: 32 },
+    radius: 44,
+    hitRect: { x: 524, y: 292, w: 18, h: 32 },
     promptLabel: (lang) => (lang === 'zh' ? 'E / 点击 · 联系邮箱与 GitHub' : 'E / Contact & GitHub'),
     onInteract: () => {
       if (onInspectContact) onInspectContact();
     }
   });
 
+  // Outdoor Café greeter standing clearly in front of east terrace (y=364 > Café y+h=362 so zero clipping!)
   const outdoorGreeter = {
-    x: 712,
-    y: 344,
+    x: 730,
+    y: 364,
     palette: { H: '#704F2F', S: '#F4CCA8', E: '#1E242B', C: '#C7871A', B: '#FFFDF6', P: '#334155', D: '#1E242B' }
   };
 

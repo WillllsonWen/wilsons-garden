@@ -8,7 +8,7 @@
 import { loadPortfolioData, reloadRoomData } from './dataLoader.js?v=20261231a';
 import { t, esc } from './i18n.js';
 import { createGameEngine } from './game/engine.js?v=20261231a';
-import { createEstateScene } from './game/estateScene.js?v=20261231e';
+import { createEstateScene } from './game/estateScene.js?v=20270101a';
 import { createCafeScene } from './game/cafeScene.js?v=20261231a';
 import { createOverlayController } from './game/cafeModals.js?v=20261231a';
 import { resolveTimePeriod, nextTimeOverride, timeModeBadge } from './game/timeOfDay.js';
