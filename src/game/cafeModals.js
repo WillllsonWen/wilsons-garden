@@ -4,86 +4,19 @@
  * synchronized Pastry Topic Cuts, Same-Story 5-Bean Flashcards, and unified Proof of Work plaque.
  */
 import { t, esc } from '../i18n.js';
+import { createPostModalRenderer } from './postModals.js?v=20270102i';
+import {
+  getTopicAnchor,
+  getCafeFeaturedBeans,
+  getCafeArchiveTerms,
+  sourceKindBadgeClass,
+  renderCafeTopicVisual
+} from './topicVisuals.js?v=20270102i';
 
 function pastryEmoji(icon) {
   if (icon === 'bagel') return '🥯';
   if (icon === 'shield') return '🛡️';
   return '🥐';
-}
-
-/* Original educational schematics (non-proprietary, crisp vector art) */
-function renderTopicIllustration(kind, lang) {
-  if (kind === 'watch') {
-    return `
-      <svg class="topic-svg" viewBox="0 0 460 112" role="img" aria-label="${lang === 'zh' ? '机械腕表原理示意图' : 'Mechanical watch movement diagram'}">
-        <rect x="0" y="0" width="460" height="112" rx="6" fill="#182524"/>
-        <!-- 1. Mainspring Barrel -->
-        <circle cx="62" cy="52" r="26" fill="#233735" stroke="#D9A53E" stroke-width="2.5"/>
-        <path d="M62 52 m0 -4 a4 4 0 1 1 -3 6 a8 8 0 1 1 8 -10 a13 13 0 1 1 -14 14 a18 18 0 0 1 18 -21" fill="none" stroke="#F4C95D" stroke-width="2"/>
-        <text x="62" y="96" text-anchor="middle" fill="#EAE4D4" font-size="10.5" font-weight="700">${lang === 'zh' ? '1. 发条盒 Barrel' : '1. Barrel'}</text>
-        <!-- Arrow -->
-        <path d="M95 52 L120 52" stroke="#9DC4B0" stroke-width="2" stroke-dasharray="3 2"/>
-        <polygon points="120,48 127,52 120,56" fill="#9DC4B0"/>
-        <!-- 2. Gear Train (Large driving -> small driven) -->
-        <circle cx="158" cy="52" r="22" fill="#233735" stroke="#E8B954" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <circle cx="158" cy="52" r="7" fill="#D9A53E"/>
-        <circle cx="194" cy="44" r="13" fill="#233735" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="4 2"/>
-        <circle cx="194" cy="44" r="4" fill="#7DD3FC"/>
-        <text x="176" y="96" text-anchor="middle" fill="#EAE4D4" font-size="10.5" font-weight="700">${lang === 'zh' ? '2. 齿轮组 Gear Train' : '2. Gear Train'}</text>
-        <!-- Arrow -->
-        <path d="M214 52 L240 52" stroke="#9DC4B0" stroke-width="2" stroke-dasharray="3 2"/>
-        <polygon points="240,48 247,52 240,56" fill="#9DC4B0"/>
-        <!-- 3. Escapement -->
-        <circle cx="282" cy="52" r="20" fill="#233735" stroke="#F08A6C" stroke-width="2.5" stroke-dasharray="4 4"/>
-        <path d="M282 24 L298 34 L310 52 L298 70" fill="none" stroke="#F4C95D" stroke-width="2.5"/>
-        <text x="284" y="96" text-anchor="middle" fill="#EAE4D4" font-size="10.5" font-weight="700">${lang === 'zh' ? '3. 擒纵 Escapement' : '3. Escapement'}</text>
-        <!-- Arrow -->
-        <path d="M318 52 L344 52" stroke="#9DC4B0" stroke-width="2" stroke-dasharray="3 2"/>
-        <polygon points="344,48 351,52 344,56" fill="#9DC4B0"/>
-        <!-- 4. Balance Wheel -->
-        <circle cx="394" cy="52" r="24" fill="none" stroke="#A7F3D0" stroke-width="3"/>
-        <line x1="370" y1="52" x2="418" y2="52" stroke="#A7F3D0" stroke-width="2"/>
-        <circle cx="394" cy="52" r="6" fill="#F4C95D"/>
-        <path d="M366 26 Q394 14 422 26" fill="none" stroke="#F4C95D" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <text x="394" y="96" text-anchor="middle" fill="#EAE4D4" font-size="10.5" font-weight="700">${lang === 'zh' ? '4. 摆轮 Balance' : '4. Balance'}</text>
-      </svg>
-    `;
-  }
-
-  if (kind === 'gps') {
-    return `
-      <svg class="topic-svg" viewBox="0 0 460 112" role="img" aria-label="${lang === 'zh' ? 'GPS 四颗卫星测距示意图' : 'GPS four satellites diagram'}">
-        <rect x="0" y="0" width="460" height="112" rx="6" fill="#162230"/>
-        <!-- 4 Satellites -->
-        <g fill="#7DD3FC" stroke="#E0F2FE" stroke-width="1.5">
-          <rect x="52" y="18" width="16" height="10" rx="2"/><rect x="148" y="12" width="16" height="10" rx="2"/>
-          <rect x="292" y="12" width="16" height="10" rx="2"/><rect x="388" y="18" width="16" height="10" rx="2"/>
-        </g>
-        <!-- Signal rays to phone -->
-        <g stroke="#F4C95D" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85">
-          <line x1="60" y1="28" x2="230" y2="74"/><line x1="156" y1="22" x2="230" y2="74"/>
-          <line x1="300" y1="22" x2="230" y2="74"/><line x1="396" y1="28" x2="230" y2="74"/>
-        </g>
-        <!-- Phone receiver -->
-        <rect x="216" y="64" width="28" height="22" rx="4" fill="#233735" stroke="#A7F3D0" stroke-width="2"/>
-        <circle cx="230" cy="75" r="3.5" fill="#A7F3D0"/>
-        <text x="230" y="102" text-anchor="middle" fill="#EAE4D4" font-size="10.5" font-weight="700">${lang === 'zh' ? '4 颗原子钟卫星 → 同时解 3 个空间坐标 (x, y, z) + 1 个时钟偏差 δt' : '4 Atomic-Clock Satellites → Solve (x, y, z) + Clock Offset δt'}</text>
-      </svg>
-    `;
-  }
-
-  return `
-    <svg class="topic-svg" viewBox="0 0 460 112" role="img" aria-label="${lang === 'zh' ? '冬至一阳生意象示意图' : 'Winter solstice return of light diagram'}">
-      <rect x="0" y="0" width="460" height="112" rx="6" fill="#1B2133"/>
-      <!-- Horizon -->
-      <line x1="28" y1="78" x2="432" y2="78" stroke="#64748B" stroke-width="1.5"/>
-      <!-- Low winter arc rising upward -->
-      <path d="M56 78 Q230 14 404 78" fill="none" stroke="#F4C95D" stroke-width="2.5" stroke-dasharray="5 3"/>
-      <circle cx="230" cy="46" r="14" fill="#F4C95D" opacity="0.22"/>
-      <circle cx="230" cy="46" r="8" fill="#FDE68A"/>
-      <text x="230" y="99" text-anchor="middle" fill="#F5E9D0" font-size="11" font-weight="700">${lang === 'zh' ? '冬至一阳生 · After the longest night, the light begins to return.' : 'Winter Solstice · After the longest night, the light begins to return.'}</text>
-    </svg>
-  `;
 }
 
 export function createOverlayController({
@@ -92,9 +25,12 @@ export function createOverlayController({
   getState,
   onClose,
   onEnterCafe,
+  onEnterPost,
   onJumpToStation,
   onSelectRecipe,
-  onReplayChat
+  onReplayChat,
+  onPlayPostDemo,
+  onBoardStateChange
 }) {
   let activeModal = null;
   let lastFocusedEl = null;
@@ -105,8 +41,42 @@ export function createOverlayController({
   let beanCardIdx = 0;
   let beanCardFlipped = false;
   let beanShowAll = false;
-  let seenBeans = new Set();
+  const seenBeansByRecipe = {};
+  const archiveOpenByRecipe = {};
+  let watchFullScriptOpen = false;
+  let watchFullTurnsOpen = false;
   let browseFilter = 'all';
+
+  // Fallback per-topic speaking state when Daily Post is absent (e.g., Café-only public build)
+  const localSpeakingState = {};
+  function getTopicSpeakingStatus(topicId) {
+    if (postModals && typeof postModals.getSpeakingStatus === 'function') {
+      return postModals.getSpeakingStatus(topicId);
+    }
+    return localSpeakingState[topicId] || 'not_viewed';
+  }
+  function markTopicViewed(topicId) {
+    if (!topicId) return;
+    if (!localSpeakingState[topicId] || localSpeakingState[topicId] === 'not_viewed') {
+      localSpeakingState[topicId] = 'viewed';
+    }
+    if (postModals && typeof postModals.markSpeakingViewed === 'function') {
+      postModals.markSpeakingViewed(topicId);
+    }
+  }
+  function toggleTopicPracticed(topicId) {
+    if (!topicId) return;
+    if (postModals && typeof postModals.toggleSpeakingPracticed === 'function') {
+      postModals.toggleSpeakingPracticed(topicId);
+      localSpeakingState[topicId] = postModals.getSpeakingStatus(topicId);
+      return;
+    }
+    localSpeakingState[topicId] = localSpeakingState[topicId] === 'practiced' ? 'viewed' : 'practiced';
+  }
+  function getSeenBeansSet(recipeId) {
+    if (!seenBeansByRecipe[recipeId]) seenBeansByRecipe[recipeId] = new Set();
+    return seenBeansByRecipe[recipeId];
+  }
 
   function getFocusableElements() {
     const modal = rootEl.querySelector('.rpg-modal');
@@ -124,7 +94,7 @@ export function createOverlayController({
     target.focus({ preventScroll: true });
   }
 
-  function preserveModalScroll(renderFn, { focusSelector = null } = {}) {
+  function preserveModalScroll(renderFn, { focusSelector = null, scrollTargetSelector = null } = {}) {
     const prevBody = rootEl.querySelector('.rpg-modal-body');
     const prevTop = prevBody ? prevBody.scrollTop : 0;
     renderFn();
@@ -132,6 +102,16 @@ export function createOverlayController({
     if (modal && !modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1');
     const nextBody = rootEl.querySelector('.rpg-modal-body');
     if (nextBody) nextBody.scrollTop = prevTop;
+    if (scrollTargetSelector) {
+      const scrollEl = rootEl.querySelector(scrollTargetSelector);
+      if (scrollEl && nextBody) {
+        const bodyRect = nextBody.getBoundingClientRect();
+        const elRect = scrollEl.getBoundingClientRect();
+        if (elRect.top < bodyRect.top || elRect.bottom > bodyRect.bottom) {
+          scrollEl.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+        }
+      }
+    }
     if (focusSelector) {
       rootEl.querySelector(focusSelector)?.focus({ preventScroll: true });
     }
@@ -148,7 +128,6 @@ export function createOverlayController({
     selectedPastryIdx = 0;
     beanCardIdx = 0;
     beanCardFlipped = false;
-    seenBeans = new Set();
     if (onSelectRecipe) onSelectRecipe(nextId);
   }
 
@@ -283,21 +262,72 @@ export function createOverlayController({
     });
   }
 
-  /* Spacious, calm, editorial Coffee Recipe Card */
+  /* Calm, intuitive editorial Coffee Recipe Card */
   function renderRecipeWallModal() {
     const { lang } = getState();
     const rec = getRecipe();
+    const anchor = getTopicAnchor(data, rec.topicId);
+    const featuredBeans = getCafeFeaturedBeans(data, rec.topicId);
+    const archiveTerms = getCafeArchiveTerms(data, rec.topicId);
+    const isArchiveOpen = Boolean(archiveOpenByRecipe[rec.recipeId]);
+    const spStatus = getTopicSpeakingStatus(rec.topicId);
+    const isLinkedZpd = Boolean(rec.linkedZpdIssueId);
+
+    // Strictly mark ONLY this displayed topic as 'viewed' (NEVER practiced!)
+    markTopicViewed(rec.topicId);
+
+    const statusBadgeText = spStatus === 'practiced'
+      ? (lang === 'zh' ? '✓ 已确认练过' : '✓ Practiced')
+      : (lang === 'zh' ? '已查看（≠已练）' : 'Viewed only');
+
+    const cafeConnectionText = isLinkedZpd
+      ? (lang === 'zh'
+        ? `与 ✉️ 每日邮局「22:00 ZPD 小刊」及「08:05 晨间词卡」同一主题呼应（本馆侧重英文口述与改写）`
+        : `Corresponds to ✉️ Daily Post 22:00 ZPD & 08:05 review (focuses here on spoken English)`)
+      : (lang === 'zh'
+        ? `语言咖啡馆独立节气文化叙事样本（每日邮局无对应 ZPD 小刊）`
+        : `Standalone Language Café cultural storytelling sample`);
 
     let tabBody = '';
     if (recipeInnerTab === 'part2') {
+      const paras = Array.isArray(rec.scriptParagraphs) && rec.scriptParagraphs.length
+        ? rec.scriptParagraphs
+        : [rec.part2];
       tabBody = `
         <div class="recipe-editorial-pane">
-          <div class="recipe-pane-eyebrow">${lang === 'zh' ? 'Part 2 完整口述稿（改编展示版 · 约 150 词）' : 'Part 2 Full Script (Adapted Display Version · ~150 words)'}</div>
-          <p class="recipe-prose">${esc(rec.part2)}</p>
+          <div class="recipe-pane-eyebrow">
+            ${rec.recipeId === 'RECIPE-WATCH'
+              ? (lang === 'zh' ? 'Part 2 精简展示稿（保留既认可版 · 约 150 词）' : 'Concise Display Script (Approved ~150 words)')
+              : rec.recipeId === 'RECIPE-SOLSTICE'
+                ? (lang === 'zh' ? '完整节气文化口述稿（保留既认可版 · 约 140 词）' : 'Cultural Storytelling Script (Approved ~140 words)')
+                : (lang === 'zh' ? '完整学术口语稿（4 段 · 2027-01-01 真实练习归档）' : 'Full Academic Speaking Script (4 paragraphs · 2027-01-01)')}
+          </div>
+          <div class="recipe-prose-stack">
+            ${paras.map((p) => `<p class="recipe-prose">${esc(p)}</p>`).join('')}
+          </div>
+
+          ${Array.isArray(rec.fullScriptParagraphs) && rec.fullScriptParagraphs.length ? `
+            <div class="expandable-bank-box is-subtle">
+              <div class="expandable-bank-head">
+                <strong>📄 ${esc(t(rec.fullScriptTitle, lang))}</strong>
+                <button type="button" class="rpg-btn is-sm" data-toggle-watch-full-script aria-expanded="${watchFullScriptOpen}">
+                  ${watchFullScriptOpen ? (lang === 'zh' ? '收起完整原稿 ▲' : 'Collapse ▲') : (lang === 'zh' ? '展开完整原稿 ▼' : 'Expand ▼')}
+                </button>
+              </div>
+              ${watchFullScriptOpen ? `
+                <div class="recipe-prose-stack is-expanded-archive">
+                  ${rec.fullScriptParagraphs.map((p) => `<p class="recipe-prose">${esc(p)}</p>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
           <div class="recipe-inline-beans">
-            <span class="rib-label">${lang === 'zh' ? '本篇提炼出的 5 颗表达豆：' : '5 Key Expressions in This Story:'}</span>
+            <span class="rib-label">${archiveTerms.length > featuredBeans.length
+              ? (lang === 'zh' ? `本篇 5 颗精选表达豆（完整表达库共 ${archiveTerms.length} 条）：` : `5 Featured Beans (${archiveTerms.length} total in archive):`)
+              : (lang === 'zh' ? `本篇 ${featuredBeans.length} 颗核心表达豆：` : `${featuredBeans.length} Core Expressions:`)}</span>
             <div class="rib-chips">
-              ${rec.expressions.map((ex) => `<span><strong>${esc(ex.term)}</strong> · ${esc(ex.gloss)}</span>`).join('')}
+              ${featuredBeans.map((ex) => `<span><strong>${esc(ex.en)}</strong> · ${esc(ex.zh)}</span>`).join('')}
             </div>
           </div>
         </div>
@@ -305,43 +335,134 @@ export function createOverlayController({
     } else if (recipeInnerTab === 'turns') {
       tabBody = `
         <div class="recipe-editorial-pane">
-          <div class="recipe-pane-eyebrow">${lang === 'zh' ? '逐轮口语改写（原意摘录 → 更地道的自然表达）' : 'Turn-by-Turn Rewrites (Original Idea → Natural English)'}</div>
+          <div class="recipe-pane-eyebrow">
+            ${rec.recipeId === 'RECIPE-WATCH'
+              ? (lang === 'zh' ? '精简 5 轮改写（保留原版 · 下方可展开完整 12 轮真实讨论）' : '5 Quick Turn Edits (+ Expandable 12-Turn Archive)')
+              : (lang === 'zh' ? `真实逐轮复盘与改写（共 ${rec.turns.length} 项 · 非逐字录音）` : `Authentic Turn-by-Turn Refinements (${rec.turns.length} items)`)}
+          </div>
           <div class="clean-turns-list">
             ${rec.turns.map((tr) => `
               <div class="clean-turn-card">
-                <div class="ct-row is-raw"><span>${lang === 'zh' ? '原表达' : 'Before'}</span><p>“${esc(tr.sourceExcerpt)}”</p></div>
-                <div class="ct-row is-pol"><span>${lang === 'zh' ? '改写后' : 'Polished'}</span><p>“${esc(tr.polished)}”</p></div>
+                ${tr.topic ? `<div class="ct-topic">#${tr.turn} · ${esc(tr.topic)}</div>` : ''}
+                <div class="ct-row is-raw"><span>${lang === 'zh' ? '原表达/原意' : 'Before'}</span><p>“${esc(tr.sourceExcerpt)}”</p></div>
+                <div class="ct-row is-pol"><span>${lang === 'zh' ? '精修后' : 'Polished'}</span><p>“${esc(tr.polished)}”</p></div>
                 <div class="ct-tip">${esc(t(tr.explanation, lang))}</div>
               </div>
             `).join('')}
           </div>
+
+          ${Array.isArray(rec.corrections) && rec.corrections.length ? `
+            <div class="cafe-corrections-box">
+              <div class="rpg-kicker">${lang === 'zh' ? `当晚典型语言纠错（${rec.corrections.length} 条 · 有原始表达依据）` : `Authentic Session Corrections (${rec.corrections.length})`}</div>
+              <div class="zpd-table-wrap">
+                <table class="zpd-table">
+                  <thead>
+                    <tr>
+                      <th>${lang === 'zh' ? '原表达' : 'Original'}</th>
+                      <th>${lang === 'zh' ? '精修' : 'Polished'}</th>
+                      <th>${lang === 'zh' ? '要点' : 'Note'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rec.corrections.map((c) => `
+                      <tr>
+                        <td><code>${esc(c.raw)}</code></td>
+                        <td><strong>${esc(c.polished)}</strong></td>
+                        <td>${esc(t(c.note, lang))}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${Array.isArray(rec.fullTurns) && rec.fullTurns.length ? `
+            <div class="expandable-bank-box is-subtle">
+              <div class="expandable-bank-head">
+                <strong>💬 ${lang === 'zh' ? `12-25 完整 12 轮讨论复盘（展开查看全部 ${rec.fullTurns.length} 轮）` : `Full 12-Turn Discussion Archive (${rec.fullTurns.length} turns)`}</strong>
+                <button type="button" class="rpg-btn is-sm" data-toggle-watch-full-turns aria-expanded="${watchFullTurnsOpen}">
+                  ${watchFullTurnsOpen ? (lang === 'zh' ? '收起 12 轮 ▲' : 'Collapse ▲') : (lang === 'zh' ? '展开 12 轮 ▼' : 'Expand 12 Turns ▼')}
+                </button>
+              </div>
+              ${watchFullTurnsOpen ? `
+                <div class="clean-turns-list">
+                  ${rec.fullTurns.map((tr) => `
+                    <div class="clean-turn-card">
+                      <div class="ct-topic">Turn ${tr.turn} · ${esc(tr.topic)}</div>
+                      <div class="ct-row is-raw"><span>${lang === 'zh' ? '原提问意' : 'Context'}</span><p>${esc(tr.sourceExcerpt)}</p></div>
+                      <div class="ct-row is-pol"><span>${lang === 'zh' ? '精修表达' : 'Polished'}</span><p>“${esc(tr.polished)}”</p></div>
+                      <div class="ct-tip">${esc(t(tr.explanation, lang))}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
         </div>
       `;
     } else {
       tabBody = `
         <div class="recipe-editorial-pane">
-          <div class="recipe-pane-eyebrow">${lang === 'zh' ? '本篇同源 5 颗表达豆（例句全部来自同一故事）' : '5 Same-Story Expressions (Examples strictly from this script)'}</div>
+          <div class="recipe-pane-eyebrow">${archiveTerms.length > featuredBeans.length
+            ? (lang === 'zh' ? `精选 5 颗表达豆（快速复习）· 完整库共 ${archiveTerms.length} 条真实表达` : `5 Featured Beans · ${archiveTerms.length} Authentic Expressions`)
+            : (lang === 'zh' ? `本篇 ${featuredBeans.length} 颗真实核心表达豆（不凑数）` : `${featuredBeans.length} Authentic Core Expressions`)}</div>
           <div class="clean-beans-grid">
-            ${rec.expressions.map((ex, i) => `
+            ${featuredBeans.map((ex, i) => `
               <div class="clean-bean-row">
                 <span class="cb-num">0${i + 1}</span>
                 <div>
-                  <div class="cb-head"><strong>${esc(ex.term)}</strong><span>${esc(ex.gloss)}</span></div>
+                  <div class="cb-head">
+                    <strong>${esc(ex.en)}</strong>
+                    <span>${esc(ex.zh)}</span>
+                    <span class="source-kind-pill ${sourceKindBadgeClass(ex.sourceKind)}">${esc(t(ex.sourceLabel, lang))}</span>
+                  </div>
                   <div class="cb-ex">“${esc(ex.example)}”</div>
-                  <div class="cb-tip">${esc(t(ex.tip, lang))}</div>
                 </div>
               </div>
             `).join('')}
           </div>
+
+          ${archiveTerms.length > featuredBeans.length ? `
+          <div class="expandable-bank-box">
+            <div class="expandable-bank-head">
+              <div>
+                <strong>📚 ${lang === 'zh' ? `完整表达库（共 ${archiveTerms.length} 条 · 以真实素材为准，不凑数）` : `Full Expression Archive (${archiveTerms.length} real entries)`}</strong>
+                <small>${lang === 'zh' ? '逐条区分真实复盘、文章预习与原稿提取；例句为复习示例' : 'Labels actual review, article preview, or script extract'}</small>
+              </div>
+              <button type="button" class="rpg-btn is-sm" data-toggle-recipe-archive aria-expanded="${isArchiveOpen}">
+                ${isArchiveOpen ? (lang === 'zh' ? '收起完整库 ▲' : 'Collapse ▲') : (lang === 'zh' ? `展开全部 ${archiveTerms.length} 条 ▼` : `Expand ${archiveTerms.length} ▼`)}
+              </button>
+            </div>
+            ${isArchiveOpen ? `
+              <div class="archive-term-list">
+                ${archiveTerms.map((tm, i) => `
+                  <div class="archive-term-row">
+                    <span class="id-chip">${String(i + 1).padStart(2, '0')}</span>
+                    <div class="archive-term-body">
+                      <div class="archive-term-top">
+                        <strong>${esc(tm.en)}</strong>${tm.alias ? ` <small>(${esc(tm.alias)})</small>` : ''}
+                        <span class="bean-zh">— ${esc(tm.zh)}</span>
+                        <span class="source-kind-pill ${sourceKindBadgeClass(tm.sourceKind)}">${esc(t(tm.sourceLabel, lang))}</span>
+                        ${tm.inMorningReview ? `<span class="morning-tag-pill">${lang === 'zh' ? '晨复' : 'AM'}</span>` : ''}
+                      </div>
+                      <div class="bean-sent">“${esc(tm.example)}”</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+          ` : ''}
         </div>
       `;
     }
 
     rootEl.innerHTML = `
-      <div class="rpg-modal is-wide" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
+      <div class="rpg-modal is-wide is-tall" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
         <div class="rpg-modal-head" style="--accent:#23704D">
           <div>
-            <span class="rpg-badge">LANG-02 · Story Corpus · Juniper's Menu Wall</span>
+            <span class="rpg-badge">LANG-02 · ${esc(t(rec.genreLabel || { zh: '口语配方', en: 'Speaking Recipe' }, lang))} · Juniper's Wall</span>
             <h2 id="rpg-modal-title">${esc(t(rec.drinkName, lang))}</h2>
             <p class="rpg-sub">${esc(t(rec.topicBadge, lang))}</p>
           </div>
@@ -349,41 +470,66 @@ export function createOverlayController({
         </div>
 
         <div class="rpg-modal-body is-spacious">
-          ${renderRecipeSwitcherBar(lang)}
-
-          <!-- Crystal-clear Topic Context + Original Schematic -->
-          <div class="recipe-context-hero">
-            <p class="recipe-context-copy">${esc(t(rec.topicContext, lang))}</p>
-            <figure class="topic-figure">
-              ${renderTopicIllustration(rec.illustration, lang)}
-              <figcaption>${esc(t(rec.illustrationCaption, lang))}</figcaption>
-            </figure>
+          <!-- Row 1: Recipe Switcher + Quiet Practice Status -->
+          <div class="zpd-top-bar">
+            ${renderRecipeSwitcherBar(lang)}
+            <div class="pss-action">
+              <span class="legal-rev-pill${spStatus === 'practiced' ? ' is-done' : ''}">${esc(statusBadgeText)}</span>
+              <button type="button" class="rpg-btn is-sm${spStatus === 'practiced' ? ' is-primary' : ''}" data-cafe-toggle-practiced>
+                ${spStatus === 'practiced' ? (lang === 'zh' ? '撤销' : 'Undo') : (lang === 'zh' ? '标记已练' : 'Mark Practiced')}
+              </button>
+            </div>
           </div>
 
-          <!-- Clean 3-Part Segmented Tabs -->
+          <!-- Row 2: Clean Inner-Connection Label (No pushy jump buttons!) -->
+          <div class="connection-note-bar">
+            <span class="conn-tag ${isLinkedZpd ? 'is-linked' : 'is-solo'}">
+              ${isLinkedZpd ? (lang === 'zh' ? '🔗 内在联系' : '🔗 Linked Theme') : (lang === 'zh' ? '❄️ 独立文化专题' : '❄️ Standalone Culture')}
+            </span>
+            <span>${esc(cafeConnectionText)}</span>
+          </div>
+
+          <!-- Row 3: Compact Side-by-Side Hero so 3 Tabs + Script sit immediately in view! -->
+          <div class="cafe-compact-hero">
+            <div class="cafe-compact-copy">
+              <p class="recipe-context-copy">${esc(t(rec.topicContext, lang))}</p>
+              <div class="cafe-compact-meta">
+                <span><strong>${esc(rec.sourceMeta.practiceDate)}</strong> · ${esc(t(rec.sourceMeta.sourceKind, lang))}</span>
+              </div>
+            </div>
+            <div class="cafe-compact-visual">
+              ${renderCafeTopicVisual(anchor, rec, lang)}
+            </div>
+          </div>
+
+          <!-- Row 4: Clean 3-Part Segmented Tabs -->
           <div class="recipe-segment-tabs" role="tablist">
             <button type="button" role="tab" aria-selected="${recipeInnerTab === 'part2'}" class="seg-tab${recipeInnerTab === 'part2' ? ' is-active' : ''}" data-rtab="part2">
               01 · ${lang === 'zh' ? '完整整稿' : 'Full Script'}
             </button>
             <button type="button" role="tab" aria-selected="${recipeInnerTab === 'turns'}" class="seg-tab${recipeInnerTab === 'turns' ? ' is-active' : ''}" data-rtab="turns">
-              02 · ${lang === 'zh' ? `逐轮改写 (${rec.turns.length})` : `Turn-by-Turn (${rec.turns.length})`}
+              02 · ${lang === 'zh' ? `逐轮改写 (${rec.turns.length})` : `Turn Edits (${rec.turns.length})`}
             </button>
             <button type="button" role="tab" aria-selected="${recipeInnerTab === 'beans'}" class="seg-tab${recipeInnerTab === 'beans' ? ' is-active' : ''}" data-rtab="beans">
-              03 · ${lang === 'zh' ? '五颗表达豆' : '5 Expressions'}
+              03 · ${archiveTerms.length > featuredBeans.length
+                ? (lang === 'zh' ? `5 颗豆 / ${archiveTerms.length} 词库` : `5 Beans / ${archiveTerms.length} Bank`)
+                : (lang === 'zh' ? `${featuredBeans.length} 颗核心表达豆` : `${featuredBeans.length} Core Beans`)}
             </button>
           </div>
 
           ${tabBody}
 
-          <div class="recipe-provenance-foot">${esc(t(rec.provenance, lang))}</div>
+          <div class="recipe-provenance-foot">
+            <span>${esc(t(rec.provenance, lang))} · ${esc(t(rec.sourceMeta.practiceStats, lang))}</span>
+          </div>
         </div>
 
         <div class="rpg-modal-foot">
           <button type="button" class="rpg-btn is-primary" data-jump="pastry-case">
-            🥯 ${lang === 'zh' ? '去点心柜：看这篇故事怎么适配不同题型 →' : 'Next: Topic Pastry Cuts →'}
+            🥯 ${lang === 'zh' ? '去点心柜：按题型切入 →' : 'Pastry Cuts →'}
           </button>
           <button type="button" class="rpg-btn" data-jump="bean-shelf">
-            🫘 ${lang === 'zh' ? '去豆罐架翻卡' : 'Flip Bean Cards'}
+            🫘 ${lang === 'zh' ? '去豆罐翻卡' : 'Bean Cards'}
           </button>
           <button type="button" class="rpg-btn" data-close>${lang === 'zh' ? '回到咖啡馆' : 'Back to Café'}</button>
         </div>
@@ -395,14 +541,46 @@ export function createOverlayController({
         switchRecipe(btn.dataset.switchRecipe);
         renderRecipeWallModal();
         bindCommonClose();
+        const body = rootEl.querySelector('.rpg-modal-body');
+        if (body) body.scrollTop = 0;
       });
     });
     rootEl.querySelectorAll('[data-rtab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         recipeInnerTab = btn.dataset.rtab;
+        preserveModalScroll(() => {
+          renderRecipeWallModal();
+          bindCommonClose();
+        }, { focusSelector: `[data-rtab="${recipeInnerTab}"]` });
+      });
+    });
+    rootEl.querySelector('[data-toggle-watch-full-script]')?.addEventListener('click', () => {
+      watchFullScriptOpen = !watchFullScriptOpen;
+      preserveModalScroll(() => {
         renderRecipeWallModal();
         bindCommonClose();
-      });
+      }, { focusSelector: '[data-toggle-watch-full-script]' });
+    });
+    rootEl.querySelector('[data-toggle-watch-full-turns]')?.addEventListener('click', () => {
+      watchFullTurnsOpen = !watchFullTurnsOpen;
+      preserveModalScroll(() => {
+        renderRecipeWallModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-toggle-watch-full-turns]' });
+    });
+    rootEl.querySelector('[data-toggle-recipe-archive]')?.addEventListener('click', () => {
+      archiveOpenByRecipe[rec.recipeId] = !archiveOpenByRecipe[rec.recipeId];
+      preserveModalScroll(() => {
+        renderRecipeWallModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-toggle-recipe-archive]' });
+    });
+    rootEl.querySelector('[data-cafe-toggle-practiced]')?.addEventListener('click', () => {
+      toggleTopicPracticed(rec.topicId);
+      preserveModalScroll(() => {
+        renderRecipeWallModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-cafe-toggle-practiced]' });
     });
     rootEl.querySelectorAll('[data-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -494,17 +672,25 @@ export function createOverlayController({
   function renderBeanShelfModal() {
     const { lang } = getState();
     const rec = getRecipe();
-    const cards = rec.expressions;
-    const card = cards[Math.min(beanCardIdx, cards.length - 1)];
-    const coldBrew = data.cafe.morningColdBrew;
+    const cards = getCafeFeaturedBeans(data, rec.topicId);
+    const archiveTerms = getCafeArchiveTerms(data, rec.topicId);
+    const seenSet = getSeenBeansSet(rec.recipeId);
+    const isArchiveOpen = Boolean(archiveOpenByRecipe[rec.recipeId]);
+    const card = cards[Math.min(beanCardIdx, cards.length - 1)] || cards[0];
+    const spStatus = getTopicSpeakingStatus(rec.topicId);
+    const isLinkedPost = Boolean(rec.linkedZpdIssueId);
+
+    markTopicViewed(rec.topicId);
 
     rootEl.innerHTML = `
-      <div class="rpg-modal" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
+      <div class="rpg-modal is-wide is-tall" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
         <div class="rpg-modal-head" style="--accent:#6D5696">
           <div>
             <span class="rpg-badge">LANG-03 · Pocket Cards · Sky's Bean Shelf</span>
-            <h2 id="rpg-modal-title">${lang === 'zh' ? '烘焙豆罐架 · 同源 5 颗表达复习卡' : 'Bean Jar Shelf · 5 Same-Story Pocket Cards'}</h2>
-            <p class="rpg-sub">${esc(t(rec.topicBadge, lang))} — ${lang === 'zh' ? '5 颗豆全部出自同一篇稿件，不混入其他日期的词' : 'All 5 phrases come strictly from this single story'}</p>
+            <h2 id="rpg-modal-title">${lang === 'zh' ? '烘焙豆罐架 · 5 颗表达豆速翻 + 完整表达库' : 'Bean Jar Shelf · 5 Quick Beans + Full Archive'}</h2>
+            <p class="rpg-sub">${esc(t(rec.topicBadge, lang))} — ${archiveTerms.length > cards.length
+              ? (lang === 'zh' ? `5 颗精选速翻，可展开全部 ${archiveTerms.length} 条真实表达` : `5 quick-flip beans + ${archiveTerms.length} real archive items`)
+              : (lang === 'zh' ? `本篇共 ${cards.length} 颗真实核心表达豆（不凑数）` : `${cards.length} authentic core expression beans`)}</p>
           </div>
           <button type="button" class="rpg-close-btn" data-close aria-label="Close">✕</button>
         </div>
@@ -512,11 +698,20 @@ export function createOverlayController({
         <div class="rpg-modal-body is-spacious">
           ${renderRecipeSwitcherBar(lang)}
 
+          <div class="connection-note-bar">
+            <span class="conn-tag ${isLinkedPost ? 'is-linked' : 'is-solo'}">
+              ${isLinkedPost ? (lang === 'zh' ? '🔗 内在联系' : '🔗 Linked Theme') : (lang === 'zh' ? '❄️ 独立词库' : '❄️ Standalone')}
+            </span>
+            <span>${isLinkedPost
+              ? (lang === 'zh' ? '本篇与 ✉️ 每日邮局「08:05 口语复习」及「22:00 ZPD 小刊」共用规范词池，侧重不同复习节奏。' : 'Shares canonical terms with ✉️ Daily Post 08:05 morning review & 22:00 ZPD.')
+              : (lang === 'zh' ? '冬至节气文化独立词库（每日邮局无对应 ZPD）。' : 'Standalone Winter Solstice cultural expression archive.')}</span>
+          </div>
+
           <div class="bean-bar">
-            <span>${lang === 'zh' ? `第 ${beanCardIdx + 1} / ${cards.length} 颗豆（已翻阅 ${seenBeans.size}/${cards.length}）` : `Bean ${beanCardIdx + 1} / ${cards.length} (Flipped ${seenBeans.size}/${cards.length})`}</span>
+            <span>${lang === 'zh' ? `精选第 ${beanCardIdx + 1} / ${cards.length} 颗豆（已翻阅 ${seenSet.size}/${cards.length} · 翻阅≠已练）` : `Featured ${beanCardIdx + 1} / ${cards.length} (Viewed ${seenSet.size}/${cards.length})`}</span>
             <div class="bean-bar-actions">
               <button type="button" class="rpg-btn is-sm" data-bean-toggle-all>
-                ${beanShowAll ? (lang === 'zh' ? '单张翻卡' : 'Single Card') : (lang === 'zh' ? '展开全部 5 张' : 'List All 5')}
+                ${beanShowAll ? (lang === 'zh' ? '单张翻卡' : 'Single Card') : (lang === 'zh' ? '列举 5 颗精选' : 'List 5 Beans')}
               </button>
               <button type="button" class="rpg-btn is-sm" data-bean-reset>${lang === 'zh' ? '重置' : 'Reset'}</button>
             </div>
@@ -528,7 +723,8 @@ export function createOverlayController({
                 <div class="bean-list-row">
                   <span class="id-chip">0${idx + 1}</span>
                   <div>
-                    <strong>${esc(c.term)}</strong> <span class="bean-zh">— ${esc(c.gloss)}</span>
+                    <strong>${esc(c.en)}</strong> <span class="bean-zh">— ${esc(c.zh)}</span>
+                    <span class="source-kind-pill ${sourceKindBadgeClass(c.sourceKind)}">${esc(t(c.sourceLabel, lang))}</span>
                     <div class="bean-sent">“${esc(c.example)}”</div>
                   </div>
                 </div>
@@ -536,14 +732,14 @@ export function createOverlayController({
             </div>
           ` : `
             <button type="button" class="bean-flip-card${beanCardFlipped ? ' is-flipped' : ''}" data-bean-flip aria-pressed="${beanCardFlipped}">
-              <span class="bean-roast-tag">${esc(card.roast)}</span>
-              <span class="bean-phrase">${esc(card.term)}</span>
+              <span class="bean-roast-tag">${esc(t(card.sourceLabel, lang))}</span>
+              <span class="bean-phrase">${esc(card.en)}${card.alias ? ` <small>(${esc(card.alias)})</small>` : ''}</span>
               ${beanCardFlipped ? `
-                <span class="bean-zh-big">${esc(card.gloss)}</span>
+                <span class="bean-zh-big">${esc(card.zh)}</span>
                 <span class="bean-sent-big">“${esc(card.example)}”</span>
-                <span class="bean-tip">${esc(t(card.tip, lang))}</span>
+                <span class="bean-tip">${lang === 'zh' ? '复习示例句（非逐字录音；翻看不会自动计入已练习）' : 'Review example sentence (flipping never fakes practice)'}</span>
               ` : `
-                <span class="bean-tap-hint">${lang === 'zh' ? '点击豆罐翻转查看中文释义与原句 ↻' : 'Tap to flip for Chinese meaning & context ↻'}</span>
+                <span class="bean-tap-hint">${lang === 'zh' ? '点击豆罐翻转查看中文释义与例句 ↻' : 'Tap to flip for Chinese meaning & example ↻'}</span>
               `}
             </button>
 
@@ -551,22 +747,60 @@ export function createOverlayController({
               <button type="button" class="rpg-btn is-sm" data-bean-prev>← ${lang === 'zh' ? '上一颗' : 'Prev'}</button>
               <div class="bean-dots">
                 ${cards.map((c, idx) => `
-                  <button type="button" class="bean-dot${idx === beanCardIdx ? ' is-cur' : ''}${seenBeans.has(c.id) ? ' is-seen' : ''}" data-bean-idx="${idx}">${idx + 1}</button>
+                  <button type="button" class="bean-dot${idx === beanCardIdx ? ' is-cur' : ''}${seenSet.has(c.id) ? ' is-seen' : ''}" data-bean-idx="${idx}">${idx + 1}</button>
                 `).join('')}
               </div>
               <button type="button" class="rpg-btn is-sm" data-bean-next>${lang === 'zh' ? '下一颗' : 'Next'} →</button>
             </div>
           `}
 
-          <div class="coldbrew-box">
-            <strong>🧊 ${esc(t(coldBrew.title, lang))}</strong>
-            <p>${esc(t(coldBrew.desc, lang))}</p>
+          <div class="post-practice-confirm-bar">
+            <span>
+              ${spStatus === 'practiced'
+                ? (lang === 'zh' ? '✓ 你已手动确认本轮练过本篇口语表达' : '✓ Self-confirmed practiced this session')
+                : (lang === 'zh' ? '状态：仅已查看（打开卡片与翻豆绝不自动算已练习）' : 'Status: Viewed only (opening or flipping never marks practiced)')}
+            </span>
+            <button type="button" class="rpg-btn is-sm${spStatus === 'practiced' ? ' is-primary' : ''}" data-bean-toggle-practiced>
+              ${spStatus === 'practiced' ? (lang === 'zh' ? '撤销已练习' : 'Undo Practiced') : (lang === 'zh' ? '确认我已练过' : 'Mark Practiced')}
+            </button>
           </div>
+
+          ${archiveTerms.length > cards.length ? `
+          <div class="expandable-bank-box">
+            <div class="expandable-bank-head">
+              <div>
+                <strong>📚 ${lang === 'zh' ? `展开完整表达库（共 ${archiveTerms.length} 条真实素材，不凑数）` : `Full Expression Archive (${archiveTerms.length} authentic items)`}</strong>
+                <small>${lang === 'zh' ? '逐条区分真实口语复盘、文章预习与原稿提取；展开不计入练习记录' : 'Separates actual reviews, article previews, and script extracts'}</small>
+              </div>
+              <button type="button" class="rpg-btn is-sm" data-toggle-bean-archive aria-expanded="${isArchiveOpen}">
+                ${isArchiveOpen ? (lang === 'zh' ? '收起 ▲' : 'Collapse ▲') : (lang === 'zh' ? `展开全部 ${archiveTerms.length} 条 ▼` : `Expand ${archiveTerms.length} ▼`)}
+              </button>
+            </div>
+            ${isArchiveOpen ? `
+              <div class="archive-term-list">
+                ${archiveTerms.map((tm, i) => `
+                  <div class="archive-term-row">
+                    <span class="id-chip">${String(i + 1).padStart(2, '0')}</span>
+                    <div class="archive-term-body">
+                      <div class="archive-term-top">
+                        <strong>${esc(tm.en)}</strong>${tm.alias ? ` <small>(${esc(tm.alias)})</small>` : ''}
+                        <span class="bean-zh">— ${esc(tm.zh)}</span>
+                        <span class="source-kind-pill ${sourceKindBadgeClass(tm.sourceKind)}">${esc(t(tm.sourceLabel, lang))}</span>
+                        ${tm.inMorningReview ? `<span class="morning-tag-pill">${lang === 'zh' ? '晨复' : 'AM'}</span>` : ''}
+                      </div>
+                      <div class="bean-sent">“${esc(tm.example)}”</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+          ` : ''}
         </div>
 
         <div class="rpg-modal-foot">
-          <button type="button" class="rpg-btn is-primary" data-jump="door-plaque">
-            ▶ ${lang === 'zh' ? '看门口工作实录与真实档案 →' : 'See Proof of Work →'}
+          <button type="button" class="rpg-btn is-primary" data-jump="recipe-wall">
+            📋 ${lang === 'zh' ? '去吧台看完整配方 →' : 'Open Recipe Wall →'}
           </button>
           <button type="button" class="rpg-btn" data-close>${lang === 'zh' ? '回到咖啡馆' : 'Back to Café'}</button>
         </div>
@@ -584,9 +818,11 @@ export function createOverlayController({
     if (flipBtn) {
       flipBtn.addEventListener('click', () => {
         beanCardFlipped = !beanCardFlipped;
-        if (beanCardFlipped) seenBeans.add(card.id);
-        renderBeanShelfModal();
-        bindCommonClose();
+        if (beanCardFlipped) seenSet.add(card.id);
+        preserveModalScroll(() => {
+          renderBeanShelfModal();
+          bindCommonClose();
+        }, { focusSelector: '[data-bean-flip]' });
       });
     }
     const prevBtn = rootEl.querySelector('[data-bean-prev]');
@@ -594,8 +830,10 @@ export function createOverlayController({
       prevBtn.addEventListener('click', () => {
         beanCardIdx = (beanCardIdx - 1 + cards.length) % cards.length;
         beanCardFlipped = false;
-        renderBeanShelfModal();
-        bindCommonClose();
+        preserveModalScroll(() => {
+          renderBeanShelfModal();
+          bindCommonClose();
+        }, { focusSelector: '[data-bean-prev]' });
       });
     }
     const nextBtn = rootEl.querySelector('[data-bean-next]');
@@ -603,34 +841,56 @@ export function createOverlayController({
       nextBtn.addEventListener('click', () => {
         beanCardIdx = (beanCardIdx + 1) % cards.length;
         beanCardFlipped = false;
-        renderBeanShelfModal();
-        bindCommonClose();
+        preserveModalScroll(() => {
+          renderBeanShelfModal();
+          bindCommonClose();
+        }, { focusSelector: '[data-bean-next]' });
       });
     }
     rootEl.querySelectorAll('[data-bean-idx]').forEach((b) => {
       b.addEventListener('click', () => {
         beanCardIdx = Number(b.dataset.beanIdx);
         beanCardFlipped = false;
-        renderBeanShelfModal();
-        bindCommonClose();
+        preserveModalScroll(() => {
+          renderBeanShelfModal();
+          bindCommonClose();
+        }, { focusSelector: `[data-bean-idx="${beanCardIdx}"]` });
       });
     });
     rootEl.querySelector('[data-bean-toggle-all]').addEventListener('click', () => {
       beanShowAll = !beanShowAll;
-      renderBeanShelfModal();
-      bindCommonClose();
+      preserveModalScroll(() => {
+        renderBeanShelfModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-bean-toggle-all]' });
     });
     rootEl.querySelector('[data-bean-reset]').addEventListener('click', () => {
       beanCardIdx = 0;
       beanCardFlipped = false;
       beanShowAll = false;
-      seenBeans = new Set();
-      renderBeanShelfModal();
-      bindCommonClose();
+      seenSet.clear();
+      preserveModalScroll(() => {
+        renderBeanShelfModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-bean-reset]' });
     });
-    rootEl.querySelector('[data-jump="door-plaque"]').addEventListener('click', () => {
+    rootEl.querySelector('[data-toggle-bean-archive]')?.addEventListener('click', () => {
+      archiveOpenByRecipe[rec.recipeId] = !archiveOpenByRecipe[rec.recipeId];
+      preserveModalScroll(() => {
+        renderBeanShelfModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-toggle-bean-archive]' });
+    });
+    rootEl.querySelector('[data-bean-toggle-practiced]')?.addEventListener('click', () => {
+      toggleTopicPracticed(rec.topicId);
+      preserveModalScroll(() => {
+        renderBeanShelfModal();
+        bindCommonClose();
+      }, { focusSelector: '[data-bean-toggle-practiced]' });
+    });
+    rootEl.querySelector('[data-jump="recipe-wall"]')?.addEventListener('click', () => {
       close();
-      if (onJumpToStation) onJumpToStation('door-plaque');
+      if (onJumpToStation) onJumpToStation('recipe-wall');
     });
   }
 
@@ -721,7 +981,7 @@ export function createOverlayController({
             </button>
             <button type="button" class="plaque-station-btn" data-jump="recipe-wall">
               <strong>📋 ${lang === 'zh' ? '吧台配方墙 · Juniper' : 'Recipe Wall · Juniper'}</strong>
-              <span>${lang === 'zh' ? '机械表 / GPS / 冬至三套结构稿' : 'Watch / GPS / Solstice scripts'}</span>
+              <span>${lang === 'zh' ? '腕表 / 冰芯 / 冬至三套结构稿' : 'Watch / Ice Cores / Solstice scripts'}</span>
             </button>
             <button type="button" class="plaque-station-btn" data-jump="pastry-case">
               <strong>🥯 ${lang === 'zh' ? '玻璃点心柜 · Ember' : 'Pastry Case · Ember'}</strong>
@@ -865,14 +1125,15 @@ export function createOverlayController({
                 <div class="browse-lab-card" style="--accent:${sp.accent}">
                   <div class="browse-lab-head">
                     <div>
-                      <span class="rpg-badge${isOpen ? ' is-open' : ' is-locked'}">${isOpen ? (lang === 'zh' ? '已开放' : 'OPEN') : (sp.id === 'ai-engineering' ? (lang === 'zh' ? '拟支持 · Coming Soon' : 'Planned · Coming Soon') : 'Coming Soon')}</span>
+                      <span class="rpg-badge${isOpen ? ' is-open' : ' is-locked'}">${isOpen ? (lang === 'zh' ? '已开放' : 'OPEN') : (lang === 'zh' ? '拟支持 · Coming Soon' : 'Planned · Coming Soon')}</span>
                       <h3>${esc(t(sp.name, lang))} · ${esc(t(sp.subtitle, lang))}</h3>
                     </div>
                     ${isOpen && sp.id === 'language' ? `<button type="button" class="rpg-btn is-primary is-sm" data-enter-cafe>☕ ${lang === 'zh' ? '走进咖啡馆 →' : 'Enter Café →'}</button>` : ''}
+                    ${isOpen && sp.id === 'life-os' ? `<button type="button" class="rpg-btn is-primary is-sm" data-enter-post>✉️ ${lang === 'zh' ? '走进每日邮局 →' : 'Enter Daily Post →'}</button>` : ''}
                   </div>
                   ${(sp.workflowStatus || sp.siteDemoStatus) ? `
                     <div class="overview-status-pills">
-                      ${sp.workflowStatus ? `<span class="${sp.id === 'ai-engineering' ? 'status-pill-planned' : 'status-pill-workflow'}">${esc(t(sp.workflowStatus, lang))}</span>` : ''}
+                      ${sp.workflowStatus ? `<span class="${isOpen ? 'status-pill-workflow' : 'status-pill-planned'}">${esc(t(sp.workflowStatus, lang))}</span>` : ''}
                       ${sp.siteDemoStatus ? `<span class="status-pill-demo">${esc(t(sp.siteDemoStatus, lang))}</span>` : ''}
                     </div>
                   ` : ''}
@@ -913,7 +1174,8 @@ export function createOverlayController({
           ` : ''}
         </div>
         <div class="rpg-modal-foot">
-          <button type="button" class="rpg-btn is-primary" data-enter-cafe>☕ ${lang === 'zh' ? '走进语言咖啡馆' : 'Enter Language Café'}</button>
+          ${onEnterCafe && buildings.some((b) => b.id === 'language' && b.access.status === 'open') ? `<button type="button" class="rpg-btn is-primary" data-enter-cafe>☕ ${lang === 'zh' ? '语言咖啡馆' : 'Language Café'}</button>` : ''}
+          ${onEnterPost && buildings.some((b) => b.id === 'life-os' && b.access.status === 'open') ? `<button type="button" class="rpg-btn is-primary" data-enter-post>✉️ ${lang === 'zh' ? '每日邮局' : 'Daily Post'}</button>` : ''}
           <button type="button" class="rpg-btn" data-close>${lang === 'zh' ? '回到电子花园' : 'Back to Garden'}</button>
         </div>
       </div>
@@ -932,6 +1194,12 @@ export function createOverlayController({
       btn.addEventListener('click', () => {
         close({ silent: true });
         if (onEnterCafe) onEnterCafe();
+      });
+    });
+    rootEl.querySelectorAll('[data-enter-post]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        close({ silent: true });
+        if (onEnterPost) onEnterPost();
       });
     });
     const qCopy = rootEl.querySelector('[data-copy-quiet]');
@@ -953,23 +1221,23 @@ export function createOverlayController({
 
   function renderRoomLoadErrorModal(payload = {}) {
     const { lang } = getState();
-    const roomName = payload.roomName || (lang === 'zh' ? '语言咖啡馆' : 'Language Café');
-    const errorMsg = payload.error || (lang === 'zh' ? '房间数据暂不可用。' : 'Room data is temporarily unavailable.');
+    const roomName = payload.roomName || payload.roomKey || (lang === 'zh' ? '该空间' : 'This space');
+    const errorMsg = payload.error || (lang === 'zh' ? '房间数据文件暂不可用。' : 'Room data file is temporarily unavailable.');
 
     rootEl.innerHTML = `
       <div class="rpg-modal is-compact" role="dialog" aria-modal="true" aria-labelledby="rpg-modal-title">
         <div class="rpg-modal-head" style="--accent:#8F3E30">
           <div>
-            <span class="rpg-badge is-locked">${lang === 'zh' ? '房间加载失败' : 'Room Load Error'}</span>
+            <span class="rpg-badge is-locked">${lang === 'zh' ? '单馆加载失败' : 'Room Load Error'}</span>
             <h2 id="rpg-modal-title">${esc(roomName)}</h2>
           </div>
           <button type="button" class="rpg-close-btn" data-close aria-label="Close">✕</button>
         </div>
         <div class="rpg-modal-body">
           <div class="retry-room-box">
-            <strong>${lang === 'zh' ? '花园外部仍可正常浏览' : 'The Garden exterior remains usable'}</strong>
-            <p class="rpg-lead">${lang === 'zh' ? '当前未能加载此空间的数据文件，你可以就地重试或留在电子花园。' : 'Could not load data for this space. Retry in place or stay in the Garden.'}</p>
-            <small data-retry-err>${esc(errorMsg)}</small>
+            <strong>${lang === 'zh' ? '花园与其余已开放空间仍可正常使用' : 'The Garden and other open spaces remain usable'}</strong>
+            <p class="rpg-lead">${lang === 'zh' ? '当前未能加载此空间的数据文件，你可以就地重试，或返回电子花园逛其他房间。' : 'Could not load data for this space. Retry in place or return to the Garden to explore other open spaces.'}</p>
+            <small class="legal-rec-meta" data-retry-err>${esc(errorMsg)}</small>
           </div>
         </div>
         <div class="rpg-modal-foot">
@@ -1006,8 +1274,22 @@ export function createOverlayController({
     rootEl.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => close()));
   }
 
+  let postModals = data.dailyPost ? createPostModalRenderer({
+    rootEl,
+    data,
+    getState,
+    onClose: () => close(),
+    onEnterCafe,
+    onJumpToStation,
+    onPlayPostDemo,
+    onBoardStateChange,
+    bindCommonClose,
+    preserveModalScroll
+  }) : null;
+
   function renderActiveType(type, payload) {
     if (type === 'room-load-error') renderRoomLoadErrorModal(payload);
+    else if (postModals && postModals.canHandle(type)) postModals.render(type, payload);
     else if (type === 'signpost') renderSignpost(payload);
     else if (type === 'chat-table' && data.cafe) renderChatTableModal(payload || {});
     else if (type === 'recipe-wall' && data.cafe) renderRecipeWallModal();
@@ -1073,6 +1355,25 @@ export function createOverlayController({
     attachRoomData(key) {
       if (key === 'cafe' && data.cafe && !selectedRecipeId) {
         selectedRecipeId = data.cafe.defaultRecipeId || data.cafe.recipes?.[0]?.recipeId || null;
+      }
+      if (key === 'dailyPost' && data.dailyPost && !postModals) {
+        postModals = createPostModalRenderer({
+          rootEl,
+          data,
+          getState,
+          onClose: () => close(),
+          onEnterCafe,
+          onJumpToStation,
+          onPlayPostDemo,
+          onBoardStateChange,
+          bindCommonClose,
+          preserveModalScroll
+        });
+      }
+    },
+    markPostSpeakingViewed(topicId) {
+      if (postModals && typeof postModals.markSpeakingViewed === 'function') {
+        postModals.markSpeakingViewed(topicId);
       }
     },
     close,

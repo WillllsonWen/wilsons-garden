@@ -2,8 +2,8 @@
 """
 Strict public publish-whitelist gate for Wilson's Garden (Public Repo).
 
-Permits ONLY the 18 approved runtime files (Garden Exterior + Language Café + Public 4-Space Overview).
-Actively rejects Daily Post / Moot Court interior files, unapproved drafts, private links, or stray files,
+Permits ONLY the 29 approved runtime files (Garden Exterior + Language Café + Daily Post + Public 4-Space Overview).
+Actively rejects Moot Court interior files, unapproved drafts, private links, or stray files,
 and assembles ONLY the runtime whitelist into `--build <dir>` for GitHub Pages deployment.
 """
 import argparse
@@ -17,6 +17,12 @@ RUNTIME_WHITELIST = [
     ".nojekyll",
     "index.html",
     "assets/og-cover.png",
+    "assets/media/watch_mechanism.svg",
+    "assets/media/sculpture_vil.svg",
+    "assets/media/ice_core_mechanism.svg",
+    "assets/media/solstice_light.svg",
+    "assets/media/sculpture_sphinx_met.jpg",
+    "assets/media/ice_coin_met.jpg",
     "styles/tokens.css",
     "styles/game.css",
     "src/main.js",
@@ -28,10 +34,15 @@ RUNTIME_WHITELIST = [
     "src/game/estateScene.js",
     "src/game/cafeScene.js",
     "src/game/cafeModals.js",
+    "src/game/postScene.js",
+    "src/game/postModals.js",
+    "src/game/topicVisuals.js",
     "data/site.json",
     "data/estate.json",
     "data/overview.json",
+    "data/topicAnchors.json",
     "data/cafe.json",
+    "data/dailyPost.json",
 ]
 
 # Non-runtime repository metadata files permitted in the repo (NOT copied into _dist)
@@ -46,8 +57,10 @@ FORBIDDEN_PATTERNS = [
     (re.compile(r'"publicApproved"\s*:\s*false', re.IGNORECASE), "contains publicApproved: false"),
     (re.compile(r"drive\.google\.com/drive/folders", re.IGNORECASE), "contains private Google Drive folder link"),
     (re.compile(r"docs\.google\.com/document", re.IGNORECASE), "contains private Google Docs link"),
+    (re.compile(r"chatgpt\.com/s/", re.IGNORECASE), "contains private ChatGPT share URL"),
     (re.compile(r"14A_WilsonsGarden|私有交接|00_AGY_执行提示词", re.IGNORECASE), "contains internal handoff reference"),
-    (re.compile(r"本地测试版"), "contains staging-only label (本地测试版)"),
+    (re.compile(r"本地测试版|local staging", re.IGNORECASE), "contains staging-only label"),
+    (re.compile(r"RECIPE-NYE|nye_waterfront", re.IGNORECASE), "contains removed NYE draft reference"),
 ]
 
 IGNORED_DIRS = {".git", "__pycache__", ".DS_Store"}
@@ -72,7 +85,7 @@ def collect_repo_files(root: Path, exclude_build: Path | None) -> set[str]:
 
 
 def check_text_file(rel: str, full_path: Path, errors: list[str]) -> None:
-    if full_path.suffix.lower() not in {".html", ".js", ".css", ".json", ".md", ".yml", ".yaml"}:
+    if full_path.suffix.lower() not in {".html", ".js", ".css", ".json", ".md", ".yml", ".yaml", ".svg"}:
         return
     try:
         text = full_path.read_text(encoding="utf-8")

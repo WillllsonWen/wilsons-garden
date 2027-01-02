@@ -1,0 +1,1938 @@
+{
+  "version": "2.0.0",
+  "demoMode": "synthetic",
+  "publicApproved": true,
+  "id": "daily-post",
+  "name": {
+    "zh": "每日邮局",
+    "en": "Daily Post"
+  },
+  "fictionalNotice": {
+    "zh": "这是预写虚构样例，不读取你的日历或真的寄信。",
+    "en": "This is a scripted fictional example. It does not access your calendar or send real mail."
+  },
+  "room": {
+    "width": 640,
+    "height": 420,
+    "spawn": {
+      "x": 320,
+      "y": 334,
+      "facing": "up"
+    },
+    "exitZone": {
+      "x": 284,
+      "y": 388,
+      "w": 72,
+      "h": 28
+    }
+  },
+  "staff": [
+    {
+      "id": "postmaster",
+      "name": "邮局主理员",
+      "role": {
+        "zh": "08:00 晨检分拣员",
+        "en": "Morning Dispatcher"
+      },
+      "stationId": "morning-checkin",
+      "x": 148,
+      "y": 142,
+      "facing": "down",
+      "palette": {
+        "H": "#1F352E",
+        "S": "#F4CCA8",
+        "E": "#1A2226",
+        "C": "#245547",
+        "B": "#FAF4E4",
+        "P": "#23363C",
+        "D": "#172024"
+      }
+    },
+    {
+      "id": "stylist",
+      "name": "气象配衣员",
+      "role": {
+        "zh": "17:00 天气与穿衣台",
+        "en": "Weather & Outfit Clerk"
+      },
+      "stationId": "evening-outfit",
+      "x": 538,
+      "y": 142,
+      "facing": "down",
+      "palette": {
+        "H": "#5C402D",
+        "S": "#F5D0B2",
+        "E": "#1E2428",
+        "C": "#4A7058",
+        "B": "#FFFDF7",
+        "P": "#3A4852",
+        "D": "#1E2428"
+      }
+    },
+    {
+      "id": "courier",
+      "name": "投递员",
+      "role": {
+        "zh": "晨检演示递单员",
+        "en": "Demo Runner"
+      },
+      "stationId": null,
+      "x": 266,
+      "y": 218,
+      "facing": "left",
+      "palette": {
+        "H": "#3B312B",
+        "S": "#F2CBB0",
+        "E": "#1E2428",
+        "C": "#B54A38",
+        "B": "#FFF9EB",
+        "P": "#263B36",
+        "D": "#1A2220"
+      }
+    }
+  ],
+  "welcomeGuide": {
+    "badge": {
+      "zh": "我的一天 · 预写定时投递样例",
+      "en": "Daily Post · Scripted Workflow Example"
+    },
+    "title": {
+      "zh": "✉️ 每日邮局：先确认变动，再按时段送上门",
+      "en": "✉️ Daily Post: Confirm First, Deliver on Time"
+    },
+    "subtitle": {
+      "zh": "这是预写虚构样例，不读取你的日历或真的寄信。按时间顺序点开任意一站，看个人流程如何省去反复翻找，并与语言咖啡馆衔接。",
+      "en": "This is a scripted fictional example. It does not access your calendar or send real mail. Tap any hour below to try the flow."
+    },
+    "timeline": [
+      {
+        "stationId": "morning-checkin",
+        "step": "08:00",
+        "icon": "🔔",
+        "title": {
+          "zh": "晨检分拣台",
+          "en": "Morning Check-In"
+        },
+        "before": {
+          "zh": "早起翻日历、算冲突、重排半小时",
+          "en": "Juggling calendars & conflicts manually"
+        },
+        "after": {
+          "zh": "回 1 句「今天有变动」，自动保主任务、顺移冲突",
+          "en": "Reply once; auto-protects main task & shifts conflicts"
+        }
+      },
+      {
+        "stationId": "morning-cards",
+        "step": "08:05",
+        "icon": "📮",
+        "title": {
+          "zh": "口语复习邮格",
+          "en": "Speaking Review"
+        },
+        "before": {
+          "zh": "懒得翻昨晚英语聊天记录，学完就忘",
+          "en": "Digging through old chats for phrases"
+        },
+        "after": {
+          "zh": "回寄 ☕ 咖啡馆同主题复习卡（5 张速翻 + 约 15 条完整词表）",
+          "en": "Delivers story-linked ☕ Café review cards (5 quick flips + ~15-item list)"
+        }
+      },
+      {
+        "stationId": "evening-outfit",
+        "step": "17:00",
+        "icon": "🧥",
+        "title": {
+          "zh": "气象选衣台",
+          "en": "Weather & Outfit"
+        },
+        "before": {
+          "zh": "查完天气 App 还是纠结明天穿什么",
+          "en": "Checking weather yet still guessing layers"
+        },
+        "after": {
+          "zh": "直接给明天的温差叠穿图与配色，照着拿就行",
+          "en": "Visual outfit layers & palette ready at 17:00"
+        }
+      },
+      {
+        "stationId": "nightly-brief",
+        "step": "22:00",
+        "icon": "📰",
+        "title": {
+          "zh": "ZPD 认知探索",
+          "en": "ZPD Exploration"
+        },
+        "before": {
+          "zh": "刷泛科普看完就忘，难易不合身",
+          "en": "Random trivia that doesn't stick"
+        },
+        "after": {
+          "zh": "三期故事感科学人文小刊（腕表 / 雕塑 / 冰芯）+ 交互机制图 + 3 题深度自测",
+          "en": "3 narrative science-humanities issues (Watch / Sculpture / Ice Cores) + interactive visuals & 3 checks"
+        }
+      },
+      {
+        "stationId": "weekly-review",
+        "step": "周日",
+        "icon": "📬",
+        "title": {
+          "zh": "周日归档复盘",
+          "en": "Weekly Review"
+        },
+        "before": {
+          "zh": "写周报像打卡交作业，漏做就焦虑",
+          "en": "Guilt-inducing weekly checklists"
+        },
+        "after": {
+          "zh": "只认你真实做过的记录：空白≠失败，未答不升阶",
+          "en": "Reflects only real completed items: pending ≠ failed, no false upgrades"
+        }
+      }
+    ],
+    "crossRoomHint": {
+      "zh": "跨馆内容呼应：腕表与冰芯两期在每日邮局呈现中文机制小刊与 08:05 晨间词卡，在 ☕ 语言咖啡馆呈现同主题英文口语稿与表达库（查看不等于已练习）；古典雕塑在邮局独立展示。",
+      "en": "Cross-space echo: Watch & Ice Cores pair Chinese ZPD essays + 08:05 review here with spoken English recipes in ☕ Language Café (viewing never fakes practice); Sculpture is standalone."
+    }
+  },
+  "morningCheckin": {
+    "demoTag": {
+      "zh": "08:00 · 预写虚构样例（不读日历 · 不发信）",
+      "en": "08:00 · Sample day (No calendar access · No real mail)"
+    },
+    "contrast": {
+      "before": {
+        "zh": "以前：早起自己翻待办、算时间冲突",
+        "en": "Before: Manually shuffling tasks every morning"
+      },
+      "after": {
+        "zh": "现在：回 1 句确认变化，自动保主任务、顺移冲突",
+        "en": "Now: Confirm changes in 1 tap; auto-reschedules safely"
+      }
+    },
+    "sampleCityWeather": {
+      "zh": "示例城市 A（虚构） · 晴 · 10–19°C",
+      "en": "Sample City A (Synthetic) · Sunny · 10–19°C"
+    },
+    "npcPrompt": {
+      "zh": "早上好！今天安排有变化吗？",
+      "en": "Good morning! Any changes to today's plan?"
+    },
+    "baselinePlan": [
+      {
+        "time": "09:00–10:00",
+        "title": {
+          "zh": "精读 10 页（今日主任务）",
+          "en": "Read 10 pages (Main Task)"
+        },
+        "priority": "main",
+        "status": "waiting"
+      },
+      {
+        "time": "10:30–11:30",
+        "title": {
+          "zh": "项目材料整理",
+          "en": "Organize project notes"
+        },
+        "priority": "normal",
+        "status": "waiting"
+      },
+      {
+        "time": "14:00–14:30",
+        "title": {
+          "zh": "英语故事复习",
+          "en": "English story review"
+        },
+        "priority": "normal",
+        "status": "waiting"
+      },
+      {
+        "time": "19:30–20:00",
+        "title": {
+          "zh": "机动缓冲时段",
+          "en": "Buffer slot"
+        },
+        "priority": "flex",
+        "status": "waiting"
+      }
+    ],
+    "branches": {
+      "no_change": {
+        "label": {
+          "zh": "没有变化",
+          "en": "No Change"
+        },
+        "summary": {
+          "zh": "保持默认 4 块不变，09:00 直接启动今日主任务。",
+          "en": "Keeps all 4 blocks; starts 09:00 main task first."
+        },
+        "updatedPlan": [
+          {
+            "time": "09:00–10:00",
+            "title": {
+              "zh": "精读 10 页（今日主任务）",
+              "en": "Read 10 pages (Main Task)"
+            },
+            "priority": "main",
+            "diff": "same"
+          },
+          {
+            "time": "10:30–11:30",
+            "title": {
+              "zh": "项目材料整理",
+              "en": "Organize project notes"
+            },
+            "priority": "normal",
+            "diff": "same"
+          },
+          {
+            "time": "14:00–14:30",
+            "title": {
+              "zh": "英语故事复习",
+              "en": "English story review"
+            },
+            "priority": "normal",
+            "diff": "same"
+          },
+          {
+            "time": "19:30–20:00",
+            "title": {
+              "zh": "机动缓冲时段",
+              "en": "Buffer slot"
+            },
+            "priority": "flex",
+            "diff": "same"
+          }
+        ]
+      },
+      "add_one": {
+        "label": {
+          "zh": "新增事项",
+          "en": "Add Event"
+        },
+        "constraintOptions": [
+          {
+            "id": "meet-1030",
+            "label": {
+              "zh": "10:30–11:00 临时会面（固定）",
+              "en": "10:30–11:00 Meeting (Fixed)"
+            }
+          },
+          {
+            "id": "call-1400",
+            "label": {
+              "zh": "14:00–14:30 电话沟通（固定）",
+              "en": "14:00–14:30 Call (Fixed)"
+            }
+          }
+        ],
+        "plansByOption": {
+          "meet-1030": {
+            "summary": {
+              "zh": "锁住 10:30 会面，保住 09:00 主任务，项目整理自动顺延到 11:15。",
+              "en": "Locks 10:30 meeting, protects 09:00 main task, shifts notes to 11:15."
+            },
+            "updatedPlan": [
+              {
+                "time": "09:00–10:00",
+                "title": {
+                  "zh": "精读 10 页（今日主任务）",
+                  "en": "Read 10 pages (Main Task)"
+                },
+                "priority": "main",
+                "diff": "same"
+              },
+              {
+                "time": "10:30–11:00",
+                "title": {
+                  "zh": "【新增固定】临时会面",
+                  "en": "[Added Fixed] Meeting"
+                },
+                "priority": "fixed",
+                "diff": "added"
+              },
+              {
+                "time": "11:15–12:15",
+                "title": {
+                  "zh": "项目材料整理（顺延）",
+                  "en": "Project notes (shifted)"
+                },
+                "priority": "normal",
+                "diff": "moved"
+              },
+              {
+                "time": "14:00–14:30",
+                "title": {
+                  "zh": "英语故事复习",
+                  "en": "English story review"
+                },
+                "priority": "normal",
+                "diff": "same"
+              },
+              {
+                "time": "19:30–20:00",
+                "title": {
+                  "zh": "机动缓冲时段",
+                  "en": "Buffer slot"
+                },
+                "priority": "flex",
+                "diff": "same"
+              }
+            ]
+          },
+          "call-1400": {
+            "summary": {
+              "zh": "锁住 14:00 电话，上午不变，英语复习自动顺延到 15:00。",
+              "en": "Locks 14:00 call, keeps morning intact, shifts review to 15:00."
+            },
+            "updatedPlan": [
+              {
+                "time": "09:00–10:00",
+                "title": {
+                  "zh": "精读 10 页（今日主任务）",
+                  "en": "Read 10 pages (Main Task)"
+                },
+                "priority": "main",
+                "diff": "same"
+              },
+              {
+                "time": "10:30–11:30",
+                "title": {
+                  "zh": "项目材料整理",
+                  "en": "Organize project notes"
+                },
+                "priority": "normal",
+                "diff": "same"
+              },
+              {
+                "time": "14:00–14:30",
+                "title": {
+                  "zh": "【新增固定】电话沟通",
+                  "en": "[Added Fixed] Phone call"
+                },
+                "priority": "fixed",
+                "diff": "added"
+              },
+              {
+                "time": "15:00–15:30",
+                "title": {
+                  "zh": "英语故事复习（顺延）",
+                  "en": "English review (shifted)"
+                },
+                "priority": "normal",
+                "diff": "moved"
+              },
+              {
+                "time": "19:30–20:00",
+                "title": {
+                  "zh": "机动缓冲时段",
+                  "en": "Buffer slot"
+                },
+                "priority": "flex",
+                "diff": "same"
+              }
+            ]
+          }
+        }
+      },
+      "reschedule": {
+        "label": {
+          "zh": "今天重排",
+          "en": "Reschedule"
+        },
+        "summary": {
+          "zh": "假设上午被占：主任务优先移到 14:00，其余自动压缩顺移。",
+          "en": "Morning blocked: moves main task to 14:00, compresses the rest."
+        },
+        "updatedPlan": [
+          {
+            "time": "09:00–12:00",
+            "title": {
+              "zh": "【占用】上午不可用",
+              "en": "[Blocked] Morning unavailable"
+            },
+            "priority": "fixed",
+            "diff": "added"
+          },
+          {
+            "time": "14:00–15:00",
+            "title": {
+              "zh": "精读 10 页（主任务优先保）",
+              "en": "Read 10 pages (Main Task)"
+            },
+            "priority": "main",
+            "diff": "moved"
+          },
+          {
+            "time": "15:30–16:15",
+            "title": {
+              "zh": "项目材料整理（缩至 45 分）",
+              "en": "Project notes (45m)"
+            },
+            "priority": "normal",
+            "diff": "moved"
+          },
+          {
+            "time": "19:30–20:00",
+            "title": {
+              "zh": "英语故事复习（移入晚间）",
+              "en": "English review (evening)"
+            },
+            "priority": "flex",
+            "diff": "moved"
+          }
+        ]
+      },
+      "no_reply": {
+        "label": {
+          "zh": "暂不回复",
+          "en": "No Reply"
+        },
+        "summary": {
+          "zh": "未回复绝不假装确认：保持待定保底 + 10:00 温和备用提醒。",
+          "en": "No reply never fakes confirmation: stays fallback + gentle 10:00 ping."
+        },
+        "updatedPlan": [
+          {
+            "time": "09:00–10:00",
+            "title": {
+              "zh": "【保底】精读 10 页（待确认）",
+              "en": "[Fallback] Read 10 pages (Waiting)"
+            },
+            "priority": "main",
+            "diff": "fallback"
+          },
+          {
+            "time": "10:00",
+            "title": {
+              "zh": "【备用提醒】有变动随时一句话改期",
+              "en": "[Backup Ping] Tap anytime to adjust"
+            },
+            "priority": "flex",
+            "diff": "fallback"
+          },
+          {
+            "time": "10:30–11:30",
+            "title": {
+              "zh": "【保底】项目材料整理（待确认）",
+              "en": "[Fallback] Project notes (Waiting)"
+            },
+            "priority": "normal",
+            "diff": "fallback"
+          }
+        ]
+      }
+    },
+    "reminderFlow": [
+      {
+        "state": "waiting",
+        "label": {
+          "zh": "1. 先待定",
+          "en": "1. Waiting"
+        },
+        "note": {
+          "zh": "未回复前不锁死",
+          "en": "Stays flexible"
+        }
+      },
+      {
+        "state": "reminded",
+        "label": {
+          "zh": "2. 到点提醒",
+          "en": "2. Reminded"
+        },
+        "note": {
+          "zh": "已提醒 ≠ 已完成",
+          "en": "Notified ≠ done"
+        }
+      },
+      {
+        "state": "confirmed",
+        "label": {
+          "zh": "3. 回复盖章",
+          "en": "3. Confirmed"
+        },
+        "note": {
+          "zh": "确认后再标记或顺延",
+          "en": "Stamped on reply"
+        }
+      }
+    ],
+    "demoSteps": [
+      {
+        "actor": "postmaster",
+        "speaker": "邮局主理员",
+        "text": {
+          "zh": "08:00 晨检：先发 1 句——「今天安排有变化吗？」",
+          "en": "08:00 check-in: 'Any changes to today's plan?'"
+        }
+      },
+      {
+        "actor": "courier",
+        "speaker": "投递员",
+        "text": {
+          "zh": "收到新变动：10:30 临时加了会面，送去柜台重排！",
+          "en": "Update: 10:30 meeting added—delivering to counter!"
+        }
+      },
+      {
+        "actor": "postmaster",
+        "speaker": "邮局主理员",
+        "text": {
+          "zh": "锁 10:30 会面、保 09:00 主任务、顺延冲突项；没回复就只保底。",
+          "en": "10:30 locked, 09:00 kept, conflict shifted; no reply stays fallback."
+        }
+      },
+      {
+        "actor": "postmaster",
+        "speaker": "邮局主理员",
+        "text": {
+          "zh": "点柜台亲自试 4 种情况，再顺路逛逛选衣台和 ZPD 探索台吧！",
+          "en": "Click the counter to try all 4 branches, then check Outfit & ZPD!"
+        }
+      }
+    ]
+  },
+  "morningCards": {
+    "title": {
+      "zh": "08:05 口语复习邮格 · 同主题晨间词卡",
+      "en": "08:05 Speaking Review · Story-Linked Morning Cards"
+    },
+    "contrast": {
+      "before": {
+        "zh": "以前：懒得翻昨晚聊天记录，学过的表达很快忘",
+        "en": "Before: Never reopening old transcripts; phrases fade"
+      },
+      "after": {
+        "zh": "现在：按联动主题提供 5 张速翻卡 + 可展开约 15 条完整晨间词表（腕表 / 冰芯）",
+        "en": "Now: 5 quick flip cards + expandable ~15-term morning list per linked topic (Watch / Ice Cores)"
+      }
+    },
+    "defaultTopicId": "watch",
+    "topicIds": [
+      "watch",
+      "ice-core"
+    ],
+    "sampleNote": {
+      "zh": "每期优先展示 5 张快速翻卡，下方可展开约 15 条完整晨间表达；词条标注真实来源（真实归档 / 文章预习 / 稿件提取），例句为复习示例，翻看绝不自动计入练习记录。",
+      "en": "Shows 5 quick flip cards plus an expandable ~15-term morning bank per topic; source tags distinguish actual reviews from article previews, and flipping never fakes practice."
+    },
+    "lineageNote": {
+      "zh": "22:00 中文 ZPD 深读 ↔ ☕ 咖啡馆英文口语演练 → 08:05 同主题 15 词晨间回看",
+      "en": "22:00 ZPD Deep Read ↔ ☕ Café Speaking Practice → 08:05 15-Term Morning Review"
+    },
+    "slangCards": [
+      {
+        "phrase": "low-key",
+        "register": {
+          "zh": "非正式口语 · 非学术",
+          "en": "Informal spoken"
+        },
+        "zh": "低调地 / 其实有点",
+        "example": "I low-key enjoy studying how mechanical gears work at night."
+      },
+      {
+        "phrase": "no cap",
+        "register": {
+          "zh": "朋友间随意口语",
+          "en": "Casual slang"
+        },
+        "zh": "说真的 / 没吹牛",
+        "example": "That tiny schematic cleared up the whole concept, no cap."
+      },
+      {
+        "phrase": "you cooked",
+        "register": {
+          "zh": "网络夸赞 · 看语境",
+          "en": "Internet praise"
+        },
+        "zh": "这波发挥封神",
+        "example": "You cooked with that clean side-by-side comparison layout."
+      }
+    ],
+    "emailBriefSlot": {
+      "locked": true,
+      "title": {
+        "zh": "拟支持扩展：邮箱简报（未连接）",
+        "en": "Planned Slot: Email Digest (Not Connected)"
+      },
+      "desc": {
+        "zh": "仅为拟支持入口，不请求任何真实邮箱权限。",
+        "en": "Planned entry only—zero real account access."
+      }
+    }
+  },
+  "eveningOutfit": {
+    "contrast": {
+      "before": {
+        "zh": "以前：看完温度 App 还是纠结明天穿哪件",
+        "en": "Before: Checking forecast yet still deciding clothes"
+      },
+      "after": {
+        "zh": "现在：17:00 直接收到明天温差 + 叠穿配好图，照拿就行",
+        "en": "Now: 17:00 forecast + ready-made layering palette"
+      }
+    },
+    "cityWeather": {
+      "city": {
+        "zh": "示例城市 A（虚构）",
+        "en": "Sample City A (Synthetic)"
+      },
+      "temp": "9–17°C",
+      "condition": {
+        "zh": "晴转多云 · 微风 2–3 级",
+        "en": "Sunny to Partly Cloudy · Light Breeze"
+      },
+      "tip": {
+        "zh": "早晚偏凉（9°C）、午后转暖（17°C），建议易穿脱叠穿。",
+        "en": "Chilly mornings/evenings (9°C), mild afternoon (17°C)—easy layers."
+      }
+    },
+    "styles": [
+      {
+        "id": "commute",
+        "label": {
+          "zh": "通勤利落",
+          "en": "Smart Commute"
+        },
+        "layers": [
+          {
+            "zh": "内层：浅米色细针织衫",
+            "en": "Base: Soft cream fine knit"
+          },
+          {
+            "zh": "外层：灰蓝色防风短风衣（午后可脱）",
+            "en": "Outer: Slate-blue light trench (removable)"
+          },
+          {
+            "zh": "下装：深灰直筒长裤 + 低帮皮鞋",
+            "en": "Bottom: Charcoal trousers + loafers"
+          }
+        ],
+        "swatches": [
+          {
+            "name": {
+              "zh": "灰蓝",
+              "en": "Slate Blue"
+            },
+            "hex": "#5B7D92"
+          },
+          {
+            "name": {
+              "zh": "暖米",
+              "en": "Warm Cream"
+            },
+            "hex": "#EFE6D5"
+          },
+          {
+            "name": {
+              "zh": "深灰",
+              "en": "Charcoal"
+            },
+            "hex": "#3B444D"
+          }
+        ],
+        "reason": {
+          "zh": "室内脱外套一样利落整洁。",
+          "en": "Stays crisp indoors once the coat comes off."
+        }
+      },
+      {
+        "id": "casual",
+        "label": {
+          "zh": "轻松休闲",
+          "en": "Relaxed Casual"
+        },
+        "layers": [
+          {
+            "zh": "内层：白色纯棉长袖 T 恤",
+            "en": "Base: White cotton long-sleeve tee"
+          },
+          {
+            "zh": "外层：浅苔绿开衫 / 薄夹克",
+            "en": "Outer: Sage-green cardigan or jacket"
+          },
+          {
+            "zh": "下装：卡其休闲长裤 + 浅色运动鞋",
+            "en": "Bottom: Khaki chinos + light sneakers"
+          }
+        ],
+        "swatches": [
+          {
+            "name": {
+              "zh": "浅苔绿",
+              "en": "Soft Sage"
+            },
+            "hex": "#7BA384"
+          },
+          {
+            "name": {
+              "zh": "米白",
+              "en": "Off-White"
+            },
+            "hex": "#F7F3EA"
+          },
+          {
+            "name": {
+              "zh": "浅卡其",
+              "en": "Light Khaki"
+            },
+            "hex": "#C8B18E"
+          }
+        ],
+        "reason": {
+          "zh": "色系清爽轻便，适合大温差步行。",
+          "en": "Light, easy palette for breezy walks."
+        }
+      }
+    ],
+    "culturalColorNote": {
+      "label": {
+        "zh": "附：黄历颜色参考（可随时关闭）",
+        "en": "Optional: Almanac Color Note"
+      },
+      "swatchName": {
+        "zh": "点缀色：青绿围巾",
+        "en": "Accent: Celadon Scarf"
+      },
+      "swatchHex": "#7BA384",
+      "text": {
+        "zh": "纯民俗趣味参考，与气象及吉凶无关；关掉一样给完整搭配。",
+        "en": "Purely cultural—unrelated to weather science; turning it off keeps full outfit tips."
+      }
+    }
+  },
+  "nightlyBrief": {
+    "defaultIssueId": "ZPD-WATCH",
+    "contrast": {
+      "before": {
+        "zh": "以前：刷泛科普看完就忘，难易不合身",
+        "en": "Before: Passive trivia that never matches your level"
+      },
+      "after": {
+        "zh": "现在：按最近发展区读完整科学人文小刊 + 交互机制 + 3 题按错补桥，按期同步到本次周报",
+        "en": "Now: Full narrative ZPD essays + interactive mechanisms + 3-dim checks synced per issue"
+      }
+    },
+    "zpdPrinciples": [
+      {
+        "icon": "🎯",
+        "title": {
+          "zh": "按 ZPD 挑「跳一跳够得着」的跨学科好问题",
+          "en": "Adaptive ZPD Selection"
+        },
+        "body": {
+          "zh": "结合真实兴趣与既往答题反馈挑选有故事感与理论纵深的新主题（机械工程 / 光学与艺术史 / 环境考古与经济史等）；绝不把「读过解释」当成已掌握。",
+          "en": "Cross-disciplinary picks with narrative & analytical depth; reading an explanation ≠ mastery."
+        }
+      },
+      {
+        "icon": "📖",
+        "title": {
+          "zh": "连贯叙事 + 严谨公式 + 证据边界清晰",
+          "en": "Coherent Narrative & Clear Evidence Bounds"
+        },
+        "body": {
+          "zh": "不再套死三段模板，而是用自然小标题把科学机制、反直觉发现与人文/制度思考串成一体；原始实证图直链出处，教学模拟明确标注性质。",
+          "en": "Natural subheadings weave science, counterintuitive findings, and humanities/institutions; empirical figures cite sources and simulations state their limits."
+        }
+      },
+      {
+        "icon": "🧭",
+        "title": {
+          "zh": "3 题重在解释机制、辨析概念与迁移",
+          "en": "Mechanism, Distinction & Transfer Checks"
+        },
+        "body": {
+          "zh": "鼓励先自己口述再看选项；按期独立记录，未答全或未提交恒为「尚未验证」，答错仅给针对性补桥且绝不催促。",
+          "en": "Encourages mental recall before choosing; tracked per issue, unanswered stays 'Not yet assessed', targeted remediation per miss."
+        }
+      },
+      {
+        "icon": "☕",
+        "title": {
+          "zh": "文末附约 15 条中英术语，按主题双向联动咖啡馆",
+          "en": "~15 Bilingual Terms & Selective Café Bridge"
+        },
+        "body": {
+          "zh": "保住中文阅读的学术深度，文末附约 15 条中英术语表达；腕表与冰芯两期与 ☕ 语言咖啡馆同主题呼应，古典雕塑独立展示。",
+          "en": "Preserves full rigor with ~15 bilingual terms; Watch and Ice Cores link bidirectionally with ☕ Language Café while Sculpture stands alone."
+        }
+      }
+    ],
+    "adaptiveFeedback": {
+      "unassessed": {
+        "badge": {
+          "zh": "尚未验证 · 保留已选项（不计掌握）",
+          "en": "Not Yet Assessed · Selections Kept"
+        },
+        "nextStep": {
+          "zh": "未提交或未答完时绝不给掌握结论，也不催促打卡；你可以先用一句话自己口述思路，再选择核对。",
+          "en": "Never claims mastery before submission and never nags—think aloud first, then check whenever ready."
+        }
+      },
+      "allCorrect": {
+        "badge": {
+          "zh": "本篇三题全部答对（3/3 · 仅代表本轮答对）",
+          "en": "All 3 Correct This Attempt (Not Permanent Mastery)"
+        },
+        "nextStep": {
+          "zh": "本轮对这一机制的概念辨析、推理与迁移都抓得很准；这仅代表本次作答通过，不宣称永久掌握，可自由切换其余两期或去联动咖啡馆看看英文表达。",
+          "en": "Strong grasp across concept, mechanism, and transfer in this attempt (not permanent mastery)—explore another issue or check the linked Café script."
+        }
+      }
+    },
+    "issues": [
+      {
+        "issueId": "ZPD-WATCH",
+        "topicId": "watch",
+        "shortTab": {
+          "zh": "⌚ 腕表机械",
+          "en": "⌚ Watch"
+        },
+        "badge": {
+          "zh": "22:00 科学人文小刊 · 机械工程 × 系统设计",
+          "en": "22:00 Science & Systems · Mechanical Engineering"
+        },
+        "title": {
+          "zh": "一块只有 1.75 毫米厚的机械腕表",
+          "en": "Why Ultra-Thin Watches Rethink the Whole Mechanism"
+        },
+        "subtitle": {
+          "zh": "机械工程 × 系统设计",
+          "en": "Mechanical Engineering × Systems Design"
+        },
+        "lede": {
+          "zh": "极薄腕表没有电池，却要在与两张银行卡相近的厚度里同时储能、驱动、调速与显示。同样把厚度压到 1.7 毫米级，为什么 Richard Mille 保留独立主夹板与底盖，而宝格丽选择将二者合并？",
+          "en": "With no battery and a thickness near two stacked bank cards, an ultra-thin watch still stores energy, regulates time, and drives hands—yet RM and Bulgari chose opposite structural architectures."
+        },
+        "sourceMeta": {
+          "zh": "2026-12-25 第 03 期原稿及同日晚真实口语讨论扩充（公式与交互为理想教学模型，非成表实测）",
+          "en": "Issue 03 (2026-12-25) expanded from same-night speaking review (idealized models, not product tests)"
+        },
+        "linkedCafeRecipeId": "RECIPE-WATCH",
+        "interactiveKind": "watch",
+        "introNote": {
+          "zh": "2022 年推出的 RM UP-01 Ferrari 整表仅 1.75 mm（机芯 1.18 mm），无电池却有约 45 小时动力储备；2024 年宝格丽 Octo Finissimo Ultra COSC 做到 1.70 mm，却走了另一条结构路线。",
+          "en": "RM UP-01 Ferrari (2022) reaches 1.75 mm total (1.18 mm movement, ~45h power reserve); Bulgari Octo Finissimo Ultra COSC (2024) reaches 1.70 mm via a contrasting integrated caseback architecture."
+        },
+        "sections": [
+          {
+            "heading": {
+              "zh": "01｜机械表到底需要装下什么？",
+              "en": "01 | What Must Fit Inside a Mechanical Watch?"
+            },
+            "paragraphs": [
+              "2022 年，一只机械腕表的整表厚度被压缩到 1.75 毫米。在一块厚度与两张银行卡叠在一起相近的空间里，工程师仍然要安放一个持续释放能量、精确计时的机械系统。这个设计的特殊之处是：既然要把机械腕表做得极薄，为什么 Richard Mille 不直接把机芯装在表壳底盖上？",
+              "2022 年推出的 RM UP-01 Ferrari，整表厚度只有 1.75 mm，机芯厚度则是 1.18 mm。它没有电池，却有约 45 小时的动力储备。2024 年，宝格丽 Octo Finissimo Ultra COSC 做到了 1.70 mm，但采用了与 RM 不同的结构设计。",
+              "机械表实际上是一套小型的能量传递与时间测量系统：发条盒（barrel）储存手动上链时输入的机械能；齿轮传动系统（gear train）将旋转运动按一定传动比传递给计时机构；擒纵机构（escapement）通过周期性锁住、释放擒纵轮控制能量释放，同时给摆轮补充能量；摆轮与游丝（balance & hairspring）形成周期性振荡，为计时提供时间基准。",
+              "发条释放能量，并不自己知道一秒有多长。如果将它直接连接到指针，纯粹的动力传递不能给运动规定稳定的时间间隔。轮系首先把发条盒低转速、较大扭矩的输出转化为适合计时和显示的运动。对于理想的两齿轮传动，转速比与齿数成反比：ω₂/ω₁ = z₁/z₂；忽略摩擦时有 τ₁ω₁ ≈ τ₂ω₂。自行车的大牙盘驱动小飞轮时同样发生这种转速与扭矩的交换。珠宝轴承和合适的润滑只能减少损耗，不能消除它。",
+              "真正把能量转化为可计数时间的是擒纵机构。擒纵叉上的两颗叉瓦交替锁止与释放擒纵轮；摆轮与游丝构成振荡器，摆动时使擒纵叉依次改变位置，擒纵轮获得短暂的释放。它总体朝同一方向逐步前进，而不是跟着擒纵叉来回旋转。来自发条的能量也通过擒纵轮和叉补给振荡器，克服摩擦损耗。理想小振幅下，摆轮周期近似 T = 2π√(I/κ)，I 是转动惯量、κ 是游丝的扭转刚度。这个式子是简化模型，不是实际机芯精度的直接测量。周期给出时间基准，轮系负责把释放次数转成指针速度。",
+              "这些部件必须安装在精确定位的支承结构中。机芯的主夹板（mainplate）固定轴承位置，桥板从另一侧支承旋转部件的轴。齿轮不能随便移动，否则啮合位置就会发生变化。所以超薄机芯不是把所有零件等比例缩小就能实现的。厚度减少以后，原来的空间布局和机械支承方式可能都不再适用。"
+            ],
+            "formulas": [
+              {
+                "expr": "ω₂ / ω₁ = z₁ / z₂，理想无摩擦时 τ₁ω₁ ≈ τ₂ω₂",
+                "note": {
+                  "zh": "两齿轮理想传动比：大齿数驱动小齿数时提高转速、换出较小扭矩（教学理想关系）。",
+                  "en": "Ideal two-gear ratio trading torque for rotational speed."
+                }
+              },
+              {
+                "expr": "T ≈ 2π√(I / κ)",
+                "note": {
+                  "zh": "摆轮—游丝小振幅简谐周期（I 为转动惯量，κ 为游丝扭转刚度；简化模型，非实测走时精度）。",
+                  "en": "Ideal small-amplitude balance period (I: inertia, κ: torsional stiffness; simplified model)."
+                }
+              }
+            ]
+          },
+          {
+            "heading": {
+              "zh": "02｜把楼房变成平房",
+              "en": "02 | Turning a High-Rise Into a Bungalow"
+            },
+            "paragraphs": [
+              "普通机械表可以在不同高度安排重叠的齿轮以及中央指针，并用独立底盖保护整个机芯。RM UP-01 改用更大面积，把原先需要上下重叠的一些部件横向分布，同时重新设计擒纵机构，将传统防止擒纵叉意外脱离正确工作位置的部分功能整合到叉体上，减少垂直空间占用。",
+              "宝格丽走得更远：让表壳底盖本身兼任机芯主夹板，省掉一个独立的结构层。为了减少结构层，宝格丽将部件合并；RM 却有意保留了独立底盖和主夹板。两条路径背后的约束是不同的，而材料力学正好能解释其中一种重要取舍。"
+            ],
+            "table": {
+              "caption": {
+                "zh": "结构对比（简化剖面示意，不按真实尺寸绘制）",
+                "en": "Structural comparison (simplified schematic, not to scale)"
+              },
+              "headers": [
+                "从表面到底部 ↓",
+                "普通结构",
+                "RM UP-01",
+                "Bulgari Ultra COSC"
+              ],
+              "rows": [
+                [
+                  "表镜、显示",
+                  "指针上下叠置",
+                  "局部小表盘",
+                  "分区显示"
+                ],
+                [
+                  "内部空间",
+                  "部件多层排列",
+                  "更多横向展开",
+                  "横向展开"
+                ],
+                [
+                  "机芯主夹板",
+                  "独立",
+                  "独立",
+                  "↓ 与底盖共用"
+                ],
+                [
+                  "表壳底盖",
+                  "独立",
+                  "独立",
+                  "主夹板兼底盖"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": {
+              "zh": "03｜材料力学：薄一点，可能软很多",
+              "en": "03 | Solid Mechanics: Slightly Thinner, Much Softer"
+            },
+            "paragraphs": [
+              "你可以想象一块金属尺。长度和宽度不变，把厚度削薄一半，它抵抗弯曲的能力并不只是减半。在经典薄板理论中，均匀、各向同性薄板的抗弯刚度（flexural rigidity）与厚度 t 的三次方成正比。",
+              "只削薄 20%，抗弯刚度就可能下降将近一半（降至 51.2%）；削薄一半，更是跌至 12.5%。对于机械表而言，这意味着底盖出现微小弯曲时，如果它同时直接承担齿轮轴的定位功能，就可能影响齿轮啮合与活动部件的间隙。这里不仅是零件会不会断裂的问题，更是它在受力时能不能继续保持正确几何位置的问题。",
+              "这条公式是理想化薄板模型，不是两款成表的实测结果。真实表壳还有开孔、边缘支撑、螺钉、复合结构等影响。"
+            ],
+            "formulas": [
+              {
+                "expr": "D = E · t³ / [12(1 − ν²)]",
+                "note": {
+                  "zh": "均匀各向同性薄板抗弯刚度（E 杨氏模量、ν 泊松比、t 厚度；理想化模型，非成表实测）。",
+                  "en": "Flexural rigidity of an idealized isotropic thin plate (not a full-watch measurement)."
+                }
+              }
+            ],
+            "table": {
+              "caption": {
+                "zh": "固定材料与边界条件下，厚度变化对应的相对抗弯刚度（D/D₀ = (t/t₀)³）",
+                "en": "Relative flexural rigidity vs. relative thickness (idealized model)"
+              },
+              "headers": [
+                "相对厚度 t/t₀",
+                "相对抗弯刚度 D/D₀"
+              ],
+              "rows": [
+                [
+                  "100%",
+                  "100%"
+                ],
+                [
+                  "80%",
+                  "51.2%"
+                ],
+                [
+                  "60%",
+                  "21.6%"
+                ],
+                [
+                  "50%",
+                  "12.5%"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": {
+              "zh": "04｜两种不同的工程选择",
+              "en": "04 | Two Engineering Trade-Offs"
+            },
+            "paragraphs": [
+              "RM 保留独立主夹板与底盖，品牌说明其设计目标之一是抗冲击。它采用五级钛合金制作主夹板、桥板和表壳，并让机芯与表壳共同提供结构刚度。官方报告其机芯可承受超过 5000g 的加速度。这是厂商披露的技术指标，不代表任何方向、时长的冲击都能承受。",
+              "宝格丽则使用碳化钨制作兼任主夹板的底盖，以应对合并结构层之后的刚度要求。它还获得了 COSC 天文台认证。该认证针对计时精度，不能直接拿来证明耐冲击性。",
+              "这两条路线的区别，不是简单的谁技术更好，而是如何在厚度、结构刚度、计时稳定性等相互制约的目标之间做设计取舍。没有同条件的冲击测试，我们不能仅凭 0.05 毫米的差异判断哪款更耐用。",
+              "这也恰恰是超薄腕表最迷人的地方：最难的往往不是把一个零件做得更薄，而是重新思考整个产品的结构，让更多功能在更少的空间里共存。和 F1 的工程逻辑很像——在规则和物理约束下，真正重要的不是孤立地追求某个数字，而是整套系统还能不能稳定运转。"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "label": {
+              "zh": "Richard Mille · RM UP-01 Ferrari 官方实物与 360° 展示",
+              "en": "Richard Mille · RM UP-01 Ferrari Official Specs"
+            },
+            "url": "https://www.richardmille.com/collections/rm-up-01-manual-winding-ultraflat-ferrari"
+          },
+          {
+            "label": {
+              "zh": "Bulgari · Octo Finissimo Ultra COSC 官方实物与参数",
+              "en": "Bulgari · Octo Finissimo Ultra COSC Official Page"
+            },
+            "url": "https://www.bulgari.com/en-gb/watches/mens/octo-finissimo-watch-titanium-104081"
+          },
+          {
+            "label": {
+              "zh": "FHS 瑞士钟表工业联合会 · 共用底盖结构说明",
+              "en": "FHS · Integrated Caseback Architecture Note"
+            },
+            "url": "https://www.fhs.swiss/eng/2024_05_16_01_Bulgari.html"
+          },
+          {
+            "label": {
+              "zh": "MIT OCW 2.080J · Structural Mechanics Lecture 7（薄板弯曲）",
+              "en": "MIT OCW 2.080J · Lecture 7 (Thin-Plate Bending)"
+            },
+            "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/f8fd2ad49d100766335b4e129a8a4791_MIT2_080JF13_Lecture7.pdf"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "dimension": {
+              "zh": "概念辨析",
+              "en": "Concept"
+            },
+            "question": {
+              "zh": "1. 在机械腕表中，持续能量与计时的时间基准由哪两个不同部件系统分别提供？",
+              "en": "1. Which two distinct subsystems supply continuous energy vs. the timekeeping rhythm?"
+            },
+            "selfThinkHint": {
+              "zh": "先试着自己拆开说一句：谁负责蓄能，谁负责定节拍，谁把两者连起来？",
+              "en": "First answer mentally: what stores energy, what sets rhythm, and what bridges them?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "发条盒提供能量，摆轮—游丝提供节律",
+                  "en": "Mainspring barrel supplies energy; balance & hairspring set the rhythm"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "擒纵叉提供所有动力，表壳负责计时",
+                  "en": "The pallet fork supplies all power; the case keeps time"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "摆轮连续转动产生所有能量",
+                  "en": "The balance wheel spins continuously to generate energy"
+                }
+              }
+            ],
+            "correctId": "a",
+            "explain": {
+              "zh": "发条是能量储存与来源；摆轮—游丝提供周期性振荡；擒纵机构以锁释和冲量连接二者。",
+              "en": "The mainspring stores energy, the balance-hairspring oscillates periodically, and the escapement links them via lock/release impulses."
+            },
+            "remediation": {
+              "zh": "概念补桥（q1）：先按功能区分能量源、传递、调速和显示，重看上方四阶段交互示意。",
+              "en": "Review (q1): Separate energy source, transmission, regulator, and display in the 4-stage diagram above."
+            }
+          },
+          {
+            "id": "q2",
+            "dimension": {
+              "zh": "机制解释",
+              "en": "Mechanism"
+            },
+            "question": {
+              "zh": "2. 擒纵叉来回摆动，为什么擒纵轮不需要来回旋转？",
+              "en": "2. The pallet fork oscillates back and forth—why doesn't the escape wheel reverse direction?"
+            },
+            "selfThinkHint": {
+              "zh": "先自己想一句：推动擒纵轮前进的力从哪来，擒纵叉实际在做什么动作？",
+              "en": "Think first: where does the driving torque come from, and what does the fork actually do?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "两者必须同方向旋转",
+                  "en": "Both parts must rotate continuously in one direction"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "叉瓦交替锁止与释放，发条扭矩保持轮总体单向推进",
+                  "en": "Pallet stones alternately lock and release it while mainspring torque drives one-way advance"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "摆轮不振荡时擒纵轮才会前进",
+                  "en": "The escape wheel advances only when the balance stops oscillating"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "擒纵叉带来的不是反向驱动，而是周期性解锁；来自发条的扭矩仍使擒纵轮总体单向前进，轮向摆轮传递小冲量。",
+              "en": "The fork unlocks periodically rather than driving backward; mainspring torque keeps the escape wheel advancing unidirectionally while imparting tiny impulses to the balance."
+            },
+            "remediation": {
+              "zh": "机制补桥（q2）：区分擒纵叉的往复位置与擒纵轮的角位移，点击上方「锁止 / 释放」两状态观察每次步进。",
+              "en": "Review (q2): Toggle Lock vs. Release above to see how each unlock lets the wheel advance one step in the same direction."
+            }
+          },
+          {
+            "id": "q3",
+            "dimension": {
+              "zh": "迁移应用",
+              "en": "Transfer"
+            },
+            "question": {
+              "zh": "3. 两款腕表外观厚度很接近，仅凭更薄能否判断它更不耐冲击？",
+              "en": "3. Two watches have nearly identical thickness—does being slightly thinner alone prove weaker shock resistance?"
+            },
+            "selfThinkHint": {
+              "zh": "薄板公式里除了 t³ 之外还有哪些前提？成表结构和计时认证分别说明什么？",
+              "en": "What assumptions sit inside thin-plate theory, and what do material/layout/COSC actually test?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "可以，厚度是唯一变量",
+                  "en": "Yes, thickness is the sole variable"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "不能，材料、支承结构、几何和载荷路径共同决定响应",
+                  "en": "No—materials, support architecture, geometry, and load paths jointly govern shock response"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "能，因为天文台认证测的是抗冲击",
+                  "en": "Yes, because COSC chronometer certification tests shock resistance"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "薄板理想刚度与厚度三次方有关，但真实系统不是单一薄板；认证计时精度也不能直接替代抗冲击测试。",
+              "en": "Thin-plate rigidity scales with t³ only under fixed material and geometry; real watches differ in alloys and support paths, and COSC certifies timing precision, not shock resistance."
+            },
+            "remediation": {
+              "zh": "迁移补桥（q3）：拖动上方薄板刚度滑块时注意其他参数被固定；想象更换材料（如钛合金/碳化钨）或支承结构，比较为何单一数字不等于系统能力。",
+              "en": "Review (q3): Notice the rigidity slider holds E, ν, and supports fixed; real-world systems trade off multiple variables together."
+            }
+          }
+        ]
+      },
+      {
+        "issueId": "ZPD-SCULPTURE",
+        "topicId": "sculpture",
+        "shortTab": {
+          "zh": "🏛️ 古典雕塑",
+          "en": "🏛️ Sculpture"
+        },
+        "badge": {
+          "zh": "22:00 科学人文小刊 · 艺术史 × 光学 × 文化记忆",
+          "en": "22:00 Science & Humanities · Art History × Optics"
+        },
+        "title": {
+          "zh": "古希腊雕塑原来是彩色的？",
+          "en": "Were Ancient Greek Sculptures Originally Painted?"
+        },
+        "subtitle": {
+          "zh": "艺术史 × 光学 × 文化记忆",
+          "en": "Art History × Optics × Cultural Memory"
+        },
+        "lede": {
+          "zh": "洁白大理石塑像是一种历经两千年风化形成的美感。当肉眼已看不见色彩时，人造颜料「埃及蓝」发出的 910 nm 近红外光，如何替现代光学重新打开另一层历史？",
+          "en": "Pure white marble became an aesthetic across millennia of weathering—yet 910 nm near-infrared emission from ancient Egyptian blue pigment lets modern optics recover traces invisible to the eye."
+        },
+        "sourceMeta": {
+          "zh": "2026-12-28 第 06 期原稿与同日真实讨论延伸（VIL 切换为教学模拟，实证图直链原论文与 Met 公共领域馆藏）",
+          "en": "Issue 06 (2026-12-28) expanded with art-history discussion (VIL toggle is a teaching simulation; empirical figures linked to Verri 2023 Fig. 5 & Met Public Domain)"
+        },
+        "linkedCafeRecipeId": null,
+        "interactiveKind": "sculpture",
+        "introNote": {
+          "zh": "肉眼看不到完整的蓝色图案，不意味着每一个蓝色颗粒都消失了。用可控光源激发、用滤光片阻挡可见反射，普通石材隐入黑暗，微量埃及蓝颗粒便会亮起来。",
+          "en": "Missing visible paint doesn't mean zero pigment grains remain: exciting with infrared-free visible light and filtering out visible reflections lets trace Egyptian blue grains glow on a dark background."
+        },
+        "sections": [
+          {
+            "heading": {
+              "zh": "01｜消失的是颜色，而不一定是颜料",
+              "en": "01 | Color Faded, Pigment Traces Remained"
+            },
+            "paragraphs": [
+              "如果你穿越回公元前五世纪的雅典，眼前的帕特农神庙，可能与今天我们心目中洁白、庄严的古典建筑相当不同。我们现在看到的古希腊雕塑大多呈现大理石的白色；其实，当年的工匠不仅精雕细琢，还会在石头表面绘制复杂的服饰纹样。",
+              "颜料曾经赋予雕塑具体的服饰、身份和神态。两千年后，肉眼看到的却主要是承载颜料的石材。看不见的颜料痕迹仍可能留在表面，这是现代光学能够重新打开的一扇窗。",
+              "纽约大都会艺术博物馆的展览 Chroma: Ancient Sculpture in Color 把古代雕塑与彩色复原作品并置展示。即使使用完全相同的雕刻形体，色彩也会彻底改变人物的神态、衣服的质感和作品整体的气质。日晒、风化和颜料层脱落使许多古代雕塑只剩极少颜料颗粒——肉眼看不到完整图案，并不意味着每个颗粒都消失了。普通摄影只能记录可见波段，而残存颜料发出的另一种光，可以帮助研究者定位它。"
+            ]
+          },
+          {
+            "heading": {
+              "zh": "02｜四千多年前的人造颜料，藏着一个现代光学秘密",
+              "en": "02 | A 4,000-Year-Old Synthetic Pigment's Optical Secret"
+            },
+            "paragraphs": [
+              "古人使用过一种叫埃及蓝（Egyptian blue）的人工合成颜料，主要发光成分为铜钙硅酸盐晶体 CaCuSi₄O₁₀。石英、含钙材料和含铜材料在高温下反应，形成这种蓝色晶体。它有一项十分特殊的物理性质：吸收部分可见光后，会发出波长集中在约 910 纳米的近红外光。",
+              "普通可见光的波长约为 400–700 纳米。因此，即使这些颜料颗粒正在发光，人眼也看不到它们发出的近红外光。这里必须区分两种完全不同的机制：反射（reflection）是光照在物体上再以原波长返回，平常看到的物体颜色主要与此有关；光致发光（photoluminescence）则是材料吸收光子能量达到激发态，经能量弛豫跃迁回较低能态，从而产生新的特征波长光子。",
+              "回忆高中物理的 E = hc/λ：波长越长，单个光子能量越低。由可见光激发产生约 910 nm 近红外光，正对应较高能量的光子输入与较低能量的光子输出。2009 年的一项材料研究测得，这种晶体的发光峰值约 910 nm，激发态寿命约 107 微秒，发光量子效率达到 10.5%——这让少量残存颜料也能成为极显眼的检测目标。"
+            ],
+            "formulas": [
+              {
+                "expr": "CaCuSi₄O₁₀（埃及蓝） · 激发 400–700 nm → 发射 ≈ 910 nm（E = hc / λ）",
+                "note": {
+                  "zh": "光致发光产生波长更长、单光子能量更低的新近红外光子；2009 年实测激发态寿命 ~107 μs，量子效率 10.5%（Accorsi et al., 2009）。",
+                  "en": "Photoluminescence emits lower-energy ~910 nm NIR photons (Accorsi et al., 2009: ~107 μs lifetime, 10.5% quantum efficiency)."
+                }
+              }
+            ]
+          },
+          {
+            "heading": {
+              "zh": "03｜把看不见的光变成图像：VIL 成像",
+              "en": "03 | Turning Invisible Light Into an Image (VIL)"
+            },
+            "paragraphs": [
+              "研究人员使用一种叫可见光诱导发光成像（VIL，visible-induced luminescence imaging）的技术。简化光路为：不含红外成分的可见光 LED 照射雕塑 → 埃及蓝颗粒吸收能量并发出约 910 nm 近红外光 → 滤光片阻挡所有可见光、仅允许近红外光通过 → 对近红外敏感的相机记录发光位置。",
+              "关键在于主动控制光源与相机的接收波段：光源基本不提供近红外光，相机却主要接收近红外光。这样，普通石材反射的可见光被滤掉，埃及蓝颗粒的特征发光便能在黑色背景上显现为亮点。"
+            ]
+          },
+          {
+            "heading": {
+              "zh": "04｜女神衣服上的秘密",
+              "en": "04 | Hidden Patterns on a Goddess's Drapery"
+            },
+            "paragraphs": [
+              "2023 年，Verri 等人在考古学期刊 Antiquity 发表了对帕特农神庙雕塑的研究，在 11 座山墙雕塑及 1 件饰带人物雕刻上检测到埃及蓝。其中最引人注目的发现之一来自编号 EP L、可能代表女神狄俄涅（Dione）的雕塑。",
+              "对照论文 Figure 5：左边是普通照片里的石雕衣褶，右边的 VIL 亮斑却让研究者辨认出过去难以察觉的织物纹样。结合古希腊陶器上的服饰图案，他们认为女神衣服上原本可能绘有奔跑人物等复杂纹饰。雕刻家先用石头塑造织物的重量、褶皱与质地，画师再用颜色完成图案——雕刻与绘画原本共同创造最终视觉效果。"
+            ]
+          },
+          {
+            "heading": {
+              "zh": "05｜从残存信号到历史色彩的推理距离",
+              "en": "05 | From Pigment Signal to Historic Color"
+            },
+            "paragraphs": [
+              "VIL 图像显示的是某种发光材料的位置，并不直接等于当年人眼看到的具体颜色。大都会博物馆研究一件古埃及哈托尔石柱（Hathor column）时，发现埃及蓝不仅用于浅蓝，还被混入绿色颜料及可能原本呈深蓝色的颜料中；研究者进一步用偏光显微镜分析微量样品，才识别出不同成分的组合。",
+              "从「找到残存颜料」到「恢复原本视觉效果」，中间隔着材料分析与艺术史推断的距离：颜料成分、混合比例、涂层厚度与褪色程度都会改变最终观感。古人发明埃及蓝并非为了两千年后的相机读出画面，但这种材料无意间留下了一条肉眼不可见的信息通道。"
+            ]
+          },
+          {
+            "heading": {
+              "zh": "06｜当历史的褪色成为我们的审美",
+              "en": "06 | When Weathering Becomes an Aesthetic"
+            },
+            "paragraphs": [
+              "彩绘复原并不意味着今天所有人都应当放弃对白色大理石的喜爱。相同的石雕曾经承担的社会功能与后来观看者赋予它的意义可以不同；原始工匠的视觉选择、漫长风化留下的表面、博物馆的陈列方式，共同决定了我们今天如何理解「古典」。眼前洁白、安静的形象，本身已经形成一种独立的现代审美语言。",
+              "由此也能进一步理解保存和修复的选择：作为考古证据，一件原物上极小的色彩颗粒有不可替代的价值，重涂原物可能破坏证据；作为仍在生活中发挥宗教功能的造像，修复或重彩却可能承载维系神圣功能、表达虔敬的文化意义。不同传统的材质、存续与使用方式各有差异，不应简单归为东西方审美对立。展示复制品的好处，正是在不改动原物的前提下让不同解释重新可见。",
+              "光学发现的是材料留下的信号，文化史研究的是这些信号在社会实践中曾经意味着什么。我们尊重白色大理石的美，也承认它不必是古人最初追求的美——两者并不矛盾。"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "label": {
+              "zh": "Verri et al. (2023) Antiquity · Figure 5 原论文普通照与 VIL 实证对照（第 9 页 PDF）",
+              "en": "Verri et al. (2023) Antiquity · Fig. 5 Real Photo vs VIL PDF (p. 9)"
+            },
+            "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9D7277925E339AC98642081CBAAD8794/S0003598X23001308a.pdf/the-goddess-new-clothes-the-carving-and-polychromy-of-the-parthenon-sculptures.pdf#page=9",
+            "isEmpiricalFigure": true
+          },
+          {
+            "label": {
+              "zh": "Verri et al. (2023) · The Goddess' New Clothes（研究全文 DOI）",
+              "en": "Verri et al. (2023) · The Goddess' New Clothes (DOI)"
+            },
+            "url": "https://doi.org/10.15184/aqy.2023.130"
+          },
+          {
+            "label": {
+              "zh": "Met · Chroma: Ancient Sculpture in Color 展览页",
+              "en": "Met · Chroma: Ancient Sculpture in Color"
+            },
+            "url": "https://www.metmuseum.org/exhibitions/chroma"
+          },
+          {
+            "label": {
+              "zh": "Met · Hathor Column 实物、红外与数字复原分析",
+              "en": "Met · Hathor Column Polychromy Study"
+            },
+            "url": "https://www.metmuseum.org/fr/perspectives/hathor-column"
+          },
+          {
+            "label": {
+              "zh": "Verri (2009) · VIL 原始成像方法论文",
+              "en": "Verri (2009) · Original VIL Method Paper"
+            },
+            "url": "https://doi.org/10.1007/s00216-009-2693-0"
+          },
+          {
+            "label": {
+              "zh": "Accorsi et al. (2009) · 埃及蓝 910 nm 发光与量子效率实测",
+              "en": "Accorsi et al. (2009) · Egyptian Blue Luminescence"
+            },
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19503881/"
+          },
+          {
+            "label": {
+              "zh": "Seymour et al. (2020) · 晶体结构与发光机制",
+              "en": "Seymour et al. (2020) · Crystal & Luminescence Mechanism"
+            },
+            "url": "https://doi.org/10.1371/journal.pone.0242549"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "dimension": {
+              "zh": "概念辨析",
+              "en": "Concept"
+            },
+            "question": {
+              "zh": "1. 相机在 910 nm 记录到埃及蓝信号，为什么不能说它只是在反射蓝光？",
+              "en": "1. Why can't the 910 nm Egyptian blue signal be described simply as reflecting blue light?"
+            },
+            "selfThinkHint": {
+              "zh": "先区分：反射回来的是原波长还是新光子？910 nm 在哪个波段？",
+              "en": "Think first: does reflection change wavelength, and what process creates a new 910 nm photon?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "因为材料吸收可见光后产生了新的近红外光子",
+                  "en": "Because the pigment absorbs visible light and emits new near-infrared photons"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "因为滤光片主动给石材染色",
+                  "en": "Because the optical filter actively dyes the marble"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "因为肉眼能看到 910 nm 蓝光",
+                  "en": "Because the human eye can directly see 910 nm blue light"
+                }
+              }
+            ],
+            "correctId": "a",
+            "explain": {
+              "zh": "光致发光涉及材料吸收、激发、弛豫与再次发射新光子；反射与发射是两种不同的物理过程。",
+              "en": "Photoluminescence involves absorption, excitation, relaxation, and emission of new lower-energy photons—distinct from reflection."
+            },
+            "remediation": {
+              "zh": "概念补桥（q1）：回看上方 VIL 光路图，分别标出输入波段（400–700 nm）与输出波段（≈910 nm）。",
+              "en": "Review (q1): Check input (~400–700 nm) vs. emitted output (~910 nm) in the VIL schematic above."
+            }
+          },
+          {
+            "id": "q2",
+            "dimension": {
+              "zh": "机制解释",
+              "en": "Mechanism"
+            },
+            "question": {
+              "zh": "2. 如果光源自身包含大量近红外成分，VIL 图像中的亮斑为何会变得不易解释？",
+              "en": "2. If the light source itself emits strong near-infrared light, why do bright spots in a VIL image become hard to interpret?"
+            },
+            "selfThinkHint": {
+              "zh": "把相机想成只放行近红外的接收器，此时有哪两条光路都会到达相机？",
+              "en": "Picture the camera behind the NIR-pass filter: which two light paths now reach its sensor?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "相机会自动确认所有亮点都是埃及蓝",
+                  "en": "The camera automatically certifies all bright spots as Egyptian blue"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "反射的近红外也会通过滤光片，和颜料自身发光混合",
+                  "en": "Reflected source NIR also passes through the filter and mixes with true pigment emission"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "近红外光不能传播",
+                  "en": "Near-infrared light cannot travel through air"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "控制激发光不含近红外、接收端只放行近红外，才能压制普通反射干扰；含近红外的光源会破坏这种波段分离。",
+              "en": "Keeping excitation free of NIR suppresses surface reflection; an NIR-rich lamp leaks reflected NIR straight through the filter."
+            },
+            "remediation": {
+              "zh": "机制补桥（q2）：把相机看作只收近红外的传感器，追踪「石材反射」与「埃及蓝发射」两条可能抵达它的光路。",
+              "en": "Review (q2): Trace both reflected NIR from stone and emitted NIR from pigment through the filter."
+            }
+          },
+          {
+            "id": "q3",
+            "dimension": {
+              "zh": "迁移应用",
+              "en": "Transfer"
+            },
+            "question": {
+              "zh": "3. 检测到左袖有埃及蓝，而右袖没有信号，能判断右袖从未涂蓝吗？",
+              "en": "3. Egyptian blue is detected on the left sleeve but not the right—can we conclude the right sleeve was never painted blue?"
+            },
+            "selfThinkHint": {
+              "zh": "先拆开三个命题：历史上存在、今天仍残存、在当前条件下被检出。",
+              "en": "Separate three claims: existed in antiquity, survives today, and is detectable under VIL."
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "能，没信号就是没颜料",
+                  "en": "Yes—no signal means no pigment ever existed"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "不能，保存、覆盖、检测条件及混合颜料均可能影响记录",
+                  "en": "No—weathering, covering layers, detection limits, or other blue pigments could all explain absence of signal"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "能，因为所有颜料都在 910 nm 发光",
+                  "en": "Yes—because every ancient pigment glows at 910 nm"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "未检出不能直接证明原本不存在，检出材料也不等于完整配色方案，需结合显微材料分析与艺术史证据。",
+              "en": "Absence of VIL signal is not proof of absence of original color; preservation, over-layers, or non-luminescent pigments all matter."
+            },
+            "remediation": {
+              "zh": "迁移补桥（q3）：分别辨析「历史上存在」「现今仍保存」「能被 VIL 检出」三层推论之间的缺口。",
+              "en": "Review (q3): Distinguish historical presence, physical survival, and VIL detectability."
+            }
+          }
+        ]
+      },
+      {
+        "issueId": "ZPD-ICE-CORE",
+        "topicId": "ice-core",
+        "shortTab": {
+          "zh": "🧊 冰芯与罗马",
+          "en": "🧊 Ice Cores"
+        },
+        "badge": {
+          "zh": "22:00 科学人文小刊 · 环境考古 × 经济史 × 社科方法",
+          "en": "22:00 Science & Social Inquiry · Environmental Archaeology × Economic History"
+        },
+        "title": {
+          "zh": "冰川记得罗马人花过多少钱吗？",
+          "en": "Can Greenland Ice Remember the Roman Economy?"
+        },
+        "subtitle": {
+          "zh": "环境考古 × 经济史 × 社会科学研究方法",
+          "en": "Environmental Archaeology × Economic History × Proxy Inference"
+        },
+        "lede": {
+          "zh": "两千年前的炼银烟尘跨过数千公里封进格陵兰冰层；但 2026 年的新研究发现，罗马帝国早期银币产出代理指标翻倍时，铅污染甚至呈负相关——冰川保存了污染线索，却不直接等于社会财富。",
+          "en": "Roman silver smelting left lead traces thousands of kilometers away in Greenland ice—yet a 2026 study finds higher coin-output proxies paired with lower lead pollution, exposing why proxy variables depend on institutions."
+        },
+        "sourceMeta": {
+          "zh": "2027-01-01 第 010 期本人认可修订版全文（四节完整保留；机制图与回收滑块为教学模拟，实证曲线直链原论文）",
+          "en": "Issue 010 (2027-01-01 approved 4-section revision; mechanism & recycling slider are teaching simulations; empirical curves linked to source papers)"
+        },
+        "linkedCafeRecipeId": "RECIPE-ICE-CORE",
+        "interactiveKind": "ice-core",
+        "introNote": {
+          "zh": "从 2Pb + O₂ → 2PbO 的灰吹冶金，到大气逆问题 Dₜ = Σⱼ sⱼₜEⱼₜ + Bₜ，再到新开采银、既有银回收与铸币量分离——自然保存了痕迹，制度决定了证据的含义。",
+          "en": "From cupellation chemistry (2Pb + O₂ → 2PbO) to the atmospheric inverse problem Dₜ = Σⱼ sⱼₜEⱼₜ + Bₜ and silver recycling—nature preserves traces, while institutions shape what they mean."
+        },
+        "sections": [
+          {
+            "heading": {
+              "zh": "一、一枚罗马银币如何在格陵兰留下痕迹",
+              "en": "I. How a Roman Silver Coin Left Traces in Greenland"
+            },
+            "paragraphs": [
+              "纽约大都会艺术博物馆收藏着一枚屋大维（奥古斯都）的银币（约公元前 29–27 年，罗马共和国末期）。在距离古罗马数千公里的格陵兰冰盖深处，科学家发现了与这种货币背后的金属生产活动有关的化学痕迹。",
+              "留下痕迹的不是铸币本身，而是获取白银的冶金过程。古代银的重要来源之一是含银方铅矿（Galena，PbS）。矿石经过焙烧和冶炼，形成含银的金属铅，再通过灰吹法（Cupellation），利用铅比银更容易氧化的性质分离两种金属。氧化铅被移除，银则得以富集。在高温冶炼过程中，部分含铅物质以烟尘和气溶胶（Aerosol）的形式进入大气，随气流远距离迁移，最终通过降雪等湿沉积或干沉积抵达格陵兰。",
+              "积雪逐年堆积、压实成冰。研究者利用化学成分的季节性变化与已知火山事件留下的沉积标记建立年代序列。冰盖由此成为一座无需人类主动记账的历史档案馆。"
+            ],
+            "formulas": [
+              {
+                "expr": "2Pb + O₂ → 2PbO",
+                "note": {
+                  "zh": "灰吹法（Cupellation）核心氧化分离反应示意：铅先氧化为 PbO 被移除，银随之富集。",
+                  "en": "Core cupellation oxidation reaction separating lead oxide from silver."
+                }
+              }
+            ]
+          },
+          {
+            "heading": {
+              "zh": "二、科学家如何从冰层反推古代经济",
+              "en": "II. Solving an Inverse Problem From Ice Layers"
+            },
+            "paragraphs": [
+              "2018 年，McConnell 等人在《PNAS》发表研究，覆盖公元前 1100 年至公元 800 年，历史覆盖跨度约 1,900 年，包含 21,000+ 次铅及其他化学测量（测量次数并不等于独立年份数量，同一年份可以包含多次测量）。",
+              "研究者区分自然粉尘背景与非背景铅，并利用 FLEXPART 大气输送模型，以 20 世纪现代气象资料估计不同排放地点对格陵兰的影响。这实际上是在求解一个逆问题（Inverse Problem）：科学家能够观测沉积结果，却需要反推不可直接观测的排放活动。不同地点的输送效率并不相同，较近的西欧排放源通常具有更强的影响；而冰芯中的铅浓度还受到积雪量影响。因此，冰芯不是一台均匀覆盖欧洲的排放计量器。",
+              "研究发现，罗马帝国早期的估计铅排放处于较高水平，安东尼瘟疫前后出现明显下降。这与经济史上的繁荣和衰退存在对应关系，但不能直接换算为白银产量或 GDP。"
+            ],
+            "formulas": [
+              {
+                "expr": "Dₜ = Σⱼ sⱼₜ Eⱼₜ + Bₜ",
+                "note": {
+                  "zh": "D 为冰芯沉积、s 为地点 j 至冰芯的输送系数、E 为排放源排放、B 为自然背景（简化逆问题说明，非复刻原模型）。",
+                  "en": "Simplified inverse-problem notation: deposition Dₜ equals summed source emissions weighted by transport sⱼₜ plus background Bₜ."
+                }
+              }
+            ],
+            "stats": [
+              {
+                "value": "约 1,900 年",
+                "label": {
+                  "zh": "PNAS 2018 历史覆盖跨度（前 1100–公元 800）",
+                  "en": "PNAS 2018 span (1100 BCE–800 CE)"
+                }
+              },
+              {
+                "value": "21,000+",
+                "label": {
+                  "zh": "铅及其他化学测量次数（非独立年份数）",
+                  "en": "Chemical measurements (not unique years)"
+                }
+              }
+            ]
+          },
+          {
+            "heading": {
+              "zh": "三、2026 年的新发现：银币越多，污染反而越少",
+              "en": "III. A 2026 Twist: More Silver Coins, Lower Lead Pollution"
+            },
+            "paragraphs": [
+              "2026 年，Oddo、Traverso 与 Verboven 将观察范围缩小至公元前 27 年至公元 180 年，对罗马帝国早期的年度记录进行统计分析，发现夏季温度、铸币代理指标和战争等变量合计能够解释约四分之一的铅污染波动。其中一个结果尤其值得注意：银币产出代理指标翻倍（2×）时，相关的铅污染变化约 −0.16 SD（标准差）。这是统计关联结果，不代表因果效应。",
+              "这并不必然推翻 2018 年的研究。前者关注特定历史时期内部的年度波动，后者关注更长历史尺度上的变化，两种关系完全可能同时成立。铅本身也是广泛用于建筑、管道等领域的工业材料；2026 年研究者在假定灰吹与初炼排放率分别为 10% 和 5% 的模型中，估计炼银相关的灰吹过程可能只贡献约 30%–40% 的总排放（这是模型估计，而非直接测量）。",
+              "更重要的是，新开采的白银、社会已经持有的白银，以及每年铸造的银币，是三个不同的经济变量。政府面临财政压力时，可以将旧币回炉，也可以通过贬铸（Debasement）降低单枚货币的含银量，从而减少对新银的需求。2023 年的独立考古研究也为古代金属回收提供了研究依据。不过，这些仍是解释上述统计结果的候选机制，2026 年的研究并未证明究竟是哪一种机制在起决定作用。"
+            ],
+            "callout": {
+              "title": {
+                "zh": "Oddo et al. (2026) 统计关联摘要（非因果效应 · 非逐年实测曲线）",
+                "en": "Oddo et al. (2026) Statistical Association (Not Causal · No Fabricated Curve)"
+              },
+              "text": {
+                "zh": "银币产出代理指标 2 倍 → 相关铅污染变化约 −0.16 SD（公元前 27–公元 180 年年度样本；模型估计炼银灰吹约占总铅排放 30%–40%）。",
+                "en": "2× coin-output proxy ↔ approx. −0.16 SD associated lead pollution change (27 BCE–180 CE annual panel; statistical correlation, not causal proof)."
+              }
+            }
+          },
+          {
+            "heading": {
+              "zh": "四、自然保存了证据，制度决定了证据的含义",
+              "en": "IV. Nature Preserves Traces; Institutions Define Their Meaning"
+            },
+            "paragraphs": [
+              "社会科学经常借助代理变量（Proxy Variable）研究难以直接观测的现象，例如利用夜间灯光估计经济活动，利用专利数量衡量创新，利用冰芯铅污染重建古代经济史。代理变量之所以有效，不是因为它与研究对象天然等价，而是因为两者之间存在一条相对稳定的生成机制。",
+              "当冶金技术、金属回收体系、货币制度发生变化，这条联系也会改变。现代经济脱碳同样如此：过去，碳排放增长可能伴随经济增长；清洁能源普及之后，经济仍然可以增长，而碳排放未必同步上升。因此，社会科学不仅需要寻找能够测量历史的指标，还需要研究指标与历史之间的联系是如何形成、维持乃至改变的。",
+              "冰川记得罗马人排放过多少铅，却不直接记得他们创造过多少财富。自然保存了历史的痕迹，而理解这些痕迹，仍然需要理解人类的技术与制度。"
+            ]
+          }
+        ],
+        "references": [
+          {
+            "label": {
+              "zh": "McConnell et al. (2018) PNAS · Figure 3 原始历史铅排放序列 PDF（第 4 页）",
+              "en": "McConnell et al. (2018) PNAS · Fig. 3 Original Historical Series PDF (p. 4)"
+            },
+            "url": "https://archaia.yale.edu/sites/default/files/files/McConnell%20Lead%202018.pdf#page=4",
+            "isEmpiricalFigure": true
+          },
+          {
+            "label": {
+              "zh": "McConnell et al. (2018), PNAS · 正式论文 DOI",
+              "en": "McConnell et al. (2018), PNAS (DOI)"
+            },
+            "url": "https://doi.org/10.1073/pnas.1721818115"
+          },
+          {
+            "label": {
+              "zh": "Oddo, Traverso & Verboven (2026), Explorations in Economic History",
+              "en": "Oddo, Traverso & Verboven (2026), Explorations in Economic History"
+            },
+            "url": "https://doi.org/10.1016/j.eeh.2026.101765"
+          },
+          {
+            "label": {
+              "zh": "2023 年考古金属回收独立研究（Archaeol. Anthropol. Sci.）",
+              "en": "2023 Archaeological Metal Recycling Study (DOI)"
+            },
+            "url": "https://doi.org/10.1007/s12520-023-01854-w"
+          },
+          {
+            "label": {
+              "zh": "Met · 屋大维（奥古斯都）银币馆藏原页（08.170.89）",
+              "en": "Met · Silver Denarius of Octavian (08.170.89)"
+            },
+            "url": "https://www.metmuseum.org/art/collection/search/248037"
+          }
+        ],
+        "quiz": [
+          {
+            "id": "q1",
+            "dimension": {
+              "zh": "概念辨析",
+              "en": "Concept"
+            },
+            "question": {
+              "zh": "1. 为什么格陵兰冰芯里的铅浓度不能直接当作古代 GDP 读数？",
+              "en": "1. Why can't lead concentration in Greenland ice be read directly as ancient GDP?"
+            },
+            "selfThinkHint": {
+              "zh": "从矿炉到冰芯中间经过了哪些环节？它和整体经济之间靠什么连接？",
+              "en": "Think first: what physical steps sit between furnace and ice, and what connects them to the economy?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "铅浓度就是 GDP，只差计量单位",
+                  "en": "Lead concentration is GDP—only the unit differs"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "它是排放、输送、沉积与背景的共同结果；与经济活动的联系依赖生成机制",
+                  "en": "It reflects emissions, transport, deposition, and background; its link to the economy depends on a shifting generating mechanism"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "因为冰层没有化学记录",
+                  "en": "Because ice sheets preserve no chemical records"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "冰芯反映可观测的环境痕迹；由此估计经济活动需要大气传输模型、矿业结构与其他史料，并非直接读出 GDP。",
+              "en": "Ice cores preserve environmental traces; inferring economic activity requires transport modeling, metallurgy context, and independent historical evidence."
+            },
+            "remediation": {
+              "zh": "概念补桥（q1）：回看「排放 → 大气输送 → 沉积 + 背景」机制图与逆问题公式，标出影响沉积的非经济因素。",
+              "en": "Review (q1): Revisit the emission → transport → deposition + background diagram and inverse-problem equation."
+            }
+          },
+          {
+            "id": "q2",
+            "dimension": {
+              "zh": "机制解释",
+              "en": "Mechanism"
+            },
+            "question": {
+              "zh": "2. 保持铸币量和单枚含银量固定，若旧银回收比例提高，为什么新增银需求会改变？",
+              "en": "2. Holding coin output and silver content per coin fixed, why does raising the old-silver recycling share change newly mined silver demand?"
+            },
+            "selfThinkHint": {
+              "zh": "区分存量回炉与新开采流量；再用上方滑块试着把旧银占比从 20% 拖到 70%。",
+              "en": "Separate recycled stock from newly mined flow; test the recycling slider above."
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "已有银替代部分新采银，新增需求下降",
+                  "en": "Recycled stock substitutes for newly mined silver, lowering new-silver demand"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "所有旧银必须先成为新开采银",
+                  "en": "All old silver must first be mined anew"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "铸币量不变所以新增银来源必然不变",
+                  "en": "Fixed coin output forces newly mined silver demand to stay constant"
+                }
+              }
+            ],
+            "correctId": "a",
+            "explain": {
+              "zh": "存量、回收流量与新开采流量是不同经济变量；回收占比提高会降低新银需求，但仍不能仅凭单一滑块直接推断真实铅排放。",
+              "en": "Existing stock, recycled flow, and newly mined flow are distinct variables; higher recycling lowers new-silver demand (still not a direct emissions forecast)."
+            },
+            "remediation": {
+              "zh": "机制补桥（q2）：拖动上方「既有白银占比」滑块，保持总铸币用银 100 单位不变，观察新增开采银与旧银份额此消彼长。",
+              "en": "Review (q2): Slide the recycled-silver share above while total coin silver stays fixed at 100 units."
+            }
+          },
+          {
+            "id": "q3",
+            "dimension": {
+              "zh": "迁移应用",
+              "en": "Transfer"
+            },
+            "question": {
+              "zh": "3. 两个冰芯在同一时期记录出相反趋势，优先怎样查明原因？",
+              "en": "3. Two ice cores show opposite trends over the same historical period—what is the soundest first step?"
+            },
+            "selfThinkHint": {
+              "zh": "回到逆问题：为什么同一历史现实可能在不同地点留下不同记录？",
+              "en": "Recall the inverse problem: why can one historical reality produce divergent records across cores?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "zh": "只保留支持原假说的一个冰芯",
+                  "en": "Keep only the core that supports the original hypothesis"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "zh": "核对年代、气象输送、积雪与污染源，再比较独立经济史料",
+                  "en": "Cross-check dating, atmospheric transport, snow accumulation, and source regions against independent historical records"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "zh": "直接取平均就能消除所有偏差",
+                  "en": "Average both cores to automatically cancel every bias"
+                }
+              }
+            ],
+            "correctId": "b",
+            "explain": {
+              "zh": "记录差异可能源于不同排放源与传输路径、年代对齐偏差或积雪量变化，必须结合物理模型与独立史料识别。",
+              "en": "Divergent cores may reflect different source regions, transport winds, accumulation rates, or chronology offsets—requiring independent cross-checks."
+            },
+            "remediation": {
+              "zh": "迁移补桥（q3）：回忆逆问题 Dₜ = Σ sⱼₜEⱼₜ + Bₜ：不同原因可产生相似沉积，同一历史时期在不同位置也可能留下相反趋势。",
+              "en": "Review (q3): Revisit Dₜ = Σ sⱼₜEⱼₜ + Bₜ—transport paths and source weights vary across core sites."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "weeklyReview": {
+    "badge": {
+      "zh": "周日归档复盘 · 本次试玩与只读样例分离",
+      "en": "Weekly Review · Live Session vs Read-Only Sample"
+    },
+    "title": {
+      "zh": "周日归档与复盘箱",
+      "en": "Sunday Archive & Review Box"
+    },
+    "contrast": {
+      "before": {
+        "zh": "以前：周报像打卡交作业，漏做就焦虑",
+        "en": "Before: Weekly checklists felt like homework"
+      },
+      "after": {
+        "zh": "现在：只认你本轮真实操作——未答不升阶、点开不算练过，另附完整一周只读样例",
+        "en": "Now: Tracks only your real session actions—no false upgrades, plus a separate read-only sample week"
+      }
+    },
+    "sampleWeek": {
+      "notice": {
+        "zh": "以下是一份预设的「完整一周只读示例」，仅供查看复盘样式，绝不改写你的「本次试玩」记录。",
+        "en": "Read-only preset sample week for reference only—never modifies your live session state."
+      },
+      "items": [
+        {
+          "id": "sw1",
+          "title": {
+            "zh": "精读 10 页（虚构示例任务）",
+            "en": "Read 10 pages (fictional sample)"
+          },
+          "status": "confirmed"
+        },
+        {
+          "id": "sw2",
+          "title": {
+            "zh": "项目材料整理（虚构示例任务）",
+            "en": "Organize notes (fictional sample)"
+          },
+          "status": "pending_review"
+        },
+        {
+          "id": "sw3",
+          "title": {
+            "zh": "冰芯与罗马经济夜读 + 自确认口语复盘（虚构示例）",
+            "en": "Ice Cores brief + self-confirmed speaking review (sample)"
+          },
+          "status": "confirmed"
+        }
+      ],
+      "nextWeekFocus": {
+        "mainTask": {
+          "zh": "示例下周主任务：完成下一章阅读 + 1 页结构笔记",
+          "en": "Sample main task: Finish next chapter + 1-page outline"
+        },
+        "friction": {
+          "zh": "示例识别卡点：10:30 易被打断 → 下周保留 09:00 专注档",
+          "en": "Sample friction: 10:30 noise → protect 09:00 focus slot"
+        }
+      },
+      "microChecks": [
+        {
+          "id": "mc1",
+          "prompt": {
+            "zh": "回顾 1（冰芯与罗马）：「逆问题」和「代理变量」英文怎么说？",
+            "en": "Check 1 (Ice Cores): English terms for '逆问题' & '代理变量'?"
+          },
+          "answer": "inverse problem · proxy variable"
+        },
+        {
+          "id": "mc2",
+          "prompt": {
+            "zh": "回顾 2（腕表机制）：擒纵叉来回摆动，为何擒纵轮总体单向前进？",
+            "en": "Check 2 (Watch): Why does the escape wheel advance unidirectionally while the pallet fork oscillates?"
+          },
+          "answer": "叉瓦交替锁止与释放，发条扭矩保持擒纵轮总体单向推进，并非由擒纵叉反向驱动。"
+        }
+      ]
+    }
+  },
+  "proofOfWork": {
+    "title": {
+      "zh": "▶ 邮局说明 · 真实工作流与站内样例边界",
+      "en": "▶ Daily Post Notes · Actual Workflow vs Scripted Demo"
+    },
+    "summary": {
+      "zh": "现实中个人流程已运行晨检、天气、ZPD 夜读与周复盘；站内每日邮局保留虚构日程样例，并升级展示三期真实沉淀的科学人文小刊（腕表 / 雕塑 / 冰芯）。本页纯静态运行，不连接实时 AI、不读取日历、不发送真实邮件。",
+      "en": "Actual personal workflow runs check-in, weather, nightly ZPD reading, and weekly reviews; this site pairs a local scripted schedule with 3 upgraded ZPD essays (Watch / Sculpture / Ice Cores)—100% static with no live AI, calendar access, or real email."
+    },
+    "realRecord": {
+      "zh": "数据与证据边界：三期 ZPD 小刊注明原稿日期与教学模拟边界，实证曲线直链原始论文，两幅实物图取自大都会博物馆 Public Domain 馆藏。所有答题与练习确认仅保存在当前浏览器内存，绝不上传或虚报掌握。",
+      "en": "Evidence & privacy boundaries: all 3 ZPD issues label teaching simulations vs. cited primary papers and Met Public Domain artifacts. Quiz and practice states stay strictly local in memory with zero tracking."
+    }
+  }
+}

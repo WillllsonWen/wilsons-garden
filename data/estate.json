@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "updatedAt": "2026-12-31",
+  "version": "2.0.0",
+  "updatedAt": "2027-01-02",
   "world": {
     "id": "wilsons-estate",
     "width": 960,
@@ -8,17 +8,17 @@
     "spawn": { "x": 472, "y": 356 },
     "name": { "zh": "Wilson's Garden · 电子花园", "en": "Wilson's Garden" },
     "subtitle": {
-      "zh": "走一走我的像素电子花园，推门走进日常在用的小空间",
-      "en": "Stroll through my pixel garden and step inside open spaces"
+      "zh": "走一走我的像素电子花园，推门走进语言咖啡馆与每日邮局",
+      "en": "Stroll through my pixel garden and step inside Language Café & Daily Post"
     },
     "controlsHint": {
       "desktop": {
-        "zh": "WASD / 方向键自由走动 · 点击地面或门牌前往 · 走进语言咖啡馆体验",
-        "en": "WASD / Arrows to walk · Click ground or signs · Step into Language Café"
+        "zh": "WASD / 方向键自由走动 · 点击地面或门牌前往 · 走进已开放的 2 处空间体验",
+        "en": "WASD / Arrows to walk · Click ground or signs · Step into the 2 open spaces"
       },
       "mobile": {
-        "zh": "点按地面或门牌走动 · 走进语言咖啡馆体验",
-        "en": "Tap ground or signs to walk · Step into Language Café"
+        "zh": "点按地面或门牌走动 · 走进已开放的 2 处空间体验",
+        "en": "Tap ground or signs to walk · Enter either of the 2 open spaces"
       }
     }
   },
@@ -134,7 +134,7 @@
     {
       "id": "life-os",
       "sceneId": "daily-post",
-      "access": { "status": "locked" },
+      "access": { "status": "open" },
       "name": { "zh": "每日邮局", "en": "Daily Post" },
       "x": 726,
       "y": 430,
@@ -157,8 +157,8 @@
       "y": 298,
       "title": { "zh": "花园路牌 · 欢迎来到 Wilson's Garden", "en": "Garden Signpost · Welcome to Wilson's Garden" },
       "text": {
-        "zh": "目前电子花园已开放「语言咖啡馆」：向东走上门垫或点击门牌即可进门，体验日常英语口语如何整理成三套咖啡配方与复习卡。其余小屋暂未开放，将陆续布展。",
-        "en": "Language Café is currently open: walk east onto the welcome mat or click its sign to explore how everyday English chats become structured scripts and review cards. Other cottages remain closed for now."
+        "zh": "花园目前已开放 2 处交互空间：语言咖啡馆（东）与每日邮局（东南）。走上门垫或点击门牌即可进门体验预写工作流示例；其余小屋暂作花园景致，待后续开放。",
+        "en": "Two interactive spaces are currently open: Language Café (east) and Daily Post (southeast). Step onto a welcome mat or click either sign to explore scripted workflow demos; other cottages remain closed for now."
       }
     }
   ]

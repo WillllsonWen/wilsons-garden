@@ -1,11 +1,14 @@
 {
-  "version": "1.2.0",
-  "updatedAt": "2026-12-31",
+  "version": "2.0.0",
+  "updatedAt": "2027-01-02",
   "spaces": [
     {
       "id": "language",
       "accent": "#C7871A",
-      "name": { "zh": "语言咖啡馆", "en": "Language Café" },
+      "name": {
+        "zh": "语言咖啡馆",
+        "en": "Language Café"
+      },
       "subtitle": {
         "zh": "将自然口语练习整理成口述稿、逐轮改写与同源复习卡。",
         "en": "Turns natural speaking practice into scripts, turn-by-turn refinements and story-linked review cards."
@@ -20,15 +23,89 @@
       },
       "items": [
         {
-          "title": { "zh": "口语故事库 · Story Corpus", "en": "Story Corpus" },
+          "title": {
+            "zh": "口语故事库 · Story Corpus",
+            "en": "Story Corpus"
+          },
           "tagline": {
             "zh": "把自然英语对话整理成完整口述稿、逐轮改写、题型切入与同源复习卡。",
             "en": "Organizes natural speaking chats into scripts, turn-by-turn edits, prompt cuts, and story-linked review cards."
           },
           "features": [
-            { "zh": "临窗聊天桌：先自然聊完感兴趣的话题（机械表 / GPS / 冬至），不被中途打断", "en": "Uninterrupted topic chats (watches, GPS, solstice) before post-session review" },
-            { "zh": "吧台配方墙：展示完整口述稿、逐轮地道改写与同源表达清单", "en": "Presents full spoken scripts, turn-by-turn edits, and anchored phrases" },
-            { "zh": "点心柜与豆罐架：一段真实素材按不同题型切出开口，支持随时翻卡复习", "en": "Reframes one real story across speaking prompts with pocket flip cards" }
+            {
+              "zh": "临窗聊天桌：精选三期不同体裁话题（腕表工程 / 冰芯学术口语 / 冬至节气叙事）",
+              "en": "3 genres at the Window Table: Watch engineering, Ice-Core academic speaking & Winter Solstice storytelling"
+            },
+            {
+              "zh": "吧台配方墙：展示完整口述稿、真实逐轮纠错，其中腕表与冰芯和每日邮局 ZPD 同主题呼应",
+              "en": "Full scripts & authentic turn-by-turn edits; Watch and Ice Cores share themes with Daily Post ZPD"
+            },
+            {
+              "zh": "点心柜与豆罐架：5 颗精选表达豆速翻 + 腕表/冰芯可展开 26–28 条标注来源的真实表达库",
+              "en": "Prompt cuts, 5 quick-flip beans + expandable 26–28 term source-labeled archives for Watch & Ice Cores"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life-os",
+      "accent": "#245547",
+      "name": {
+        "zh": "每日邮局",
+        "en": "Daily Post"
+      },
+      "subtitle": {
+        "zh": "先确认日程变动，再提供天气穿衣、词卡与每日科学探索，按真实反馈复盘。",
+        "en": "Checks for changes before planning, delivers weather and outfit suggestions, review cards and daily science explorations, then reflects on actual feedback."
+      },
+      "workflowStatus": {
+        "zh": "真实工作流：现实中已运行晨检、天气、夜读与周复盘",
+        "en": "Actual workflow: running morning check-in, weather, night read & weekly review"
+      },
+      "siteDemoStatus": {
+        "zh": "预写示例：站内为虚构日程与教学样例；邮箱简报为拟支持入口，不读日历或发信",
+        "en": "Scripted example: fictional schedule & teaching sample; email newsletter is planned only"
+      },
+      "items": [
+        {
+          "title": {
+            "zh": "08:00 晨检与 17:00 气象选衣",
+            "en": "08:00 Check-In & 17:00 Outfit"
+          },
+          "tagline": {
+            "zh": "先发选择题确认变动再重排（未回复仅保底），并按次日温差提供叠穿参考。",
+            "en": "Confirms changes before rescheduling (fallback if silent) and sends next-day layering palettes."
+          },
+          "features": [
+            {
+              "zh": "08:00 晨检分拣：先问变化再顺移冲突时段，不替人擅自拍板",
+              "en": "08:00 confirm-first rescheduling without assuming consent"
+            },
+            {
+              "zh": "17:00 气象选衣：两套低饱和叠穿示意，可选传统配色可随时关闭",
+              "en": "17:00 layered outfit visuals with a toggleable cultural color note"
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "22:00 ZPD 探索 × 08:05 回寄词卡 × 周日复盘",
+            "en": "22:00 ZPD × 08:05 Cards × Weekly Review"
+          },
+          "tagline": {
+            "zh": "用单一机制讲透问题并做 3 维检验，联动咖啡馆同源词卡，周日按本次实绩复盘。",
+            "en": "Single-mechanism brief with 3-dim checks linked to Café phrases and honest session-based review."
+          },
+          "features": [
+            {
+              "zh": "三期科学人文 ZPD 小刊（腕表 / 古典雕塑 / 冰芯与罗马）：连贯叙事、交互机制图、3 题深度自测与 ~15 条术语",
+              "en": "3 narrative ZPD issues (Watch / Sculpture / Ice Cores) with interactive visuals, 3-dim checks & ~15 terms"
+            },
+            {
+              "zh": "严格隔离「本次试玩」与「完整一周示例」，按期分话题记录，打开卡片绝不自动算已练习",
+              "en": "Per-issue & per-topic isolation between live session and sample week; viewing never fakes practice"
+            }
           ]
         }
       ]
@@ -36,7 +113,10 @@
     {
       "id": "legal",
       "accent": "#B85541",
-      "name": { "zh": "模拟法庭", "en": "Moot Court" },
+      "name": {
+        "zh": "模拟法庭",
+        "en": "Moot Court"
+      },
       "subtitle": {
         "zh": "以合成案卷演示书证交叉核对和以请求权基础为线索的规范分析。",
         "en": "Demonstrates evidence reconciliation and claim-based legal analysis using synthetic case files."
@@ -51,66 +131,43 @@
       },
       "items": [
         {
-          "title": { "zh": "新旧凭证交叉核对", "en": "Evidence Reconciliation" },
+          "title": {
+            "zh": "新旧凭证交叉核对",
+            "en": "Evidence Reconciliation"
+          },
           "tagline": {
             "zh": "对照既有费用附表与新增凭证，辅助识别重复项、新增候选项与金额差异。",
             "en": "Cross-checks new receipts against prior schedules to isolate duplicates, additions & amount conflicts."
           },
           "features": [
-            { "zh": "逐笔核对日期、票号、项目与金额，先做结构化比对与差异标红", "en": "Matches receipt IDs, dates, items, and amounts with explicit discrepancy flags" },
-            { "zh": "严格区分“事实比对 / 原件复核 / 律师归责”三层边界，不越权定性", "en": "Separates factual matching, original-document checks, and counsel attribution" }
+            {
+              "zh": "逐笔核对日期、票号、项目与金额，先做结构化比对与差异标红",
+              "en": "Matches receipt IDs, dates, items, and amounts with explicit discrepancy flags"
+            },
+            {
+              "zh": "严格区分“事实比对 / 原件复核 / 律师归责”三层边界，不越权定性",
+              "en": "Separates factual matching, original-document checks, and counsel attribution"
+            }
           ]
         },
         {
-          "title": { "zh": "请求权基础与规范分析演练", "en": "Claim-Basis Legal Analysis" },
+          "title": {
+            "zh": "请求权基础与规范分析演练",
+            "en": "Claim-Basis Legal Analysis"
+          },
           "tagline": {
             "zh": "以合成案卷梳理规范位阶、规范保护目的与程序举证衔接，辅助答辩追问演练。",
             "en": "Maps norm hierarchy, protective purpose, and evidentiary framing using synthetic scenarios."
           },
           "features": [
-            { "zh": "按交易角色拆解平台与经营者责任边界，将争点与待证事实缺口分开呈列", "en": "Separates disputed legal issues from factual gaps across platform transaction roles" },
-            { "zh": "结合公开法源与模拟追问清单进行中英试讲演练", "en": "Pairs public statute references with structured Q&A rehearsal drills" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "life-os",
-      "accent": "#466875",
-      "name": { "zh": "每日邮局", "en": "Daily Post" },
-      "subtitle": {
-        "zh": "先确认日程变动，再提供天气穿衣、词卡与每日科学探索，按真实反馈复盘。",
-        "en": "Checks for changes before planning, delivers weather and outfit suggestions, review cards and daily science explorations, then reflects on actual feedback."
-      },
-      "workflowStatus": {
-        "zh": "真实工作流：现实中已运行晨检、天气、夜读与周复盘",
-        "en": "Actual workflow: running morning check-in, weather, night read & weekly review"
-      },
-      "siteDemoStatus": {
-        "zh": "即将开放：室内交互场景暂未上线，届时仅使用虚构日程与教学样例",
-        "en": "Coming soon: interior demo not yet published; will use fictional schedule samples only"
-      },
-      "items": [
-        {
-          "title": { "zh": "确认优先的早晚定时简报", "en": "Confirm-First Daily Dispatches" },
-          "tagline": {
-            "zh": "固定时段聚合日程微调、天气穿衣与口语复习卡，遇到变动先确认再重排。",
-            "en": "Bundles rescheduling, weather layering, and speaking review cards with confirm-first planning."
-          },
-          "features": [
-            { "zh": "晨检先问变化再顺移冲突时段，未回复仅保留底线不擅自重排", "en": "Confirms changes before shifting conflicts; keeps baseline intact if unanswered" },
-            { "zh": "傍晚推送次日温差叠穿建议，减少跨 App 重复查天气与备忘", "en": "Sends next-day layering suggestions without daily app-hopping" }
-          ]
-        },
-        {
-          "title": { "zh": "每日科学探索与反馈复盘", "en": "Daily Science Brief & Feedback Loop" },
-          "tagline": {
-            "zh": "每晚讲透一个具体机制并配 3 维检验，联动咖啡馆同源词卡，周末按真实反馈复盘。",
-            "en": "Single-mechanism nightly briefs with 3-dimension checks linked to Café review cards."
-          },
-          "features": [
-            { "zh": "聚焦具体原理（如机械表传动、GPS 测距）与概念/推理/迁移 3 题检验", "en": "Unpacks concrete mechanisms with Concept/Reasoning/Transfer self-checks" },
-            { "zh": "按实际答对与复习反馈调整后续深度，不虚报已掌握", "en": "Adapts future depth strictly from real responses without faking mastery" }
+            {
+              "zh": "按交易角色拆解平台与经营者责任边界，将争点与待证事实缺口分开呈列",
+              "en": "Separates disputed legal issues from factual gaps across platform transaction roles"
+            },
+            {
+              "zh": "结合公开法源与模拟追问清单进行中英试讲演练",
+              "en": "Pairs public statute references with structured Q&A rehearsal drills"
+            }
           ]
         }
       ]
@@ -118,7 +175,10 @@
     {
       "id": "ai-engineering",
       "accent": "#3B4CCA",
-      "name": { "zh": "盲测工坊", "en": "Blind-Test Studio" },
+      "name": {
+        "zh": "盲测工坊",
+        "en": "Blind-Test Studio"
+      },
       "subtitle": {
         "zh": "拟支持匿名并排比较两份回答。",
         "en": "Planned: compare two anonymized responses side by side."
@@ -133,14 +193,23 @@
       },
       "items": [
         {
-          "title": { "zh": "AI 回答匿名对比（拟支持）", "en": "Anonymous Answer Comparison (Planned)" },
+          "title": {
+            "zh": "AI 回答匿名对比（拟支持）",
+            "en": "Anonymous Answer Comparison (Planned)"
+          },
           "tagline": {
             "zh": "拟支持隐去来源标签并排展示两份同题回答，按可读性与完整度比较后再揭晓差异。",
             "en": "Planned side-by-side comparison of two unlabeled answers before revealing specific differences."
           },
           "features": [
-            { "zh": "拟支持匿名双栏阅读，减少先入为主的标签影响", "en": "Planned unlabeled side-by-side view to reduce label bias" },
-            { "zh": "拟支持分项比较、平局或暂不判断，不公开私人题库与研究细节", "en": "Planned per-dimension comparison with tie/skip options; private benchmarks remain off-site" }
+            {
+              "zh": "拟支持匿名双栏阅读，减少先入为主的标签影响",
+              "en": "Planned unlabeled side-by-side view to reduce label bias"
+            },
+            {
+              "zh": "拟支持分项比较、平局或暂不判断，不公开私人题库与研究细节",
+              "en": "Planned per-dimension comparison with tie/skip options; private benchmarks remain off-site"
+            }
           ]
         }
       ]

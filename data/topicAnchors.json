@@ -1,0 +1,1315 @@
+{
+  "version": "2.0.0",
+  "updatedAt": "2027-01-02",
+  "topics": {
+    "watch": {
+      "topicId": "watch",
+      "bidirectional": true,
+      "zpdIssueId": "ZPD-WATCH",
+      "cafeRecipeId": "RECIPE-WATCH",
+      "shortTitle": {
+        "zh": "腕表机械",
+        "en": "Watch"
+      },
+      "fullTitle": {
+        "zh": "腕表机械原理 · 1.75 mm 超薄结构",
+        "en": "Ultra-Thin Mechanical Watch Principles"
+      },
+      "visualSvg": "./assets/media/watch_mechanism.svg",
+      "visualKind": "teaching_simulation",
+      "visualCaption": {
+        "zh": "原创教学示意：发条盒 → 轮系 → 擒纵机构 ⇄ 摆轮游丝（轮系驱动显示）；非特定机芯剖面或实测数据。",
+        "en": "Original teaching schematic: Barrel → Gear Train → Escapement ⇄ Balance & Hairspring (train drives hands); not a measured movement cross-section."
+      },
+      "terms": [
+        {
+          "id": "watch-01-structural-design",
+          "en": "structural design",
+          "zh": "结构设计",
+          "example": "The structural design is deliberately different.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-02-be-unfamiliar-with-techn",
+          "en": "be unfamiliar with technical terms",
+          "zh": "不熟悉专业术语",
+          "example": "I was unfamiliar with the technical terms.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-03-an-animated-schematic",
+          "en": "an animated schematic",
+          "zh": "动态原理图",
+          "example": "An animated schematic helped me understand.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-04-wind-a-mechanical-watch",
+          "en": "wind a mechanical watch",
+          "zh": "给机械表上链",
+          "example": "You wind a mechanical watch to store energy.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-05-mainspring",
+          "en": "mainspring",
+          "zh": "主发条",
+          "example": "The mainspring stores energy.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-06-barrel",
+          "en": "barrel",
+          "zh": "发条盒",
+          "example": "The barrel houses the mainspring.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-07-power-reserve",
+          "en": "power reserve",
+          "zh": "动力储备",
+          "example": "The watch has a power reserve.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-08-gear-train",
+          "en": "gear train",
+          "zh": "传动轮系",
+          "example": "The gear train transmits motion.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-09-driving-gear",
+          "en": "driving gear",
+          "zh": "主动齿轮",
+          "example": "The driving gear turns a smaller gear.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-10-driven-gear",
+          "en": "driven gear",
+          "zh": "从动齿轮",
+          "example": "A driven gear can rotate at a different speed.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-11-gear-ratio",
+          "en": "gear ratio",
+          "zh": "齿轮传动比",
+          "example": "The gear ratio determines relative speeds.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true,
+          "alias": "transmission ratio"
+        },
+        {
+          "id": "watch-12-rotational-speed-and-tor",
+          "en": "rotational speed and torque",
+          "zh": "转速与扭矩",
+          "example": "Gears trade rotational speed against torque.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-13-energy-loss-due-to-frict",
+          "en": "energy loss due to friction",
+          "zh": "摩擦造成的能量损失",
+          "example": "Lubrication can reduce energy loss due to friction.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-14-escape-wheel",
+          "en": "escape wheel",
+          "zh": "擒纵轮",
+          "example": "The escape wheel advances intermittently.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-15-escapement",
+          "en": "escapement",
+          "zh": "擒纵机构",
+          "example": "The escapement regulates energy release.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-16-pallet-fork",
+          "en": "pallet fork",
+          "zh": "擒纵叉",
+          "example": "The pallet fork oscillates.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-17-pallet-stone",
+          "en": "pallet stone",
+          "zh": "叉瓦",
+          "example": "Two pallet stones regulate the escape wheel.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual_split",
+          "sourceLabel": {
+            "zh": "真实归档表达（成对词拆分）",
+            "en": "Archived speaking expression (split pair)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-18-oscillate-back-and-forth",
+          "en": "oscillate back and forth",
+          "zh": "来回振荡",
+          "example": "The balance wheel oscillates back and forth.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-19-alternately-lock-and-rel",
+          "en": "alternately lock and release",
+          "zh": "交替锁止与释放",
+          "example": "The pallet stones alternately lock and release the teeth.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-20-deliver-a-tiny-impulse",
+          "en": "deliver a tiny impulse",
+          "zh": "传递微小冲量",
+          "example": "The escape wheel delivers a tiny impulse through the fork.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-21-regulate-the-release-of-",
+          "en": "regulate the release of energy",
+          "zh": "调节能量释放",
+          "example": "An escapement regulates the release of energy.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-22-maintain-precise-clearan",
+          "en": "maintain precise clearances",
+          "zh": "保持精确间隙",
+          "example": "Ultra-thin designs must maintain precise clearances.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-23-flexural-rigidity",
+          "en": "flexural rigidity",
+          "zh": "抗弯刚度",
+          "example": "Flexural rigidity varies with thickness.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-24-shock-resistance",
+          "en": "shock resistance",
+          "zh": "抗冲击能力",
+          "example": "Thickness does not alone determine shock resistance.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-25-balance-wheel",
+          "en": "balance wheel",
+          "zh": "摆轮",
+          "example": "The balance wheel oscillates.",
+          "exampleKind": "review_example",
+          "sourceKind": "script_extract",
+          "sourceLabel": {
+            "zh": "完整练习稿提取",
+            "en": "Extracted from polished script"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-26-hairspring",
+          "en": "hairspring",
+          "zh": "游丝",
+          "example": "A hairspring provides a restoring torque.",
+          "exampleKind": "review_example",
+          "sourceKind": "script_extract",
+          "sourceLabel": {
+            "zh": "完整练习稿提取",
+            "en": "Extracted from polished script"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-27-mainplate",
+          "en": "mainplate",
+          "zh": "主夹板",
+          "example": "The mainplate positions components.",
+          "exampleKind": "review_example",
+          "sourceKind": "script_extract",
+          "sourceLabel": {
+            "zh": "完整练习稿提取",
+            "en": "Extracted from polished script"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "watch-28-spread-components-out",
+          "en": "spread components out",
+          "zh": "横向分布部件",
+          "example": "Engineers spread components out across a wider surface.",
+          "exampleKind": "review_example",
+          "sourceKind": "script_extract",
+          "sourceLabel": {
+            "zh": "完整练习稿提取",
+            "en": "Extracted from polished script"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        }
+      ]
+    },
+    "sculpture": {
+      "topicId": "sculpture",
+      "bidirectional": false,
+      "zpdIssueId": "ZPD-SCULPTURE",
+      "cafeRecipeId": null,
+      "shortTitle": {
+        "zh": "古典雕塑",
+        "en": "Sculpture"
+      },
+      "fullTitle": {
+        "zh": "古典雕塑与颜料 · 埃及蓝近红外发光",
+        "en": "Ancient Greek Polychromy & Egyptian Blue VIL"
+      },
+      "visualSvg": "./assets/media/sculpture_vil.svg",
+      "visualKind": "teaching_simulation",
+      "visualCaption": {
+        "zh": "原创教学示意：可见光（400–700 nm）激发埃及蓝发射约 910 nm 近红外光，滤光片阻挡可见光后由近红外相机定位；非实测光谱或真实文物扫描。",
+        "en": "Original teaching schematic: visible light (400–700 nm) excites ~910 nm NIR emission from Egyptian blue; filter blocks visible light for NIR camera detection (not a measured spectrum)."
+      },
+      "artifactPhoto": {
+        "src": "./assets/media/sculpture_sphinx_met.jpg",
+        "kind": "museum_artifact",
+        "title": {
+          "zh": "真实馆藏原物 · 古希腊阿提卡大理石狮身人面像柱顶（约公元前 530 年）",
+          "en": "Museum Artifact · Greek Attic Marble Sphinx Finial (ca. 530 BCE)"
+        },
+        "caption": {
+          "zh": "大都会艺术博物馆（Met 11.185d, x，Public Domain）。此为真实原物照片，非彩绘复原图或 VIL 影像；馆方说明表面仍见红、黑、蓝颜料残留。",
+          "en": "The Metropolitan Museum of Art (11.185d, x, Public Domain). Original artifact photo—not a color reconstruction or VIL scan; museum notes red, black, and blue pigment traces."
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/248501",
+        "urlLabel": {
+          "zh": "大都会博物馆馆藏原页 ↗",
+          "en": "Met Collection Page ↗"
+        }
+      },
+      "terms": [
+        {
+          "id": "sculp-01-polychromy",
+          "en": "polychromy",
+          "zh": "多色彩绘",
+          "example": "Ancient sculpture often had polychromy.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-02-bare-white-marble",
+          "en": "bare white marble",
+          "zh": "裸露白色大理石",
+          "example": "White marble is often the surviving surface.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-03-egyptian-blue",
+          "en": "Egyptian blue",
+          "zh": "埃及蓝",
+          "example": "Egyptian blue emits near-infrared radiation.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-04-calcium-copper-silicate",
+          "en": "calcium copper silicate",
+          "zh": "铜钙硅酸盐",
+          "example": "Calcium copper silicate is the principal luminescent phase.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-05-visible-induced-luminesc",
+          "en": "visible-induced luminescence (VIL)",
+          "zh": "可见光诱导发光",
+          "example": "VIL reveals tiny traces of pigment.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-06-near-infrared-radiation",
+          "en": "near-infrared radiation",
+          "zh": "近红外辐射",
+          "example": "Near-infrared radiation is invisible to the human eye.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-07-wavelength",
+          "en": "wavelength",
+          "zh": "波长",
+          "example": "The emission peaks at around 910 nm.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-08-reflection",
+          "en": "reflection",
+          "zh": "反射",
+          "example": "Reflection is different from luminescence.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-09-photoluminescence",
+          "en": "photoluminescence",
+          "zh": "光致发光",
+          "example": "Photoluminescence follows light absorption.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-10-optical-filter",
+          "en": "optical filter",
+          "zh": "光学滤光片",
+          "example": "An optical filter blocks visible light.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-11-traces-of-pigment",
+          "en": "traces of pigment",
+          "zh": "颜料残留",
+          "example": "Traces of pigment survive in crevices.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-12-direct-material-evidence",
+          "en": "direct material evidence",
+          "zh": "直接实物证据",
+          "example": "Pigment residues provide direct material evidence.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-13-reconstruct-the-original",
+          "en": "reconstruct the original colors",
+          "zh": "复原原始颜色",
+          "example": "Reconstructions depend on complementary evidence.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-14-aesthetic-preference",
+          "en": "aesthetic preference",
+          "zh": "审美偏好",
+          "example": "An aesthetic preference can change across centuries.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        },
+        {
+          "id": "sculp-15-cultural-heritage",
+          "en": "cultural heritage",
+          "zh": "文化遗产",
+          "example": "Conservation changes how we encounter cultural heritage.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_and_archive",
+          "sourceLabel": {
+            "zh": "原稿及复盘术语（例句为复习示例）",
+            "en": "Article & archive term (review example)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": false
+        }
+      ]
+    },
+    "ice-core": {
+      "topicId": "ice-core",
+      "bidirectional": true,
+      "zpdIssueId": "ZPD-ICE-CORE",
+      "cafeRecipeId": "RECIPE-ICE-CORE",
+      "shortTitle": {
+        "zh": "冰芯与罗马",
+        "en": "Ice Cores"
+      },
+      "fullTitle": {
+        "zh": "格陵兰冰芯与罗马经济 · 逆问题与代理变量",
+        "en": "Greenland Ice Cores & Roman Economy"
+      },
+      "visualSvg": "./assets/media/ice_core_mechanism.svg",
+      "visualKind": "teaching_simulation",
+      "visualCaption": {
+        "zh": "原创教学示意：含银方铅矿 → 冶炼与灰吹 → 大气输送 → 冰芯年层封存；非地理比例图，非历史实测排放曲线。",
+        "en": "Original teaching schematic: silver-bearing galena → smelting & cupellation → atmospheric transport → ice core layers; not to geographic scale and not a measured emissions curve."
+      },
+      "artifactPhoto": {
+        "src": "./assets/media/ice_coin_met.jpg",
+        "kind": "museum_artifact",
+        "title": {
+          "zh": "真实历史实物 · 屋大维（奥古斯都）罗马银币（约公元前 29–27 年）",
+          "en": "Museum Artifact · Silver Denarius of Octavian (ca. 29–27 BCE)"
+        },
+        "caption": {
+          "zh": "大都会艺术博物馆（Met 08.170.89，Public Domain）。用于呈现罗马共和国末期白银货币实物背景，非历史铅排放曲线。",
+          "en": "The Metropolitan Museum of Art (08.170.89, Public Domain). Authentic historical silver coinage context—not an emissions curve."
+        },
+        "url": "https://www.metmuseum.org/art/collection/search/248037",
+        "urlLabel": {
+          "zh": "大都会博物馆馆藏原页 ↗",
+          "en": "Met Collection Page ↗"
+        }
+      },
+      "terms": [
+        {
+          "id": "ice-01-ice-core",
+          "en": "ice core",
+          "zh": "冰芯",
+          "example": "An ice core preserves ancient environmental records.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-02-galena",
+          "en": "galena",
+          "zh": "方铅矿",
+          "example": "Galena can contain silver.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-03-smelting",
+          "en": "smelting",
+          "zh": "冶炼",
+          "example": "Smelting releases some lead-bearing particles.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-04-cupellation",
+          "en": "cupellation",
+          "zh": "灰吹法",
+          "example": "Cupellation separates silver from lead.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-05-aerosol",
+          "en": "aerosol",
+          "zh": "气溶胶",
+          "example": "Lead-bearing aerosols may travel long distances.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-06-atmospheric-transport",
+          "en": "atmospheric transport",
+          "zh": "大气输送",
+          "example": "Atmospheric transport affects deposition.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-07-inverse-problem",
+          "en": "inverse problem",
+          "zh": "逆问题",
+          "example": "Estimating past emissions is an inverse problem.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-08-proxy-variable",
+          "en": "proxy variable",
+          "zh": "代理变量",
+          "example": "Lead concentration is a proxy for related activity.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-09-leave-traces-of",
+          "en": "leave traces of",
+          "zh": "留下……痕迹",
+          "example": "Industrial processes leave traces of pollution.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-10-be-deposited-in-ice-laye",
+          "en": "be deposited in ice layers",
+          "zh": "沉积在冰层中",
+          "example": "Particles were deposited in successive ice layers.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-11-infer-x-from-y",
+          "en": "infer X from Y",
+          "zh": "根据Y推断X",
+          "example": "We infer emissions from measured deposits.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-12-melt-down-and-recoin-old",
+          "en": "melt down and recoin old coins",
+          "zh": "把旧币回炉重铸",
+          "example": "Governments could melt down and recoin old coins.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-13-reduce-the-silver-conten",
+          "en": "reduce the silver content",
+          "zh": "降低含银量",
+          "example": "A mint might reduce the silver content of coins.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-14-be-negatively-correlated",
+          "en": "be negatively correlated with",
+          "zh": "与……呈负相关",
+          "example": "Coin output was negatively correlated with the pollution indicator.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-15-distinguish-correlation-",
+          "en": "distinguish correlation from causation",
+          "zh": "区分相关与因果",
+          "example": "Researchers must distinguish correlation from causation.",
+          "exampleKind": "review_example",
+          "sourceKind": "article_preview",
+          "sourceLabel": {
+            "zh": "文章预习词表（未单独口语练习）",
+            "en": "Article preview glossary (not separately practiced)"
+          },
+          "inZpdGlossary": true,
+          "inMorningReview": true,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-16-lead-bearing-fumes",
+          "en": "lead-bearing fumes",
+          "zh": "含铅烟尘",
+          "example": "Lead-bearing fumes were released during smelting.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-17-successive-layers-of-ice",
+          "en": "successive layers of ice",
+          "zh": "连续沉积形成的冰层",
+          "example": "Snow buried particles in successive layers of ice.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-18-transported-through-the-",
+          "en": "transported through the atmosphere",
+          "zh": "经过大气输送",
+          "example": "Particles were transported through the atmosphere.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-19-reason-backward",
+          "en": "reason backward",
+          "zh": "逆向推理",
+          "example": "Scientists reason backward from the observed deposits.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-20-reconstruct-past-economi",
+          "en": "reconstruct past economic activity",
+          "zh": "重建以往经济活动",
+          "example": "Ice-core evidence may help reconstruct past economic activity.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-21-written-records-are-inco",
+          "en": "written records are incomplete",
+          "zh": "文字记录并不完整",
+          "example": "Environmental archives help when written records are incomplete.",
+          "exampleKind": "review_example",
+          "sourceKind": "script_extract",
+          "sourceLabel": {
+            "zh": "完整练习稿提取",
+            "en": "Extracted from polished script"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-22-grasp-at-a-glance",
+          "en": "grasp at a glance",
+          "zh": "一眼看懂",
+          "example": "This sketch makes the mechanism easier to grasp at a glance.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-23-strengthen-or-weaken",
+          "en": "strengthen or weaken",
+          "zh": "加强或减弱",
+          "example": "The relationship may strengthen or weaken over time.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-24-push-the-boundaries-of-k",
+          "en": "push the boundaries of knowledge",
+          "zh": "拓宽知识边界",
+          "example": "New methods push the boundaries of knowledge.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "真实口语复盘记录",
+            "en": "Actual speaking review record"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-25-in-pursuit-of-scientific",
+          "en": "in pursuit of scientific truth",
+          "zh": "追求科学真理",
+          "example": "Researchers continue in pursuit of scientific truth.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        },
+        {
+          "id": "ice-26-as-methods-and-technolog",
+          "en": "as methods and technologies evolve",
+          "zh": "随着方法与技术演进",
+          "example": "As methods and technologies evolve, conclusions may change.",
+          "exampleKind": "review_example",
+          "sourceKind": "turn_extract",
+          "sourceLabel": {
+            "zh": "逐轮复盘/纠错提取",
+            "en": "Extracted from turn review / correction"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": false,
+          "inCafeArchive": true
+        }
+      ]
+    },
+    "solstice": {
+      "topicId": "solstice",
+      "linkedRooms": [
+        "cafe"
+      ],
+      "zpdIssueId": null,
+      "cafeRecipeId": "RECIPE-SOLSTICE",
+      "shortTitle": {
+        "zh": "冬至一阳生",
+        "en": "Winter Solstice"
+      },
+      "fullTitle": {
+        "zh": "冬至一阳生 · 节气传统与微光回升",
+        "en": "Winter Solstice · Return of Light"
+      },
+      "visualSvg": "./assets/media/solstice_light.svg",
+      "visualKind": "decorative_motif",
+      "visualCaption": {
+        "zh": "原创装饰意象：最长的夜晚过后，白昼弧线重新向上——“After the longest night, the light begins to return.”",
+        "en": "Original decorative motif: after the longest night, daylight shifts upward again."
+      },
+      "terms": [
+        {
+          "id": "solstice-01",
+          "en": "winter solstice",
+          "zh": "冬至",
+          "example": "The winter solstice marks the shortest day and the longest night of the year.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "12-24 真实口语复盘",
+            "en": "Dec 24 speaking practice"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "solstice-02",
+          "en": "the longest night",
+          "zh": "最长的夜晚",
+          "example": "After the longest night, the light begins to return.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "12-24 真实口语复盘",
+            "en": "Dec 24 speaking practice"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "solstice-03",
+          "en": "the light begins to return",
+          "zh": "光开始回来",
+          "example": "After the longest night, the light begins to return.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "12-24 真实口语复盘",
+            "en": "Dec 24 speaking practice"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "solstice-04",
+          "en": "a symbol of renewal",
+          "zh": "新生的象征",
+          "example": "It turns a physical change in daylight into a symbol of renewal.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "12-24 真实口语复盘",
+            "en": "Dec 24 speaking practice"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        },
+        {
+          "id": "solstice-05",
+          "en": "hopeful and auspicious wishes",
+          "zh": "充满希望与吉意的祝福",
+          "example": "It is a time to express hopeful and auspicious wishes.",
+          "exampleKind": "review_example",
+          "sourceKind": "actual",
+          "sourceLabel": {
+            "zh": "12-24 真实口语复盘",
+            "en": "Dec 24 speaking practice"
+          },
+          "inZpdGlossary": false,
+          "inMorningReview": false,
+          "inCafeFeatured": true,
+          "inCafeArchive": true
+        }
+      ]
+    }
+  }
+}

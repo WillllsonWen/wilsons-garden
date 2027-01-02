@@ -496,7 +496,7 @@ export function createCafeScene({
       promptLabel: (lang) =>
         recipeJustHung
           ? (lang === 'zh' ? '★ 新配方已挂墙！E / 点击翻阅三套配方' : '★ Recipe Ready! E / Open Menu Wall')
-          : (lang === 'zh' ? 'E / 点击看吧台配方墙（机械表 / GPS / 冬至）' : 'E / Menu Wall (Watch / GPS / Solstice)'),
+          : (lang === 'zh' ? 'E / 点击看吧台配方墙（腕表 / 冰芯 / 冬至）' : 'E / Menu Wall (Watch / Ice Cores / Solstice)'),
       onInteract: () => onOpenStation('recipe-wall', { recipeId: activeRecipeId })
     },
     {

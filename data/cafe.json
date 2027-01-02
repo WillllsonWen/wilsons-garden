@@ -1,7 +1,11 @@
 {
+  "version": "2.0.0",
   "id": "language-cafe",
   "labId": "language",
-  "name": { "zh": "语言咖啡馆 · Language Café", "en": "Language Café" },
+  "name": {
+    "zh": "语言咖啡馆 · Language Café",
+    "en": "Language Café"
+  },
   "subtitle": {
     "zh": "每一杯「咖啡配方」都是一次真实聊过的英语话题——坐下看对话怎么酿成配方、点心与豆罐词卡",
     "en": "Every coffee recipe represents a real English speaking topic—watch a chat brew into a script, topic pastries & bean cards"
@@ -9,332 +13,754 @@
   "room": {
     "width": 640,
     "height": 420,
-    "spawn": { "x": 320, "y": 318, "facing": "up" },
-    "exitZone": { "x": 286, "y": 386, "w": 68, "h": 30 }
+    "spawn": {
+      "x": 320,
+      "y": 318,
+      "facing": "up"
+    },
+    "exitZone": {
+      "x": 286,
+      "y": 386,
+      "w": 68,
+      "h": 30
+    }
   },
   "staff": [
     {
       "id": "cove",
       "name": "Cove",
       "voiceTag": "Calm · Curious",
-      "role": { "zh": "临窗陪聊搭子（口语对话）", "en": "Window Chat Partner (Speaking)" },
+      "role": {
+        "zh": "临窗陪聊搭子（口语对话）",
+        "en": "Window Chat Partner (Speaking)"
+      },
       "x": 116,
       "y": 248,
       "facing": "right",
-      "palette": { "H": "#2C353B", "S": "#F0C5A0", "E": "#1E242B", "C": "#3E5C50", "B": "#F4E9D6", "P": "#2D3748", "D": "#1A202C" },
+      "palette": {
+        "H": "#2C353B",
+        "S": "#F0C5A0",
+        "E": "#1E242B",
+        "C": "#3E5C50",
+        "B": "#F4E9D6",
+        "P": "#2D3748",
+        "D": "#1A202C"
+      },
       "stationId": "chat-table"
     },
     {
       "id": "juniper",
       "name": "Juniper",
       "voiceTag": "Warm · Structured",
-      "role": { "zh": "吧台主理咖啡师（配方整理）", "en": "Head Barista (Recipe Curator)" },
+      "role": {
+        "zh": "吧台主理咖啡师（配方整理）",
+        "en": "Head Barista (Recipe Curator)"
+      },
       "x": 314,
       "y": 112,
       "facing": "down",
-      "palette": { "H": "#6E3B2B", "S": "#F4CAA6", "E": "#1E242B", "C": "#C7871A", "B": "#FAF2E1", "P": "#4A3A31", "D": "#2D221B" },
+      "palette": {
+        "H": "#6E3B2B",
+        "S": "#F4CAA6",
+        "E": "#1E242B",
+        "C": "#C7871A",
+        "B": "#FAF2E1",
+        "P": "#4A3A31",
+        "D": "#2D221B"
+      },
       "stationId": "recipe-wall"
     },
     {
       "id": "ember",
       "name": "Ember",
       "voiceTag": "Crisp · Adaptive",
-      "role": { "zh": "烘焙点心师（按题型改编）", "en": "Pastry Chef (Topic & IELTS Cuts)" },
+      "role": {
+        "zh": "烘焙点心师（按题型改编）",
+        "en": "Pastry Chef (Topic & IELTS Cuts)"
+      },
       "x": 476,
       "y": 112,
       "facing": "down",
-      "palette": { "H": "#3B2820", "S": "#ECC09A", "E": "#1E242B", "C": "#B85541", "B": "#F7E5C8", "P": "#374151", "D": "#1F2937" },
+      "palette": {
+        "H": "#3B2820",
+        "S": "#ECC09A",
+        "E": "#1E242B",
+        "C": "#B85541",
+        "B": "#F7E5C8",
+        "P": "#374151",
+        "D": "#1F2937"
+      },
       "stationId": "pastry-case"
     },
     {
       "id": "sky",
       "name": "Sky",
       "voiceTag": "Bright · Focused",
-      "role": { "zh": "豆架主理（5 颗同源表达豆）", "en": "Bean Curator (5 Story Phrases)" },
+      "role": {
+        "zh": "豆架主理（5 颗同源表达豆）",
+        "en": "Bean Curator (5 Story Phrases)"
+      },
       "x": 534,
       "y": 252,
       "facing": "left",
-      "palette": { "H": "#4B3A2C", "S": "#F5CEAC", "E": "#1E242B", "C": "#6D5696", "B": "#FFF8EC", "P": "#3B4252", "D": "#242933" },
+      "palette": {
+        "H": "#4B3A2C",
+        "S": "#F5CEAC",
+        "E": "#1E242B",
+        "C": "#6D5696",
+        "B": "#FFF8EC",
+        "P": "#3B4252",
+        "D": "#242933"
+      },
       "stationId": "bean-shelf"
     },
     {
       "id": "breeze",
       "name": "Breeze",
       "voiceTag": "Friendly · Quick",
-      "role": { "zh": "传菜与晨间冷萃派送员", "en": "Order Runner & Morning Cards" },
+      "role": {
+        "zh": "传菜与晨间冷萃派送员",
+        "en": "Order Runner & Morning Cards"
+      },
       "x": 224,
       "y": 212,
       "facing": "right",
-      "palette": { "H": "#704F2F", "S": "#F4CCA8", "E": "#1E242B", "C": "#2E7480", "B": "#FFFFFF", "P": "#334155", "D": "#1E242B" },
+      "palette": {
+        "H": "#704F2F",
+        "S": "#F4CCA8",
+        "E": "#1E242B",
+        "C": "#2E7480",
+        "B": "#FFFFFF",
+        "P": "#334155",
+        "D": "#1E242B"
+      },
       "stationId": "runner-info"
     }
   ],
-  "voicePersonas": ["Cove", "Juniper", "Sky", "Ember", "Breeze"],
+  "voicePersonas": [
+    "Cove",
+    "Juniper",
+    "Sky",
+    "Ember",
+    "Breeze"
+  ],
   "defaultRecipeId": "RECIPE-WATCH",
   "recipes": [
     {
       "recipeId": "RECIPE-WATCH",
-      "shortTab": { "zh": "⌚ 机械腕表特调", "en": "⌚ Mechanical Watch" },
-      "drinkName": { "zh": "发条齿轮手冲 · Mechanical Watch", "en": "Clockwork Pour-Over · Mechanical Watch" },
-      "topicBadge": { "zh": "口语话题：机械腕表怎么走时", "en": "Speaking Topic: How a Mechanical Watch Tells Time" },
+      "topicId": "watch",
+      "linkedZpdIssueId": "ZPD-WATCH",
+      "genre": "technical_mechanics",
+      "genreLabel": {
+        "zh": "工程机制口语",
+        "en": "Technical Mechanics"
+      },
+      "shortTab": {
+        "zh": "⌚ 腕表特调",
+        "en": "⌚ Watch"
+      },
+      "drinkName": {
+        "zh": "发条齿轮手冲 · Mechanical Watch",
+        "en": "Clockwork Pour-Over · Mechanical Watch"
+      },
+      "topicBadge": {
+        "zh": "口语话题：超薄机械腕表如何把能量变成时间",
+        "en": "Speaking Topic: How an Ultra-Thin Mechanical Watch Keeps Time"
+      },
       "topicContext": {
-        "zh": "为什么咖啡馆菜单上有一杯「机械腕表」？在 Wilson 的英语练习里，每一杯配方都对应一次真实聊过的跨学科话题——这一杯源自 12-25 围绕超薄机械腕表结构（发条盒、齿轮传动、擒纵与摆轮）的口语问答，再改编整理成适合展示的三段结构稿（非逐字录音）。",
-        "en": "Why is a mechanical watch on a coffee menu? Each drink represents one real English speaking topic Wilson practiced—this one comes from a Dec 25 technical Q&A unpacking how a watch's mainspring barrel, gear train, escapement, and balance wheel work together (adapted for display, not verbatim audio)."
+        "zh": "保留已认可的 12-25 超薄机械腕表（发条盒、轮系、擒纵与摆轮）短展示稿与 5 轮精简改写，同时可一键展开 12 轮完整练习复盘、完整英文原稿与 28 条真实表达库，与每日邮局中文 ZPD 小刊形成同主题内容呼应。",
+        "en": "Preserves the approved concise watch script and 5 quick edits from Dec 25, plus expandable full practice essay, 12 discussion turns, and 28-item archive—echoing Daily Post's ZPD issue."
       },
       "illustration": "watch",
       "illustrationCaption": {
-        "zh": "原创机械原理示意：发条盒（蓄能）→ 齿轮组（换速比）→ 擒纵机构（分步释放）→ 摆轮（定节拍）",
-        "en": "Original principle schematic: Barrel (energy) → Gear Train (ratio) → Escapement (metered release) → Balance Wheel (rhythm)"
+        "zh": "原创教学示意：发条盒（蓄能）→ 轮系（换速比）→ 擒纵机构（锁释）⇄ 摆轮游丝（定节拍）；非特定机芯剖面或实测数据。",
+        "en": "Original teaching schematic: Barrel → Gear Train → Escapement ⇄ Balance & Hairspring (not a measured movement cross-section)."
       },
-      "topicTags": ["technology", "curiosity", "mechanics"],
-      "provenance": { "zh": "依据 12-25 真实机械腕表口语讨论改编整理（非逐字实录）", "en": "Adapted from Dec 25 speaking practice (not verbatim transcript)" },
+      "topicTags": [
+        "mechanics",
+        "engineering",
+        "systems"
+      ],
+      "sourceMeta": {
+        "sourceKind": {
+          "zh": "真实口语归档（短展陈稿保留 + 完整原稿可展开）",
+          "en": "Actual speaking archive (concise display + expandable full script)"
+        },
+        "practiceDate": "2026-12-25",
+        "practiceStats": {
+          "zh": "12 轮实质讨论 · 原复盘 20 项表达（拆分与全文提取共 28 条，不代表 28 轮对话）",
+          "en": "12 discussion turns · 20 archive items (28 rows after splitting pairs & script extraction)"
+        }
+      },
+      "provenance": {
+        "zh": "2026-12-25 真实机械腕表口语练习归档（保留既有短展陈稿；例句为复习示例，非逐字录音）",
+        "en": "2026-12-25 mechanical watch speaking archive (concise display preserved; review examples, not verbatim audio)"
+      },
       "animationBubbles": [
-        { "speaker": "learner", "text": "Why don't we just put the barrel and the escape wheel together?" },
-        { "speaker": "barista", "text": "The barrel turns slowly and strongly. The gear train trades torque for speed." },
-        { "speaker": "learner", "text": "So the ratio depends on the number of teeth?" },
-        { "speaker": "barista", "text": "Exactly! The escapement meters energy in steps, and the balance sets the rhythm." }
+        {
+          "speaker": "learner",
+          "text": "Why can't the barrel drive the escape wheel directly?"
+        },
+        {
+          "speaker": "barista",
+          "text": "The gear train changes rotational speed and torque. The escapement regulates when energy is released."
+        },
+        {
+          "speaker": "learner",
+          "text": "If the fork moves back and forth, does the escape wheel reverse too?"
+        },
+        {
+          "speaker": "barista",
+          "text": "No. The pallet stones alternately lock and release it; the wheel advances in one overall direction."
+        }
+      ],
+      "part2": "One thing I recently learned about was how a mechanical watch keeps time. At first, I knew very little about the movement inside it. What surprised me was that the watch does not simply use a spring to push its hands around. The mainspring stores mechanical energy in the barrel, and a gear train transmits the motion. The ratios between the gears depend on their numbers of teeth, just like the gears on a bicycle. The escapement then controls the release of energy. It interacts with the balance wheel, which oscillates back and forth at a regular rhythm. Each oscillation allows the gear train to advance in small steps, and the hands display the accumulated motion. I was fascinated by how the mechanism connects stored energy with measured time. It also reminded me that a familiar object can contain an incredibly subtle engineering solution.",
+      "fullScriptTitle": {
+        "zh": "展开 12-25 完整练习原稿（The fascinating mechanics behind an ultra-thin watch · 10 段）",
+        "en": "Expand Full 12-25 Practice Script (10 paragraphs)"
+      },
+      "fullScriptParagraphs": [
+        "Today, I learned about the mechanical principles behind the Richard Mille RM UP-01 Ferrari. I had watched a video introducing its structural design, but I was unfamiliar with many of the technical terms. So I decided to work through the mechanism step by step rather than simply memorize its specifications.",
+        "A mechanical watch doesn't rely on a battery. Instead, it stores energy in a mainspring inside a barrel. When you wind the watch, the spring becomes tighter and stores mechanical energy. As it gradually unwinds, it drives the gear train.",
+        "Initially, I wondered why the barrel couldn't simply drive the escape wheel directly. Then I realized that the gear train serves a purpose similar to the transmission system of a bicycle, which I learned about in high school. Different gear ratios allow gears to rotate at different speeds and deliver different levels of torque. There are also energy losses due to friction, which is why minimizing friction is so important in watchmaking.",
+        "The most fascinating part, however, is the escapement. The escape wheel receives power from the gear train, but it cannot spin freely. Two ruby pallet stones on the pallet fork alternately lock and release its teeth. The balance wheel, which oscillates back and forth with the help of a hairspring, determines when the next release occurs. Meanwhile, the escape wheel delivers a tiny impulse through the fork to keep the balance wheel moving.",
+        "This is how energy and time are connected in a mechanical watch. Energy keeps the mechanism running, while the regular oscillation of the balance provides the rhythm. The gear train and associated gears then drive the hands at the appropriate speeds to display the time.",
+        "Once I understood this basic mechanism, I became much more curious about the RM UP-01 itself. Its entire thickness is only 1.75 millimetres, while its movement is just 1.18 millimetres thick. Instead of stacking components on top of one another, Richard Mille spread them out across a wider surface. It also redesigned the escapement to eliminate two conventional safety components, integrating their function into the pallet fork.",
+        "Another fascinating issue is the trade-off between thinness and structural rigidity. According to thin-plate theory, bending stiffness is proportional to the cube of thickness when other relevant conditions remain unchanged. Even a small reduction in thickness can make a plate considerably easier to bend.",
+        "Bulgari adopted a different approach with its Octo Finissimo Ultra COSC. It combines the caseback and the mainplate into a single structure, achieving a total thickness of 1.70 millimetres. Richard Mille, by contrast, deliberately retained a separate mainplate to emphasize structural stability and shock resistance.",
+        "What I find most impressive about both watches is not simply how thin they are. It is how their engineers rethought the entire mechanism and made different design choices while preserving the essential functions of a mechanical watch.",
+        "I really enjoyed learning about this because it brought back some knowledge from my high-school physics classes and showed me how those principles apply to an actual product. It also made our English practice more meaningful: I wasn't just learning new words; I was using English to understand something I had never understood before."
       ],
       "turns": [
         {
           "turn": 1,
           "sourceExcerpt": "So firstly, the barrel, it stores some energy, some mechanical energy...",
           "polished": "First, the mainspring inside the barrel stores mechanical energy.",
-          "explanation": { "zh": "用 mainspring（主发条）和 mechanical energy 精准起头，去掉口语重复。", "en": "Opens cleanly with 'mainspring' and 'mechanical energy'." }
+          "explanation": {
+            "zh": "用 mainspring（主发条）和 mechanical energy 精准起头，去掉口语重复。",
+            "en": "Opens cleanly with 'mainspring' and 'mechanical energy'."
+          }
         },
         {
           "turn": 2,
           "sourceExcerpt": "Why don't we just put the barrel and the escape wheel together?",
           "polished": "Why do we need a gear train between the barrel and the escape wheel?",
-          "explanation": { "zh": "用机制型问法把“为什么要多加一组齿轮”问得更利落。", "en": "Frames the mechanism question directly around the gear train." }
+          "explanation": {
+            "zh": "用机制型问法把“为什么要多加一组齿轮”问得更利落。",
+            "en": "Frames the mechanism question directly around the gear train."
+          }
         },
         {
           "turn": 3,
           "sourceExcerpt": "the number of teeth of the gears",
           "polished": "The gear ratio depends on the relative numbers of teeth on the driving and driven gears.",
-          "explanation": { "zh": "补齐 gear ratio / driving gear / driven gear，准确描述齿数比关系。", "en": "Uses precise terms: gear ratio, driving gear, and driven gear." }
+          "explanation": {
+            "zh": "补齐 gear ratio / driving gear / driven gear，准确描述齿数比关系。",
+            "en": "Uses precise terms: gear ratio, driving gear, and driven gear."
+          }
         },
         {
           "turn": 4,
           "sourceExcerpt": "There must be friction between the gears... energy is not completely transferred",
           "polished": "Some mechanical energy is dissipated through friction, so the transmission isn't perfectly efficient.",
-          "explanation": { "zh": "dissipated through friction（因摩擦耗散）和 transmission 让工程表达更地道。", "en": "'Dissipated through friction' and 'transmission' sound crisp and technical." }
+          "explanation": {
+            "zh": "dissipated through friction（因摩擦耗散）和 transmission 让工程表达更地道。",
+            "en": "'Dissipated through friction' and 'transmission' sound crisp and technical."
+          }
         },
         {
           "turn": 5,
           "sourceExcerpt": "it is what connect the energy and time",
           "polished": "The escapement links the flow of energy to the regular measurement of time.",
-          "explanation": { "zh": "用 links ... to the regular measurement of time 点明擒纵机构的核心作用。", "en": "Captures how the escapement bridges energy flow and regular timekeeping." }
+          "explanation": {
+            "zh": "用 links ... to the regular measurement of time 点明擒纵机构的核心作用。",
+            "en": "Captures how the escapement bridges energy flow and regular timekeeping."
+          }
         }
       ],
-      "part2": "One thing I recently learned about was how a mechanical watch keeps time. At first, I knew very little about the movement inside it. What surprised me was that the watch does not simply use a spring to push its hands around. The mainspring stores mechanical energy in the barrel, and a gear train transmits the motion. The ratios between the gears depend on their numbers of teeth, just like the gears on a bicycle. The escapement then controls the release of energy. It interacts with the balance wheel, which oscillates back and forth at a regular rhythm. Each oscillation allows the gear train to advance in small steps, and the hands display the accumulated motion. I was fascinated by how the mechanism connects stored energy with measured time. It also reminded me that a familiar object can contain an incredibly subtle engineering solution.",
-      "expressions": [
+      "fullTurns": [
         {
-          "id": "W1",
-          "roast": "Light Roast · Energy",
-          "term": "mainspring barrel",
-          "gloss": "发条盒",
-          "example": "The mainspring stores mechanical energy in the barrel.",
-          "tip": { "zh": "机械腕表动力的起点，发条卷在发条盒内蓄能。", "en": "Where the coiled mainspring stores mechanical energy." }
+          "turn": 1,
+          "topic": "Understanding the technical vocabulary",
+          "sourceExcerpt": "Watched a video on RM UP-01 Ferrari but struggled with technical terms; asked for labeled diagrams and an animation.",
+          "polished": "I watched a video explaining the structural design of the RM UP-01, but I'm still unfamiliar with some of the technical terms. Could you show me an animated schematic so I can follow how the different parts interact?",
+          "explanation": {
+            "zh": "用 unfamiliar with technical terms + animated schematic 准确提出可视化理解诉求。",
+            "en": "Frames the vocabulary gap clearly with 'animated schematic'."
+          }
         },
         {
-          "id": "W2",
-          "roast": "Medium Roast · Ratio",
-          "term": "gear ratio",
-          "gloss": "齿轮传动比",
-          "example": "The ratios between the gears depend on their numbers of teeth, just like on a bicycle.",
-          "tip": { "zh": "解释“用大扭矩换高转速”的核心词汇。", "en": "Core term for trading torque for speed across gears." }
+          "turn": 2,
+          "topic": "Where does the watch get its energy?",
+          "sourceExcerpt": "Asked whether a mechanical watch arrives with energy stored in its barrel and needs regular checking.",
+          "polished": "Does a mechanical watch have energy stored in its barrel when I first receive it? How does the mechanism keep running, and do I need to check it from time to time?",
+          "explanation": {
+            "zh": "引出上链蓄能（mainspring）与动力储备（power reserve）。",
+            "en": "Introduces winding the mainspring and power reserve."
+          }
         },
         {
-          "id": "W3",
-          "roast": "Medium Roast · Mechanism",
-          "term": "the number of teeth",
-          "gloss": "齿轮的齿数",
-          "example": "The gear ratio depends on the relative numbers of teeth on the driving and driven gears.",
-          "tip": { "zh": "口语里比说 gear size 更准确。", "en": "More accurate than saying 'gear size'." }
+          "turn": 3,
+          "topic": "Why does the gear train exist?",
+          "sourceExcerpt": "Asked why the barrel and escape wheel cannot simply connect directly.",
+          "polished": "Why can't the barrel drive the escape wheel directly? What purpose does the gear train serve between them?",
+          "explanation": {
+            "zh": "聚焦转速与扭矩转换，并带出指针分级显示。",
+            "en": "Targets rotational speed vs. torque conversion and hand speeds."
+          }
         },
         {
-          "id": "W4",
-          "roast": "House Blend · Rhythm",
-          "term": "oscillate back and forth",
-          "gloss": "往复摆动 / 振荡",
-          "example": "The escapement interacts with the balance wheel, which oscillates back and forth at a regular rhythm.",
-          "tip": { "zh": "形容摆轮有规律地来回摆动。", "en": "Describes the steady rhythmic swing of a balance wheel." }
+          "turn": 4,
+          "topic": "Connecting it to high-school physics",
+          "sourceExcerpt": "Independently recalled bicycle transmission, driving gear, driven gear, and transmission ratio.",
+          "polished": "This reminds me of what I learned about bicycle transmission systems in high school. The driving gear transfers motion to the driven gear, and their gear ratio depends on the relative number of teeth.",
+          "explanation": {
+            "zh": "借自行车类比自然过渡到主动轮/从动轮与齿数比。",
+            "en": "Bridges bicycle gears to driving/driven gears and gear ratio."
+          }
         },
         {
-          "id": "W5",
-          "roast": "Dark Roast · Control",
-          "term": "meter the release of energy",
-          "gloss": "按节拍调节能量释放",
-          "example": "The escapement meters the release of energy so the gear train advances in small steps.",
-          "tip": { "zh": "meter 作动词表示“按定量/节拍精准释放”。", "en": "'Meter' as a verb means to release in measured steps." }
+          "turn": 5,
+          "topic": "Friction and energy loss",
+          "sourceExcerpt": "Asked whether all energy from one gear transfers to the next without loss.",
+          "polished": "There must be friction between the gears and their bearings, right? So not all the energy is transferred from one gear to the next.",
+          "explanation": {
+            "zh": "自然带出宝石轴承（jewel bearings）与润滑减摩。",
+            "en": "Leads naturally into jewel bearings and lubrication."
+          }
+        },
+        {
+          "turn": 6,
+          "topic": "What makes the escape wheel special?",
+          "sourceExcerpt": "Asked if the escape wheel is just another gear with a different name.",
+          "polished": "Is the escape wheel just another gear in the gear train, or does it have a special function?",
+          "explanation": {
+            "zh": "区分普通传动齿与间歇步进的擒纵轮。",
+            "en": "Distinguishes ordinary gears from intermittent escape-wheel advance."
+          }
+        },
+        {
+          "turn": 7,
+          "topic": "Why does the balance wheel move back and forth?",
+          "sourceExcerpt": "Recognized the similarity to a pendulum and asked why oscillation is needed.",
+          "polished": "Why is the balance wheel designed to oscillate rather than rotate continuously? Is its regular rhythm essentially a way of counting time?",
+          "explanation": {
+            "zh": "用 oscillate 精准对比 rotate continuously。",
+            "en": "Contrasts rhythmic oscillation with continuous rotation."
+          }
+        },
+        {
+          "turn": 8,
+          "topic": "How does the escapement connect energy and time?",
+          "sourceExcerpt": "Initially wondered if the alternating pallet fork makes the escape wheel reverse too.",
+          "polished": "How does the escapement connect the continuous driving force from the gear train with the oscillation of the balance wheel? How does it turn the release of mechanical energy into a way of measuring time?",
+          "explanation": {
+            "zh": "当晚核心转折：擒纵叉往复摆动，而擒纵轮总体单向推进。",
+            "en": "Core insight: oscillating fork regulates unidirectional escape-wheel advance."
+          }
+        },
+        {
+          "turn": 9,
+          "topic": "The two ruby pallet stones",
+          "sourceExcerpt": "Identified the missing visual piece—the exact shape of the pallet fork with two ruby pallet stones.",
+          "polished": "I think the missing piece was the precise structure of the pallet fork. It has two arms, each carrying a ruby pallet stone, which alternately lock and release the escape wheel.",
+          "explanation": {
+            "zh": "明确擒纵叉不是动力源，而是调节者与冲量传递桥梁。",
+            "en": "Clarifies the fork regulates release while mainspring supplies torque."
+          }
+        },
+        {
+          "turn": 10,
+          "topic": "The hands and the gear ratios",
+          "sourceExcerpt": "Synthesized how hour, minute, and second hands display elapsed time via separate ratios.",
+          "polished": "The hour, minute and second hands are driven by different shafts and gears, with different gear ratios determining their rotational speeds. This allows them to display the passage of time.",
+          "explanation": {
+            "zh": "把能源、调速、传动与显示四个子系统完整收束。",
+            "en": "Synthesizes energy, regulator, transmission, and display."
+          }
+        },
+        {
+          "turn": 11,
+          "topic": "What makes the RM UP-01 so thin?",
+          "sourceExcerpt": "Asked how RM redesigned the escapement without losing essential functions.",
+          "polished": "How did Richard Mille redesign the escapement to make the movement so thin without compromising its essential functions?",
+          "explanation": {
+            "zh": "整合保险销与安全滚轮功能并横向铺展零件。",
+            "en": "Covers lateral layout and integrated fork safety geometry."
+          }
+        },
+        {
+          "turn": 12,
+          "topic": "Engineering precision and the Bulgari comparison",
+          "sourceExcerpt": "Asked about challenges beyond flexural rigidity and compared RM vs. Bulgari's mainplate choice.",
+          "polished": "Bulgari integrates the caseback and mainplate to save space, whereas RM retains a separate mainplate to prioritize structural stability and shock resistance. They represent two different approaches to engineering optimization.",
+          "explanation": {
+            "zh": "以工程系统取舍收尾，呼应薄板抗弯刚度与精密间隙控制。",
+            "en": "Frames both designs as distinct engineering optimization trade-offs."
+          }
         }
       ],
       "pastries": [
         {
-          "id": "watch-shield",
-          "icon": "shield",
-          "pastryName": { "zh": "罗马盾牌饼干 · 学到的新原理", "en": "Roman Shield Biscuit · Something Learned" },
+          "id": "watch-bagel",
+          "icon": "bagel",
+          "pastryName": {
+            "zh": "机械纹贝果 · 学到的机制原理",
+            "en": "Gear Bagel · Something Interesting You Learned"
+          },
           "promptTitle": "Describe something interesting you learned",
           "angle": {
-            "zh": "突出“原以为只是发条推着指针走，学完才知道要靠齿轮比 + 擒纵 + 摆轮把能量变成时间”的顿悟感。",
-            "en": "Highlights the aha-moment: moving from 'a spring pushes the hands' to understanding how gears, escapement, and balance turn energy into measured time."
+            "zh": "从原以为只是发条推指针的直觉误解出发，拆解发条盒、轮系、擒纵与摆轮如何把能量变成节律，再落到 RM 与宝格丽的工程取舍。",
+            "en": "Starts from how energy becomes rhythm via barrel, gear train, escapement, and balance, then contrasts two ultra-thin engineering choices."
           },
-          "openingHook": "One thing I recently learned about was how a mechanical watch actually keeps time without a battery...",
+          "openingHook": "Something I recently learned about is an ultra-thin mechanical watch...",
           "beats": [
-            { "zh": "起手破题：先说原本的直觉误解（以为只是发条直接推针）", "en": "Hook: Contrast initial naive guess vs. real mechanism" },
-            { "zh": "核心拆解：发条盒蓄能 → 自行车式齿轮比 → 擒纵与摆轮定节拍", "en": "Core: Barrel → bicycle-like gear ratio → escapement & balance rhythm" },
-            { "zh": "收束感悟：日常熟悉的小物件里藏着极精巧的工程解法", "en": "Close: Familiar everyday objects hide subtle engineering" }
+            {
+              "zh": "初识设计：无电池却压缩到 1.75 mm，好奇机芯怎么装得下",
+              "en": "First impression: 1.75 mm thick with no battery"
+            },
+            {
+              "zh": "能量与节律：发条蓄能、轮系换速比、擒纵锁释与摆轮定节拍",
+              "en": "Energy & rhythm: barrel, gear ratio, escapement & balance"
+            },
+            {
+              "zh": "两种工程选择：RM 独立主夹板 vs 宝格丽底盖合一的系统权衡",
+              "en": "Two engineering choices: separate mainplate vs. integrated caseback"
+            }
           ]
         },
         {
-          "id": "watch-bagel",
-          "icon": "bagel",
-          "pastryName": { "zh": "机械纹贝果 · 欣赏的精巧设计", "en": "Gear Bagel · An Object Whose Design You Admire" },
-          "promptTitle": "Describe an object whose design you admire",
-          "angle": {
-            "zh": "只聚焦机械结构的巧妙设计（不冒称拥有任何奢侈品牌），强调“把持续的力切成均匀的时间步进”。",
-            "en": "Focuses purely on mechanical engineering elegance (without claiming ownership of any luxury brand), spotlighting how continuous torque becomes uniform ticks."
+          "id": "watch-croissant",
+          "icon": "croissant",
+          "pastryName": {
+            "zh": "精工可颂 · 令人惊叹的产品设计",
+            "en": "Clockwork Croissant · An Object Whose Design Impresses You"
           },
-          "openingHook": "An object whose engineering design I really admire is the movement inside a traditional mechanical watch...",
+          "promptTitle": "Describe an object whose design impresses you",
+          "angle": {
+            "zh": "聚焦系统最优而非参数堆砌：真正难的不是把单个零件做薄，而是重塑全局结构并保住抗弯刚度与基本功能。",
+            "en": "Spotlights system-level optimization—preserving rigidity and core functions across a radically thin layout."
+          },
+          "openingHook": "What impresses me is not simply the thickness, but how the engineers preserved the essential functions...",
           "beats": [
-            { "zh": "介绍对象：传统机械腕表的内部机芯设计", "en": "Object: The internal movement of a mechanical watch" },
-            { "zh": "设计亮点：用齿数比换速度，用摆轮往复振荡稳住每一秒节奏", "en": "Design highlight: Tooth ratios and rhythmic balance oscillation" },
-            { "zh": "赞赏理由：把看不见的能量流精准转化成可读的时间", "en": "Why admire it: Turns stored mechanical energy into steady time" }
+            {
+              "zh": "结构重构：把多层堆叠改成横向铺展",
+              "en": "Architecture: lateral spread replacing vertical stacks"
+            },
+            {
+              "zh": "对比取舍：厚度与抗弯刚度的三次方约束及不同材料方案",
+              "en": "Comparison: t³ bending trade-off and contrasting layouts"
+            },
+            {
+              "zh": "工程启发：用英文把高中物理重新接回真实工业产品",
+              "en": "Takeaway: reconnecting physics principles to real-world design"
+            }
           ]
         }
       ]
     },
     {
-      "recipeId": "RECIPE-GPS",
-      "shortTab": { "zh": "🛰️ GPS 测距冷萃", "en": "🛰️ GPS Timing" },
-      "drinkName": { "zh": "四星测距冷萃 · GPS & Relativity", "en": "Four-Satellite Cold Brew · GPS" },
-      "topicBadge": { "zh": "口语话题：为什么 GPS 需要四颗卫星与原子钟", "en": "Speaking Topic: Why GPS Needs 4 Satellites & Relativity" },
+      "recipeId": "RECIPE-ICE-CORE",
+      "topicId": "ice-core",
+      "linkedZpdIssueId": "ZPD-ICE-CORE",
+      "genre": "academic_speaking",
+      "genreLabel": {
+        "zh": "科学解释与学术口语",
+        "en": "Academic Speaking"
+      },
+      "shortTab": {
+        "zh": "🧊 冰川银币",
+        "en": "🧊 Ice Cores"
+      },
+      "drinkName": {
+        "zh": "冰川与银币冷萃 · Ice Cores & Silver Coins",
+        "en": "Glacier & Silver Cold Brew · Ice Cores"
+      },
+      "topicBadge": {
+        "zh": "学术口语：如何用格陵兰冰芯重建古代经济与辨析代理变量",
+        "en": "Academic Speaking: Reconstructing Ancient Economies & Proxy Variables"
+      },
       "topicContext": {
-        "zh": "源自 12-24 关于 GPS 精准测时机制的英语讨论（聊到光速、手机时钟偏差，还连回了高中物理的相对论）。同样经过脱敏整理，拆成完整故事、逐轮改写与 5 颗表达豆。",
-        "en": "Adapted from a Dec 24 English discussion on GPS timing precision—connecting speed of light, phone clock offsets, and high-school relativity into a structured display recipe."
+        "zh": "源自 2027-01-01 真实科学认知口语练习（8 轮讨论 + 8 条当晚真实语言纠错）。区别于每日邮局的中文小刊，这里展示的是用英文条理清晰地解释化学冶金、大气逆问题与代理变量方法论的学术表达能力。",
+        "en": "From a 2027-01-01 academic speaking session (8 turns + 8 real language corrections). Distinct from Daily Post's Chinese essay, this recipe showcases structured oral explanation of chemistry, inverse problems, and proxy validity."
       },
-      "illustration": "gps",
+      "illustration": "ice-core",
       "illustrationCaption": {
-        "zh": "原创测距原理示意：4 颗载原子钟卫星同时求解接收机三维坐标 (x, y, z) 与时钟偏差 δt",
-        "en": "Original schematic: 4 atomic-clock satellites jointly solve 3D position (x, y, z) plus receiver clock offset δt"
+        "zh": "原创教学示意：方铅矿冶炼灰吹 → 大气输送 → 冰芯年层封存 → 逆问题反推（非地理比例与实测排放曲线）。",
+        "en": "Original teaching schematic: galena smelting & cupellation → atmospheric transport → ice layers → inverse problem (not observed emissions data)."
       },
-      "topicTags": ["science", "physics", "technology"],
-      "provenance": { "zh": "依据 12-24 真实 GPS 讨论独立整理（非逐字实录）", "en": "Adapted from Dec 24 GPS discussion (not verbatim)" },
+      "topicTags": [
+        "science",
+        "economics",
+        "methodology"
+      ],
+      "sourceMeta": {
+        "sourceKind": {
+          "zh": "真实学术口语归档（文章预习词与真实练习词明确区分）",
+          "en": "Actual academic speaking archive (article preview vs. practiced terms labeled)"
+        },
+        "practiceDate": "2027-01-01",
+        "practiceStats": {
+          "zh": "8 轮科学讨论 · 8 项当晚纠错 · 共 26 条表达（含文章预习 15 词与口语提取，非 26 次独立练习）",
+          "en": "8 science turns · 8 corrections · 26 archive items (explicitly separating article preview vs. oral turns)"
+        }
+      },
+      "provenance": {
+        "zh": "2027-01-01 真实科学认知口语归档（完整稿与 8 轮复盘源自本人当晚练习；演示气泡为新编，非逐字录音）",
+        "en": "2027-01-01 academic speaking archive (script & 8 turns from actual session; demo bubbles adapted for display)"
+      },
       "animationBubbles": [
-        { "speaker": "learner", "text": "How can GPS measure distance so precisely?" },
-        { "speaker": "barista", "text": "A billionth of a second equals about 30 centimetres of light travel." },
-        { "speaker": "learner", "text": "How can my phone do that with an imperfect clock?" },
-        { "speaker": "barista", "text": "Four satellites help solve three coordinates and your shared clock offset together." }
+        {
+          "speaker": "learner",
+          "text": "How can traces of lead tell us something about economic history?"
+        },
+        {
+          "speaker": "barista",
+          "text": "It's an inverse problem: researchers reason backward from ice deposits to infer past emissions."
+        },
+        {
+          "speaker": "learner",
+          "text": "Can the link between a proxy and the thing it measures weaken as technology evolves?"
+        },
+        {
+          "speaker": "barista",
+          "text": "Exactly. A proxy needs a credible mechanism, not just a correlation."
+        }
+      ],
+      "scriptParagraphs": [
+        "I'd like to explain how traces of lead preserved in Greenland ice cores can help reconstruct the Roman economy. I divided the topic into four parts. First came the chemistry: silver-bearing galena was processed through smelting and cupellation. Lead-bearing fumes and aerosols were released, transported through the atmosphere and deposited on the ice sheet through snowfall. Later snow buried them in successive layers of ice.",
+        "The economic question was essentially an inverse problem. Using lead concentrations in the ice and an atmospheric transport model such as FLEXPART, scientists can reason backward to estimate past emissions and infer changes in mining and smelting activity. This also has historical significance: environmental evidence can supplement written records that are incomplete.",
+        "Finally, we discussed proxy variables. Lead concentrations may serve as a proxy for mining and smelting, but we should be more cautious about interpreting them as a measure of the broader economy. As fuels, production technologies or pollution controls change, the relationship between a proxy and the thing it measures may strengthen, weaken or even become misleading. The proxy needs a credible mechanism, not just a correlation.",
+        "I found the article enlightening, and the illustrations made the mechanisms easier to grasp at a glance. What makes research fascinating is that as methods and technologies evolve, our conclusions may change too. That reflects how people push the boundaries of knowledge in pursuit of scientific truth."
       ],
       "turns": [
         {
           "turn": 1,
-          "sourceExcerpt": "How can they do this work so precisely?",
-          "polished": "How does GPS determine distance so precisely from signal travel time?",
-          "explanation": { "zh": "用 determine distance from signal travel time 替代笼统的 do this work。", "en": "Replaces vague 'do this work' with 'determine distance from signal travel time'." }
+          "topic": "Article transition & chemistry",
+          "sourceExcerpt": "Divided the topic into four parts; galena, silver extraction and cupellation.",
+          "polished": "The first part is the chemistry behind silver extraction. Lead-bearing fumes and aerosols can be released during smelting and cupellation.",
+          "explanation": {
+            "zh": "高频学术块：lead-bearing fumes and aerosols（含铅烟尘与气溶胶）。",
+            "en": "Useful chunk: 'lead-bearing fumes and aerosols'."
+          }
         },
         {
           "turn": 2,
-          "sourceExcerpt": "it simultaneously works",
-          "polished": "It calculates the receiver’s position and clock offset simultaneously.",
-          "explanation": { "zh": "点出同时求解“空间位置 + 接收机时钟偏差”两个关键对象。", "en": "Specifies both unknowns solved together: position and clock offset." }
+          "topic": "Transport & deposition",
+          "sourceExcerpt": "Lead pollution travelled through air and was deposited by snow.",
+          "polished": "The particles were transported through the atmosphere and deposited in successive layers of ice through snowfall.",
+          "explanation": {
+            "zh": "用 transported through the atmosphere + deposited through snowfall 替代生硬直译。",
+            "en": "Natural scientific collocations for transport and snowfall deposition."
+          }
         },
         {
           "turn": 3,
-          "sourceExcerpt": "satellites have accurate clocks, phone doesn't",
-          "polished": "Satellites carry atomic clocks, while a phone estimates its own clock offset using at least four satellites.",
-          "explanation": { "zh": "用 carry atomic clocks 和 estimate its own clock offset 讲清四颗卫星的必要性。", "en": "Explains clearly why four satellites are required in 3D." }
+          "topic": "Inverse problem & economics",
+          "sourceExcerpt": "Used FLEXPART / atmospheric transport model to reason backward from traces in ice.",
+          "polished": "Scientists approached it as an inverse problem: using concentrations in ice and an atmospheric transport model to estimate past emissions, and infer changes in mining and smelting.",
+          "explanation": {
+            "zh": "reason backward（逆向推理）精准表达逆问题思维。",
+            "en": "Captures inverse-problem inference with 'reason backward'."
+          }
         },
         {
           "turn": 4,
-          "sourceExcerpt": "relativity changes the clock",
-          "polished": "The timing of the satellite clocks also has to account for special and general relativity.",
-          "explanation": { "zh": "准确归因于卫星时钟受狭义与广义相对论共同影响，需做修正。", "en": "Accurately attributes relativistic timing corrections to satellite clocks." }
+          "topic": "Historical reconstruction",
+          "sourceExcerpt": "The scientific measurements supplement historical research.",
+          "polished": "This environmental archive helps us reconstruct past mining and smelting activity when written records are incomplete.",
+          "explanation": {
+            "zh": "区分环境证据补充文字史料，避免夸大成直接测出 GDP。",
+            "en": "Frames environmental archives as supplementing incomplete written records."
+          }
+        },
+        {
+          "turn": 5,
+          "topic": "Proxy variable",
+          "sourceExcerpt": "Lead in ice as indirect measure of economic conditions.",
+          "polished": "Lead concentrations in ice layers are a proxy variable for mining and smelting activity, and more cautiously, for the associated economic activity.",
+          "explanation": {
+            "zh": "加 more cautiously 体现学术口语的分寸与严谨。",
+            "en": "Adds scholarly caution when stepping from smelting to broader economy."
+          }
+        },
+        {
+          "turn": 6,
+          "topic": "Feedback on the article",
+          "sourceExcerpt": "Liked the diagrams and the direct way of conveying mechanisms.",
+          "polished": "I found the article enlightening, and the pictures and sketch maps made the mechanisms easier to grasp at a glance.",
+          "explanation": {
+            "zh": "用 enlightening 与 grasp at a glance 精准评价科学图解。",
+            "en": "Natural evaluative phrases: 'enlightening' and 'grasp at a glance'."
+          }
+        },
+        {
+          "turn": 7,
+          "topic": "Proxy under changing technology",
+          "sourceExcerpt": "Asked whether technology causes the strength of causal relations to change.",
+          "polished": "As technology evolves, could the relationship between a proxy and the thing it is meant to measure strengthen or weaken? A change in the relationship does not by itself mean the underlying causal mechanism has changed.",
+          "explanation": {
+            "zh": "辨析代理关系强弱变化与底层因果机制本身的区别。",
+            "en": "Separates proxy-strength drift from underlying causal change."
+          }
+        },
+        {
+          "turn": 8,
+          "topic": "The appeal of research",
+          "sourceExcerpt": "Methods and tools evolve, conclusions change; pursuit of truth.",
+          "polished": "What makes research fascinating is that as methods and technologies evolve, our conclusions may change too. That reflects how people push the boundaries of knowledge in pursuit of scientific truth.",
+          "explanation": {
+            "zh": "学术收束句：push the boundaries of knowledge / in pursuit of scientific truth。",
+            "en": "Strong academic closing phrases on evolving research methods."
+          }
         }
       ],
-      "part2": "I recently read about why GPS needs such accurate timing, and I was surprised by the connection with physics I had learned in high school. A GPS receiver measures when radio signals arrive from satellites. Because those signals travel at the speed of light, even a tiny timing error can cause a large error in the estimated distance. Satellites carry atomic clocks, but a phone has a much less precise clock. With signals from at least four satellites in a simplified three-dimensional model, the receiver can solve for its position and its own clock offset together. The timing of the satellite clocks also has to account for relativity. I found the idea fascinating because something I use every day relies on extremely precise measurements and several equations working together. It made an abstract physics concept feel useful and real.",
-      "expressions": [
+      "corrections": [
         {
-          "id": "G1",
-          "roast": "Light Roast · Signal",
-          "term": "signal travel time",
-          "gloss": "信号传播时间",
-          "example": "GPS determines distance from radio signal travel time.",
-          "tip": { "zh": "光速乘以传播时间就是测距基础。", "en": "Speed of light times travel time gives measured range." }
+          "raw": "extract the silvers",
+          "polished": "extract silver",
+          "note": {
+            "zh": "silver 作物质名词不可数。",
+            "en": "'Silver' as a substance is uncountable."
+          }
         },
         {
-          "id": "G2",
-          "roast": "Medium Roast · Precision",
-          "term": "atomic clock",
-          "gloss": "原子钟",
-          "example": "Satellites carry atomic clocks, while a phone has a much less precise clock.",
-          "tip": { "zh": "卫星端高精度计时的关键硬件。", "en": "Ultra-precise timekeeper aboard GPS satellites." }
+          "raw": "sedimented by snowing",
+          "polished": "deposited through snowfall",
+          "note": {
+            "zh": "更地道的自然科学搭配。",
+            "en": "Standard scientific collocation."
+          }
         },
         {
-          "id": "G3",
-          "roast": "Medium Roast · Error",
-          "term": "clock offset",
-          "gloss": "时钟偏差",
-          "example": "The receiver can solve for its position and its own clock offset together.",
-          "tip": { "zh": "第四个未知量，解释为什么需要至少 4 颗卫星。", "en": "The 4th unknown solved alongside x, y, z." }
+          "raw": "atmosphere transferring model",
+          "polished": "atmospheric transport model",
+          "note": {
+            "zh": "固定学科术语。",
+            "en": "Standard atmospheric-science term."
+          }
         },
         {
-          "id": "G4",
-          "roast": "House Blend · Math",
-          "term": "simultaneously",
-          "gloss": "同时地",
-          "example": "It calculates the receiver’s position and clock offset simultaneously.",
-          "tip": { "zh": "表达联立方程同时求解时非常地道。", "en": "Ideal for describing joint equations solved together." }
+          "raw": "history of economics",
+          "polished": "economic history / past economic activity",
+          "note": {
+            "zh": "经济史 ≠ 经济学学科史。",
+            "en": "Economic history differs from history of economic thought."
+          }
         },
         {
-          "id": "G5",
-          "roast": "Dark Roast · Physics",
-          "term": "account for relativity",
-          "gloss": "把相对论效应考虑在内",
-          "example": "The timing of the satellite clocks also has to account for relativity.",
-          "tip": { "zh": "account for = 将某关键因素纳入计算。", "en": "'Account for' means factor into a calculation." }
+          "raw": "it is enlightened",
+          "polished": "I found it enlightening",
+          "note": {
+            "zh": "-ing 修饰使人受启发的事物。",
+            "en": "Use '-ing' for what causes insight."
+          }
+        },
+        {
+          "raw": "strengthen or shorten",
+          "polished": "strengthen or weaken",
+          "note": {
+            "zh": "关系强度用 weaken 而非 shorten。",
+            "en": "Strength weakens rather than shortens."
+          }
+        },
+        {
+          "raw": "researches",
+          "polished": "research / research studies",
+          "note": {
+            "zh": "普通用法 research 不可数。",
+            "en": "'Research' is uncountable in standard English."
+          }
+        },
+        {
+          "raw": "chasing for scientific truth",
+          "polished": "in pursuit of scientific truth",
+          "note": {
+            "zh": "更自然的学术表达。",
+            "en": "More idiomatic academic phrasing."
+          }
         }
       ],
       "pastries": [
         {
-          "id": "gps-croissant",
-          "icon": "croissant",
-          "pastryName": { "zh": "星轨可颂 · 有用的日常科技", "en": "Orbit Croissant · Useful Technology" },
-          "promptTitle": "Describe a useful piece of technology",
-          "angle": {
-            "zh": "从每天导航都用的手机定位切入，反差带出背后竟藏着原子钟与四星联立方程。",
-            "en": "Starts from everyday phone navigation and reveals the hidden atomic clocks and 4-satellite equations underneath."
+          "id": "ice-bagel",
+          "icon": "bagel",
+          "pastryName": {
+            "zh": "冰层贝果 · 有趣的科学发现",
+            "en": "Ice-Layer Bagel · An Interesting Scientific Discovery"
           },
-          "openingHook": "A piece of technology I rely on almost every day—yet rarely stop to think about—is GPS navigation...",
+          "promptTitle": "Describe an interesting scientific discovery",
+          "angle": {
+            "zh": "用四步清晰结构口述跨学科发现：方铅矿灰吹化学 → 大气输送与逆问题 → 补充不完整的古代文字史料。",
+            "en": "Structured scientific retelling: smelting chemistry → atmospheric transport & inverse problem → supplementing incomplete historical texts."
+          },
+          "openingHook": "I recently learned how researchers use ancient ice cores to reconstruct the economic past...",
           "beats": [
-            { "zh": "日常场景：每天导航打开手机几秒就能定位", "en": "Daily hook: Instant map positioning on any phone" },
-            { "zh": "背后原理：1 纳秒误差 ≈ 30 厘米，用 4 颗卫星同时解位置与时钟偏差", "en": "Mechanism: 1 ns ≈ 30 cm; 4 satellites solve position + clock offset" },
-            { "zh": "总结印象：把高深物理无缝藏进日常工具里", "en": "Close: Deep physics running invisibly in your pocket" }
+            {
+              "zh": "化学起点：含银方铅矿经冶炼与灰吹释放含铅气溶胶",
+              "en": "Chemistry: galena smelting & cupellation emit lead-bearing aerosols"
+            },
+            {
+              "zh": "输送与逆问题：借大气传输模型从冰层沉积逆推历史排放",
+              "en": "Transport & inverse problem: reasoning backward via atmospheric models"
+            },
+            {
+              "zh": "历史意义：当文字史料残缺时，环境档案提供了另一条证据链",
+              "en": "Historical significance: environmental archive supplements written records"
+            }
           ]
         },
         {
-          "id": "gps-shield",
-          "icon": "shield",
-          "pastryName": { "zh": "相对论盾牌饼 · 令人惊讶的科学概念", "en": "Relativity Shield Biscuit · Surprising Science" },
-          "promptTitle": "Describe a scientific idea that surprised you",
-          "angle": {
-            "zh": "强调“高中物理课上觉得很遥远的相对论，居然每天都在悄悄修正我手机的导航精度”。",
-            "en": "Spotlights how high-school relativity—once abstract—actively keeps everyday phone navigation accurate."
+          "id": "ice-croissant",
+          "icon": "croissant",
+          "pastryName": {
+            "zh": "思辨可颂 · 为什么科学结论会随方法演进",
+            "en": "Proxy Croissant · Why Scientific Conclusions Change"
           },
-          "openingHook": "A scientific idea that genuinely surprised me is that everyday GPS maps have to account for Einstein's relativity...",
+          "promptTitle": "Why do scientific conclusions sometimes change?",
+          "angle": {
+            "zh": "切入方法论反思：解释代理变量（proxy variable）依赖生成机制，技术与制度演进会改变指标含义，这正是科学逼近真理的过程。",
+            "en": "Academic reflection on proxy variables: why evolving technology and institutions alter proxy links as methods advance."
+          },
+          "openingHook": "What makes research fascinating is that as methods and technologies evolve, our conclusions may change too...",
           "beats": [
-            { "zh": "反差感：以为相对论只在课本或宇宙学里出现", "en": "Contrast: Expected relativity to stay inside textbooks" },
-            { "zh": "核心解释：卫星高速运动与引力差异会改变原子钟走速，必须校准", "en": "Core: Special & general relativity shift satellite clock rates" },
-            { "zh": "收获感受：抽象物理公式突然变得真实又有用", "en": "Takeaway: Made textbook physics feel tangible and real" }
+            {
+              "zh": "代理变量概念：冰芯铅浓度更贴近采冶活动，推到宏观经济须审慎",
+              "en": "Proxy concept: close to smelting, cautious leap to broader economy"
+            },
+            {
+              "zh": "生成机制变化：燃料、回收与货币制度演进会令相关强弱改变",
+              "en": "Shifting mechanism: technology & recycling strengthen or weaken the link"
+            },
+            {
+              "zh": "学术落点：代理变量需要可信机制而非单看相关，展现科学求真魅力",
+              "en": "Close: proxies need credible mechanisms—pushing boundaries in pursuit of truth"
+            }
           ]
         }
       ]
     },
     {
       "recipeId": "RECIPE-SOLSTICE",
-      "shortTab": { "zh": "❄️ 冬至一阳生拿铁", "en": "❄️ Winter Solstice" },
-      "drinkName": { "zh": "冬至一阳生拿铁 · Return of Light", "en": "Solstice Latte · Return of Light" },
-      "topicBadge": { "zh": "口语话题：冬至传统与“冬至一阳生”", "en": "Speaking Topic: Winter Solstice & Return of Light" },
+      "topicId": "solstice",
+      "linkedZpdIssueId": null,
+      "genre": "cultural_storytelling",
+      "genreLabel": {
+        "zh": "节气与文化叙事",
+        "en": "Cultural Storytelling"
+      },
+      "shortTab": {
+        "zh": "❄️ 冬至一阳生",
+        "en": "❄️ Winter Solstice"
+      },
+      "drinkName": {
+        "zh": "冬至一阳生拿铁 · Return of Light",
+        "en": "Solstice Latte · Return of Light"
+      },
+      "topicBadge": {
+        "zh": "口语话题：冬至传统与“冬至一阳生”",
+        "en": "Speaking Topic: Winter Solstice & Return of Light"
+      },
       "topicContext": {
         "zh": "源自 12-24 围绕“冬至一阳生”与岁末祝福的文化主题英语练习。展示咖啡馆不止能装硬核科技话题，也能把中式传统节气讲得温暖自然。",
         "en": "Adapted from a Dec 24 cultural speaking practice on the Winter Solstice saying 'dongzhi yi yang sheng'—showing how cultural storytelling brews into the exact same structured format."
@@ -344,41 +770,86 @@
         "zh": "原创节气意象：最长的夜晚过后，白昼弧线重新向上——“After the longest night, the light begins to return.”",
         "en": "Original solstice arc: after the longest night, daylight shifts upward again."
       },
-      "topicTags": ["culture", "traditions", "storytelling"],
-      "provenance": { "zh": "依据 12-24 真实冬至口语练习改编整理（不含私人照片或身份）", "en": "Adapted from Dec 24 solstice practice (no private photos/identities)" },
-      "animationBubbles": [
-        { "speaker": "learner", "text": "In Chinese, there is a phrase, 冬至一阳生." },
-        { "speaker": "barista", "text": "After the longest night, the light begins to return." },
-        { "speaker": "learner", "text": "We say something hopeful on that day." },
-        { "speaker": "barista", "text": "Even in the depths of winter, the light begins its return." }
+      "topicTags": [
+        "culture",
+        "traditions",
+        "storytelling"
       ],
+      "sourceMeta": {
+        "sourceKind": {
+          "zh": "真实节气口语归档（独立文化叙事样本）",
+          "en": "Actual cultural speaking archive (standalone)"
+        },
+        "practiceDate": "2026-12-24",
+        "practiceStats": {
+          "zh": "4 项逐轮改写 · 5 颗核心表达豆（以真实素材为准，不凑数）",
+          "en": "4 turn refinements · 5 authentic expressions"
+        }
+      },
+      "provenance": {
+        "zh": "依据 12-24 真实冬至口语练习改编整理（不含私人照片或身份）",
+        "en": "Adapted from Dec 24 solstice practice (no private photos/identities)"
+      },
+      "animationBubbles": [
+        {
+          "speaker": "learner",
+          "text": "In Chinese, there is a phrase, 冬至一阳生."
+        },
+        {
+          "speaker": "barista",
+          "text": "After the longest night, the light begins to return."
+        },
+        {
+          "speaker": "learner",
+          "text": "We say something hopeful on that day."
+        },
+        {
+          "speaker": "barista",
+          "text": "Even in the depths of winter, the light begins its return."
+        }
+      ],
+      "scriptParagraphs": [
+        "One Chinese tradition I find meaningful is the winter solstice. In the Northern Hemisphere, it is the day with the shortest period of daylight and the longest night. There is a Chinese saying, dongzhi yi yang sheng, which expresses the idea that the first stirrings of yang energy begin at the winter solstice. I like the way it turns a physical change in daylight into a symbol of renewal. After the longest night, the light begins to return. It is an occasion to express hopeful wishes, even though the weather may still be very cold. For me, its appeal lies in that contrast: when everything seems to be at its darkest, the direction of change has already shifted. I think that is a lovely and meaningful way of looking forward to a new year."
+      ],
+      "part2": "One Chinese tradition I find meaningful is the winter solstice. In the Northern Hemisphere, it is the day with the shortest period of daylight and the longest night. There is a Chinese saying, dongzhi yi yang sheng, which expresses the idea that the first stirrings of yang energy begin at the winter solstice. I like the way it turns a physical change in daylight into a symbol of renewal. After the longest night, the light begins to return. It is an occasion to express hopeful wishes, even though the weather may still be very cold. For me, its appeal lies in that contrast: when everything seems to be at its darkest, the direction of change has already shifted. I think that is a lovely and meaningful way of looking forward to a new year.",
       "turns": [
         {
           "turn": 1,
           "sourceExcerpt": "the shortest day and longest night of the year",
           "polished": "The winter solstice marks the shortest day and the longest night of the year in the Northern Hemisphere.",
-          "explanation": { "zh": "用 marks ... in the Northern Hemisphere 让表达完整严谨。", "en": "Adds 'marks' and 'in the Northern Hemisphere' for clarity." }
+          "explanation": {
+            "zh": "用 marks ... in the Northern Hemisphere 让表达完整严谨。",
+            "en": "Adds 'marks' and 'in the Northern Hemisphere' for clarity."
+          }
         },
         {
           "turn": 2,
           "sourceExcerpt": "a beginning of everything growing",
           "polished": "It symbolises the gradual return of light and the beginnings of renewal.",
-          "explanation": { "zh": "symbolises + gradual return of light + renewal 比直译更优雅自然。", "en": "'Symbolises the gradual return of light and renewal' flows gracefully." }
+          "explanation": {
+            "zh": "symbolises + gradual return of light + renewal 比直译更优雅自然。",
+            "en": "'Symbolises the gradual return of light and renewal' flows gracefully."
+          }
         },
         {
           "turn": 3,
           "sourceExcerpt": "Everything can happen as I wish",
           "polished": "I hope the coming year goes smoothly and things turn out the way I hope.",
-          "explanation": { "zh": "把中式直译换成地道自然的英语祝福句式。", "en": "Replaces literal translation with natural English phrasing." }
+          "explanation": {
+            "zh": "把中式直译换成地道自然的英语祝福句式。",
+            "en": "Replaces literal translation with natural English phrasing."
+          }
         },
         {
           "turn": 4,
           "sourceExcerpt": "make more wishes... something hopeful",
           "polished": "It is a time to express hopeful and auspicious wishes.",
-          "explanation": { "zh": "express hopeful and auspicious wishes 精准传达吉祥美好的祝愿。", "en": "Captures both warmth and traditional auspicious tone." }
+          "explanation": {
+            "zh": "express hopeful and auspicious wishes 精准传达吉祥美好的祝愿。",
+            "en": "Captures both warmth and traditional auspicious tone."
+          }
         }
       ],
-      "part2": "One Chinese tradition I find meaningful is the winter solstice. In the Northern Hemisphere, it is the day with the shortest period of daylight and the longest night. There is a Chinese saying, dongzhi yi yang sheng, which expresses the idea that the first stirrings of yang energy begin at the winter solstice. I like the way it turns a physical change in daylight into a symbol of renewal. After the longest night, the light begins to return. It is an occasion to express hopeful wishes, even though the weather may still be very cold. For me, its appeal lies in that contrast: when everything seems to be at its darkest, the direction of change has already shifted. I think that is a lovely and meaningful way of looking forward to a new year.",
       "expressions": [
         {
           "id": "S1",
@@ -386,7 +857,10 @@
           "term": "winter solstice",
           "gloss": "冬至",
           "example": "The winter solstice marks the shortest day and the longest night of the year.",
-          "tip": { "zh": "节气名称，搭配 marks ... 很地道。", "en": "Pairs cleanly with 'marks'." }
+          "tip": {
+            "zh": "节气名称，搭配 marks ... 很地道。",
+            "en": "Pairs cleanly with 'marks'."
+          }
         },
         {
           "id": "S2",
@@ -394,7 +868,10 @@
           "term": "the longest night",
           "gloss": "最长的夜晚",
           "example": "After the longest night, the light begins to return.",
-          "tip": { "zh": "用来引出明暗转折的意象。", "en": "Sets up the darkness-to-light contrast." }
+          "tip": {
+            "zh": "用来引出明暗转折的意象。",
+            "en": "Sets up the darkness-to-light contrast."
+          }
         },
         {
           "id": "S3",
@@ -402,7 +879,10 @@
           "term": "the light begins to return",
           "gloss": "光开始回来",
           "example": "After the longest night, the light begins to return.",
-          "tip": { "zh": "对“冬至一阳生”非常诗意又浅显的英文转述。", "en": "Poetic yet clear English rendering of '一阳生'." }
+          "tip": {
+            "zh": "对“冬至一阳生”非常诗意又浅显的英文转述。",
+            "en": "Poetic yet clear English rendering of '一阳生'."
+          }
         },
         {
           "id": "S4",
@@ -410,7 +890,10 @@
           "term": "a symbol of renewal",
           "gloss": "新生的象征",
           "example": "It turns a physical change in daylight into a symbol of renewal.",
-          "tip": { "zh": "讲节日或文化传统寓意时的万金油短语。", "en": "Great phrase when explaining cultural symbolism." }
+          "tip": {
+            "zh": "讲节日或文化传统寓意时的万金油短语。",
+            "en": "Great phrase when explaining cultural symbolism."
+          }
         },
         {
           "id": "S5",
@@ -418,14 +901,20 @@
           "term": "hopeful and auspicious wishes",
           "gloss": "充满希望与吉意的祝福",
           "example": "It is a time to express hopeful and auspicious wishes.",
-          "tip": { "zh": "auspicious 特别适合描述中国传统节气的吉兆意味。", "en": "'Auspicious' fits traditional seasonal blessings nicely." }
+          "tip": {
+            "zh": "auspicious 特别适合描述中国传统节气的吉兆意味。",
+            "en": "'Auspicious' fits traditional seasonal blessings nicely."
+          }
         }
       ],
       "pastries": [
         {
           "id": "solstice-bagel",
           "icon": "bagel",
-          "pastryName": { "zh": "暖冬贝果 · 传统节日", "en": "Winter Bagel · Traditional Festival" },
+          "pastryName": {
+            "zh": "暖冬贝果 · 传统节日",
+            "en": "Winter Bagel · Traditional Festival"
+          },
           "promptTitle": "Describe a traditional festival",
           "angle": {
             "zh": "重点讲冬至作为昼夜转折点的独特魅力：天气虽仍寒冷，但光明已经开始回升。",
@@ -433,15 +922,27 @@
           },
           "openingHook": "One traditional Chinese festival I find quietly meaningful is the winter solstice...",
           "beats": [
-            { "zh": "背景交代：北半球白昼最短、黑夜最长的日子", "en": "Context: Shortest day and longest night of the year" },
-            { "zh": "文化内核：引用“冬至一阳生”，把天文变化变成新生的象征", "en": "Core: 'Dongzhi yi yang sheng' turns daylight shift into renewal" },
-            { "zh": "个人共鸣：在看似最暗的时刻，方向其实已经悄悄转向", "en": "Resonance: At the darkest point, the direction has already shifted" }
+            {
+              "zh": "背景交代：北半球白昼最短、黑夜最长的日子",
+              "en": "Context: Shortest day and longest night of the year"
+            },
+            {
+              "zh": "文化内核：引用“冬至一阳生”，把天文变化变成新生的象征",
+              "en": "Core: 'Dongzhi yi yang sheng' turns daylight shift into renewal"
+            },
+            {
+              "zh": "个人共鸣：在看似最暗的时刻，方向其实已经悄悄转向",
+              "en": "Resonance: At the darkest point, the direction has already shifted"
+            }
           ]
         },
         {
           "id": "solstice-croissant",
           "icon": "croissant",
-          "pastryName": { "zh": "晨光可颂 · 一句有意义的俗语", "en": "Dawn Croissant · Meaningful Saying" },
+          "pastryName": {
+            "zh": "晨光可颂 · 一句有意义的俗语",
+            "en": "Dawn Croissant · Meaningful Saying"
+          },
           "promptTitle": "Describe a meaningful saying",
           "angle": {
             "zh": "直接以“冬至一阳生”四字箴言为核心，先用一句英文自然解释，再讲它为什么让人感到安慰。",
@@ -449,84 +950,129 @@
           },
           "openingHook": "A traditional saying I often think of at the end of the year is 'dongzhi yi yang sheng'—after the longest night, the light begins to return...",
           "beats": [
-            { "zh": "引出俗语：先读音再给一句优雅英文解释", "en": "Introduce saying with a clear, poetic English gloss" },
-            { "zh": "拆解寓意：不是等春暖花开才算转机，最暗处本身就是起点", "en": "Meaning: Renewal begins at the very bottom of winter" },
-            { "zh": "落点收尾：送给新年的温暖心理锚点", "en": "Close: A calm, hopeful mindset heading into a new year" }
+            {
+              "zh": "引出俗语：先读音再给一句优雅英文解释",
+              "en": "Introduce saying with a clear, poetic English gloss"
+            },
+            {
+              "zh": "拆解寓意：不是等春暖花开才算转机，最暗处本身就是起点",
+              "en": "Meaning: Renewal begins at the very bottom of winter"
+            },
+            {
+              "zh": "落点收尾：送给新年的温暖心理锚点",
+              "en": "Close: A calm, hopeful mindset heading into a new year"
+            }
           ]
         }
       ]
     }
   ],
   "morningColdBrew": {
-    "title": { "zh": "早 8 点外带冷萃罐（Pocket Cards · 已配置待首测）", "en": "08:00 Cold Brew Jar (Pocket Cards · Pending 1st Run)" },
+    "title": {
+      "zh": "联动 08:05 每日邮局晨间复习（约 15 词）",
+      "en": "Linked 08:05 Daily Post Morning Review (~15 Terms)"
+    },
     "desc": {
-      "zh": "每天早 8 点把同一天同一故事里的 5 颗表达豆装进晨间推送，再加 2–3 条标明语域的美式俚语。该板块于 12-27 新接入既有晨间简报，首次运行效果尚待核验。",
-      "en": "Packs 5 phrases from one dated story plus 2–3 US idioms into the 08:00 morning push. Configured on Dec 27; awaiting first-run check."
+      "zh": "腕表与冰芯两期均与每日邮局 08:05 口语复习邮格同主题呼应（5 张速翻卡 + 可展开 15 条晨间词表）；冬至一阳生为咖啡馆独立节气文化样本。打开或翻卡只记「已查看」，绝不自动冒充已练习。",
+      "en": "Watch and Ice Cores share themes with Daily Post's 08:05 review slot (5 quick cards + expandable 15-term list); Winter Solstice stands alone as a cultural sample in Café. Viewing never fakes practice."
     }
   },
   "welcomeGuide": {
-    "badge": { "zh": "进店导览 · 这座咖啡馆是什么", "en": "Welcome Guide · How This Works" },
-    "title": { "zh": "☕ 欢迎光临语言咖啡馆", "en": "☕ Welcome to Language Café" },
+    "badge": {
+      "zh": "进店导览 · 这座咖啡馆是什么",
+      "en": "Welcome Guide · How This Works"
+    },
+    "title": {
+      "zh": "☕ 欢迎光临语言咖啡馆",
+      "en": "☕ Welcome to Language Café"
+    },
     "subtitle": {
-      "zh": "这里装着我的日常英语口语 AI 工作流：把每天随口聊的真实话题，自动整理成可背诵的口语整稿、按题型改写的开口模板和 5 张口袋复习卡。",
-      "en": "Inside this café is my daily AI English-speaking workflow: turning casual chats into polished speaking scripts, prompt-adapted angles, and 5-card pocket reviews."
+      "zh": "这里装着我的日常英语口语 AI 工作流：精选三期不同体裁的真实练习（机械腕表 · 冰川与罗马经济 · 冬至一阳生），整理成完整口述稿、逐轮改写、题型点心与可展开真实表达库。",
+      "en": "Inside this café is my daily AI speaking workflow: 3 contrasting genres (Mechanical Watch · Ice Cores & Rome · Winter Solstice) organized into scripts, turn edits, prompt cuts & real expression banks."
     },
     "stations": [
       {
         "stationId": "chat-table",
         "icon": "🪑",
         "step": "01",
-        "sceneTitle": { "zh": "临窗聊天桌 · 和店员聊话题", "en": "Window Table · Voice Chat" },
-        "productRole": { "zh": "口语对话输入", "en": "Speaking Input" },
+        "sceneTitle": {
+          "zh": "临窗聊天桌 · 和店员聊话题",
+          "en": "Window Table · Voice Chat"
+        },
+        "productRole": {
+          "zh": "口语对话输入",
+          "en": "Speaking Input"
+        },
         "desc": {
-          "zh": "坐下跟 Cove 等店员聊一个感兴趣的话题（机械表 / GPS / 冬至），聊完店员把对话纸条送去吧台。",
-          "en": "Chat with barista NPCs like Cove about real topics (watches, GPS, solstice); the transcript slip heads straight to the bar."
+          "zh": "坐下跟 Cove 等店员聊三期代表话题（腕表 / 冰芯 / 冬至），聊完店员把对话纸条送去吧台。",
+          "en": "Chat with Cove about 3 topics (Watch / Ice Cores / Solstice); the transcript slip heads to the bar."
         }
       },
       {
         "stationId": "recipe-wall",
         "icon": "📋",
         "step": "02",
-        "sceneTitle": { "zh": "吧台配方墙 · 冲泡咖啡配方", "en": "Menu Wall · Recipe Script" },
-        "productRole": { "zh": "结构化整稿生成", "en": "Structured Script" },
+        "sceneTitle": {
+          "zh": "吧台配方墙 · 冲泡咖啡配方",
+          "en": "Menu Wall · Recipe Script"
+        },
+        "productRole": {
+          "zh": "结构化整稿生成",
+          "en": "Structured Script"
+        },
         "desc": {
-          "zh": "咖啡师 Juniper 自动产出「完整口述稿 + 逐轮修改对照 + 表达清单」，像配方表一样挂在墙上随时复盘。",
-          "en": "Barista Juniper distills each session into a full Part 2 script, turn-by-turn edits, and key expressions."
+          "zh": "咖啡师 Juniper 整理出完整口述稿、逐轮改写与完整表达库；腕表与冰芯在每日邮局也有同主题中文 ZPD 小刊呼应。",
+          "en": "Juniper curates full scripts, turn-by-turn edits, and expression banks—echoing the Watch & Ice Core ZPD issues in Daily Post."
         }
       },
       {
         "stationId": "pastry-case",
         "icon": "🥯",
         "step": "03",
-        "sceneTitle": { "zh": "玻璃点心柜 · 按题型烘点心", "en": "Pastry Case · Topic Cuts" },
-        "productRole": { "zh": "一鱼多吃适配题型", "en": "Prompt Reuse" },
+        "sceneTitle": {
+          "zh": "玻璃点心柜 · 按题型烘点心",
+          "en": "Pastry Case · Topic Cuts"
+        },
+        "productRole": {
+          "zh": "一鱼多吃适配题型",
+          "en": "Prompt Reuse"
+        },
         "desc": {
-          "zh": "Ember 把同一篇真实故事切出不同开口角度（聊物品 / 聊原理 / 聊经历），一段素材能答多道题。",
-          "en": "Ember reframes one real story into tailored openings so a single topic covers multiple speaking prompts."
+          "zh": "Ember 把同一篇真实故事切出不同开口角度（工程设计 / 科学反思 / 生活叙事），一段素材适配多道题。",
+          "en": "Ember adapts one authentic story into tailored openings across engineering, science, and personal prompts."
         }
       },
       {
         "stationId": "bean-shelf",
         "icon": "🫘",
         "step": "04",
-        "sceneTitle": { "zh": "烘焙豆罐架 · 抽 5 颗表达豆", "en": "Bean Shelf · 5 Flip Cards" },
-        "productRole": { "zh": "轻量口袋复习", "en": "5-Card Review" },
+        "sceneTitle": {
+          "zh": "烘焙豆罐架 · 5 颗豆 + 完整库",
+          "en": "Bean Shelf · 5 Beans + Archive"
+        },
+        "productRole": {
+          "zh": "口袋翻卡与完整词库",
+          "en": "Flip Cards & Bank"
+        },
         "desc": {
-          "zh": "Sky 把当次对话最地道的 5 个表达做成翻翻卡，并配合早 8 点冷萃推送随手巩固。",
-          "en": "Sky packs 5 authentic phrases from one story into flip cards, paired with the 08:00 morning review push."
+          "zh": "Sky 保留 5 颗精选表达豆速翻，并可展开每期 24–28 条真实表达库（标明来源，打开不算已练过）。",
+          "en": "Sky pairs 5 quick-flip beans with an expandable 24–28 term archive labeled by source (viewing ≠ practiced)."
         }
       }
     ]
   },
   "aboutPlaque": {
-    "title": { "zh": "▶ 工作实录 · 语言咖啡馆说明", "en": "▶ Proof of Work · Language Café" },
+    "title": {
+      "zh": "▶ 工作实录 · 语言咖啡馆说明",
+      "en": "▶ Proof of Work · Language Café"
+    },
     "summary": {
-      "zh": "语言咖啡馆把 Wilson 日常练英语的完整流程装进了 4 件真实店面物件：临窗圆桌（聊一个跨学科或生活话题）→ 吧台配方墙（整理成完整整稿、逐轮改写与 5 颗表达豆）→ 玻璃点心柜（把同一段真实故事按不同题型切出开口和重点）→ 烘焙豆罐架（随时翻卡复习）。",
-      "en": "Language Café maps Wilson's real English workflow onto 4 café fixtures: Window Table (voice chat) → Menu Wall (full script, turn edits & 5 phrases) → Pastry Case (topic-adapted prompt cuts) → Bean Shelf (same-story flip cards)."
+      "zh": "语言咖啡馆将日常英语口语练习拆解为 4 个真实店面工位：临窗圆桌（话题演练）→ 吧台配方墙（完整稿、逐轮纠错与表达库）→ 玻璃点心柜（按题型改编）→ 烘焙豆罐架（5 颗精选豆速翻 + 完整表达库展开）。腕表与冰芯两期和每日邮局同主题呼应，冬至一阳生独立展示中式节气文化叙事。",
+      "en": "Language Café maps daily speaking practice onto 4 café stations: Window Table → Recipe Wall → Pastry Case → Bean Shelf. Watch and Ice Cores share themes with Daily Post; Winter Solstice stands alone as cultural storytelling."
     },
     "realRecord": {
-      "zh": "真实归档核验：12-26 单场复盘产出 6 页 Word（14 轮对话、8 段整稿、20 条表达、12 项纠错），12-25 机械腕表与 12-24 冬至/GPS 讨论及私人手机故事站均已存在。店内展示的三套配方为依据真实话题重新整理的展陈改编稿（非逐字实录），不宣称雅思提分。",
-      "en": "Verified records: Dec 26 compiled a 6-page DOCX (14 turns, 8 paragraphs, 20 phrases, 12 fixes), alongside Dec 25 mechanical watch & Dec 24 solstice/GPS sessions on a private mobile site. The 3 café recipes are adapted display editions (not verbatim transcripts) with no exam score claims."
+      "zh": "素材与诚信边界：腕表源自 12-25 真实 12 轮讨论（保留既认可短展陈稿并可展开完整原稿与 28 词）；冰芯源自 01-01 真实学术口语练习（8 轮讨论、8 项纠错、26 词）；冬至一阳生源自 12-24 节气文化练习（4 项改写、5 颗核心表达豆）。每条表达均标明来源，不凑数、不宣称考试提分。",
+      "en": "Provenance & honesty: Watch draws from Dec 25 (12 turns, 28 terms); Ice Cores draws from Jan 1 (8 turns, 8 fixes, 26 terms); Winter Solstice draws from Dec 24 (4 refinements, 5 core phrases). Every item notes its source with zero padding or exam score claims."
     },
     "showcaseSlotNote": {
       "zh": "实机截图 / 录屏采集队列（当前尚未上传真实录屏，绝不用假界面冒充实机）：待脱敏裁剪完成并经本人确认后，将在此直接播放 15–25 秒 GPT App / 手机故事站真实操作录屏。",

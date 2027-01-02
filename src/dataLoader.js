@@ -1,17 +1,19 @@
 /**
  * Strictly decoupled resilient JSON data loader for Wilson's Garden (Public Release).
- * Loads only files needed for the Garden exterior, Language Café, and public 4-space overview.
- * Daily Post and Moot Court interiors are intentionally excluded from the public bundle.
+ * Loads only files needed for the Garden exterior, Language Café, Daily Post, and 4-space overview.
+ * Moot Court interior files are intentionally excluded from the public bundle.
  */
 
 const CORE_FILES = {
   site: './data/site.json',
   estate: './data/estate.json',
-  overview: './data/overview.json'
+  overview: './data/overview.json',
+  topicAnchors: './data/topicAnchors.json'
 };
 
 export const ROOM_DATA_FILES = {
-  cafe: './data/cafe.json'
+  cafe: './data/cafe.json',
+  dailyPost: './data/dailyPost.json'
 };
 
 async function fetchJson(url) {
